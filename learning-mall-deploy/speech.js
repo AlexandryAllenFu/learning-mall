@@ -5,12 +5,13 @@ function createSpeechTranscriber(reportText) {
   const maxSeconds = 240;
   let phase = 'idle', status = '', recorder, jobTimer, worker, clip, clipURL;
   let recordingInterrupted = false, clipTranscribed = false;
+  let modelStatus = '尚未检查此浏览器的英语模型。', modelProgress = null;
   const control = id => document.getElementById(id);
 
   function show() {
     const mic = control('scwMicBtn');
     if (!mic) return;
-    mic.disabled = phase === 'permission' || phase === 'transcribing' || phase === 'stopping';
+    mic.disabled = phase !== 'idle' && phase !== 'recording';
     mic.querySelector('span').textContent = phase === 'recording' ? '停止并转写' : '开始录音转写';
     mic.setAttribute('aria-pressed', String(phase === 'recording'));
     const file = control('scwAudioFile');
@@ -22,6 +23,15 @@ function createSpeechTranscriber(reportText) {
     player.hidden = !clipURL;
     if (clipURL && player.src !== clipURL) player.src = clipURL;
     control('scwSpeechStatus').textContent = status;
+    control('scwPrepareModel').disabled = phase !== 'idle';
+    const progress = control('scwModelProgress');
+    progress.hidden = !modelProgress;
+    if (modelProgress) {
+      progress.max = modelProgress.total;
+      progress.value = modelProgress.loaded;
+    }
+    const summary = control('scwModelStatus');
+    if (summary.textContent !== modelStatus) summary.textContent = modelStatus;
   }
 
   function update(next, message) {
@@ -54,9 +64,9 @@ function createSpeechTranscriber(reportText) {
     return samples;
   }
 
-  function toText(samples) {
+  function runModel(samples) {
     return new Promise((resolve, reject) => {
-      worker ||= new Worker(new URL('speech-worker.js?v=1', location.href), {type:'module'});
+      worker ||= new Worker(new URL('speech-worker.js?v=2', location.href), {type:'module'});
       let timeout;
       function arm() {
         clearTimeout(timeout);
@@ -69,7 +79,9 @@ function createSpeechTranscriber(reportText) {
         done(value);
       }
       function crash() {
-        finish(reject, Error('转写组件暂时无法加载或响应。录音已保留，可以重试。'));
+        finish(reject, Error('语音组件暂时无法加载或响应，请重试。'));
+        modelProgress = null;
+        modelStatus = '模型检查失败。';
         worker.terminate();
         worker = null;
       }
@@ -77,21 +89,44 @@ function createSpeechTranscriber(reportText) {
       worker.onmessage = ({data}) => {
         arm();
         if (data.phase === 'download') {
-          const percent = Number.isFinite(data.progress) ? '（当前模型文件 ' + Math.floor(data.progress / 5) * 5 + '%）' : '';
-          update('transcribing', '正在准备英语模型' + percent + '…');
+          modelProgress = {loaded: data.loaded, total: data.total};
+          modelStatus = data.loaded === data.total ? '模型文件已读取，正在初始化…' :
+            '已读取 ' + (data.loaded / 1e6).toFixed(1) + ' / ' + (data.total / 1e6).toFixed(1) + ' MB';
+          show();
+        }
+        if (data.phase === 'ready') {
+          modelProgress = null;
+          modelStatus = 'Whisper 英语模型已就绪。';
+          show();
+          if (!samples) finish(resolve);
         }
         if (data.phase === 'decode') update('transcribing', '正在本机转写录音…');
         if (data.phase === 'done') finish(resolve, String(data.text || '').trim());
         if (data.phase === 'error') {
-          finish(reject, Error('模型加载或转写失败。请检查网络后重试，录音已保留。'));
+          modelProgress = null;
+          modelStatus = '模型运行失败。';
+          finish(reject, Error('模型加载或转写失败。请检查网络后重试。'));
           worker.terminate();
           worker = null;
         }
       };
       arm();
-      try { worker.postMessage({samples}, [samples.buffer]); }
+      try { worker.postMessage({samples}, samples ? [samples.buffer] : []); }
       catch { crash(); }
     });
+  }
+
+  async function prepareModel() {
+    if (phase !== 'idle') return;
+    modelStatus = '正在检查模型或浏览器缓存…';
+    update('preparing', '');
+    try {
+      await runModel();
+      update('idle', '');
+    } catch (error) {
+      modelStatus = '未能准备模型。';
+      update('idle', error.message);
+    }
   }
 
   async function transcribe() {
@@ -104,13 +139,13 @@ function createSpeechTranscriber(reportText) {
         if (error instanceof DOMException) throw Error('无法读取此录音格式。可以试试 WAV、MP3 或浏览器录音。');
         throw error;
       }
-      const result = await toText(samples);
+      const result = await runModel(samples);
       if (!result) throw Error('没有识别到英文内容。请先回听录音。');
       reportText(result);
       clipTranscribed = true;
       update('idle', '已填入转写。你可以对照录音修改，再开始复盘。');
     } catch (error) {
-      update('idle', error.message || '转写失败，录音已保留。');
+      update('idle', (error.message || '转写失败。') + ' 录音保留在当前页面。');
     }
   }
 
@@ -177,6 +212,7 @@ function createSpeechTranscriber(reportText) {
       return;
     }
     control('scwMicBtn')?.addEventListener('click', microphone);
+    control('scwPrepareModel')?.addEventListener('click', prepareModel);
     control('scwAudioFile')?.addEventListener('change', event => {
       const file = event.target.files[0];
       event.target.value = '';
