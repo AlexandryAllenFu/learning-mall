@@ -6,8 +6,10 @@
   <meta name="theme-color" content="#f7f7f5">
   <title>MTH026 · 微积分学习室</title>
   <meta name="description" content="MTH026 微积分学习室。课程讲解、原题、复测与截止任务。">
+  <link rel="manifest" href="calculus.webmanifest">
+  <link rel="apple-touch-icon" href="calculus-192.png">
   <link rel="stylesheet" href="style.css?v=studio">
-  <link rel="stylesheet" href="study.css?v=ddl-return1">
+  <link rel="stylesheet" href="study.css?v=offline1">
   <link rel="stylesheet" href="algebra/focus.css">
 </head>
 <body data-course="MTH026">
@@ -25,9 +27,9 @@
   <div class="workspace">
     <header>
       <div class="course-switch" aria-label="切换课程"><span aria-current="page">MTH026 · 微积分学习室</span><a href="./algebra/">MTH028 ↗</a></div>
-      <a href="#settings">进度与备份</a>
+      <div class="calculus-header-tools"><a href="#offline" id="offline-link">离线使用</a><a href="#settings">进度与备份</a></div>
     </header>
-    <main id="app"></main>
+    <main id="app" tabindex="-1"></main>
     <footer>MTH026 · 微积分学习室</footer>
   </div>
   <div id="toast" role="status"></div>
@@ -36,5 +38,6 @@
   <script src="app.js?v=ddl-return1"></script>
   <script src="lesson-context.js?v=studio"></script>
   <script src="study.js?v=deadlines1"></script>
+  <script src="offline-assets.js?v=mth026-1"></script><script src="offline.js?v=mth026-1"></script>
 </body>
 </html>
