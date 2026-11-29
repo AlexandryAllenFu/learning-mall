@@ -39,13 +39,16 @@ function buildMathPractice() {
         b, [0, -b, b+1], math`The second derivative is $6\cdot${a}(x-${b})$, which changes sign at $x=${b}$.`);
       choice(calc('Ch5', 'integral'), math`Evaluate $\int_0^{${b}} (${2*a}x+1)\,dx$.`,
         a*b*b+b, [a*b*b, 2*a*b*b+b, a*b*b+b+1], math`An antiderivative is $${a}x^2+x$. Evaluate it at both bounds and subtract.`);
-      long(calc('Ch5', 'parts'), math`Evaluate $\int_0^{${b}} x e^{${a}x}\,dx$ using integration by parts.`,
+      choice(calc('Ch7 §7.1–7.2', 'basic-integral'), math`Evaluate $\int_0^{${b}} (${a}e^x+2)\,dx$.`,
+        math`${a}(e^{${b}}-1)+${2*b}`, [math`${a}e^{${b}}+${2*b}`, math`${a}(e^{${b}}-1)+${b}`, math`${a}(e-1)+${2*b+1}`],
+        'Use the antiderivative aeˣ + 2x, then subtract its nonzero value at the lower limit.');
+      long(calc('Ch7 §7.1–7.2', 'parts'), math`Evaluate $\int_0^{${b}} x e^{${a}x}\,dx$ using integration by parts.`,
         ['Choose $u=x$ and integrate the exponential.', 'Evaluate both terms at the two endpoints.'],
         math`An antiderivative is $\dfrac{x e^{${a}x}}{${a}}-\dfrac{e^{${a}x}}{${a*a}}$. Therefore the result is $\dfrac{${a*b-1}e^{${a*b}}+1}{${a*a}}$.`);
-      choice(calc('Ch7 §7.1–7.2', 'ode'), math`For $y'=${a}y$ and $y(0)=${b}$, find $y(2)$.`,
+      choice(calc('补充 · 微分方程', 'ode'), math`For $y'=${a}y$ and $y(0)=${b}$, find $y(2)$.`,
         math`${b}e^{${2*a}}`, [math`${b}e^{${a}}`, math`${b}e^{-${2*a}}`, math`${b}+${2*a}`],
         math`The solution is $y(x)=${b}e^{${a}x}$. Set $x=2$.`);
-      long(calc('Ch7 §7.1–7.2', 'separable'), math`Solve $y'=${2*a}x/y$ with $y(0)=-${b}$ and state the largest interval containing 0.`,
+      long(calc('补充 · 微分方程', 'separable'), math`Solve $y'=${2*a}x/y$ with $y(0)=-${b}$ and state the largest interval containing 0.`,
         ['Separate the variables.', 'Use the initial condition to fix the constant and the sign.', 'State the interval of validity.'],
         math`Integrate $y\,dy=${2*a}x\,dx$ to get $y^2=${2*a}x^2+C$. Then $C=${b*b}$ and the negative branch is $y=-\sqrt{${2*a}x^2+${b*b}}$. It never vanishes, so the interval is $\mathbb R$.`);
       choice(algebra('§1.1–1.9', 'system'), math`For $x+y=${a+b}$ and $x-y=${a-b}$, find $x$.`,

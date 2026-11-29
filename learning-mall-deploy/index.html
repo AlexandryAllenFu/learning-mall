@@ -174,8 +174,11 @@
   <script src="math-library.js?v=1"></script>
   <script src="speech.js?v=5"></script>
   <script src="scw-examples.js?v=1"></script>
+  <script src="scw-feedback.js?v=1"></script>
+  <script src="courseware-lessons.js?v=1"></script>
+  <script src="courseware-reader.js?v=1"></script>
   <script src="daily-practice.js?v=1"></script>
-  <script src="math-practice.js?v=2"></script>
+  <script src="math-practice.js?v=3"></script>
   <script>
     /* =========================================================================
        1. GROUNDED EXAM DATA & TEXTBOOK-GRADE CURRICULUM
@@ -388,24 +391,24 @@
           {
             id: 'm26-ch7',
             tag: 'Ch7 §7.1–7.2 ★期末新增',
-            title: '微分方程：建模、斜率场与分离变量法',
-            enTitle: 'Differential Equations (§7.1–7.2): Slope Fields & Separable Equations',
-            statusBadge: '期末新增重点',
+            title: '基本积分公式与分部积分',
+            enTitle: 'Basic Integration Rules and Integration by Parts (§7.1–7.2)',
+            statusBadge: '教材 §7.1–7.2',
             definitions: [
-              '<strong>微分方程与初值问题（IVP）</strong>：含未知函数及其导数的方程称为微分方程；附加条件 $y(x_0)=y_0$ 构成 IVP，用于唯一确定通解中的任意常数 $C$。',
-              '<strong>斜率场（Direction / Slope Field）</strong>：在平面格点 $(x,y)$ 处画出斜率为 $F(x,y)$ 的短线段，用于定性判断解曲线趋势与平衡解（Equilibrium Solution，即 $\\frac{dy}{dx}=0$）。'
+              String.raw`<strong>不定积分</strong>：在一个区间内，若 $F'(x)=f(x)$，则 $\int f(x)\,dx=F(x)+C$。求完要能用求导验回被积函数。`,
+              String.raw`<strong>分部积分</strong>：由 $(uv)'=u'v+uv'$ 得 $\int u\,dv=uv-\int v\,du$。选取 $u$ 与 $dv$ 时，先确认能求 $v$，再判断余下的积分是否更简单。`
             ],
             theorems: [
-              '<strong>可分离变量方程（Separable ODE）</strong>：形如 $\\frac{dy}{dx} = g(x)h(y)$ 的方程，步骤为：(1) 检查 $h(y)=0$ 对应的常值平衡解；(2) 当 $h(y)\\neq 0$ 时分离为 $\\frac{1}{h(y)}\\,dy = g(x)\\,dx$；(3) 两边积分（只需在右侧加一个 $+C$）；(4) 代入初值定 $C$ 并化简为显式 $y(x)$。'
+              String.raw`<strong>定积分形式</strong>：若 $u,v$ 在 $[a,b]$ 上连续可微，则 $\int_a^b u\,dv=[uv]_a^b-\int_a^b v\,du$。若改变量，须一致处理积分限。`
             ],
             example: {
-              question: 'Solve the initial-value problem: $\\frac{dy}{dx} = \\frac{x}{y}$, with $y(0) = -3$.',
-              hint: '分离变量 $y\\,dy = x\\,dx$，两边积分后注意初值 $y(0)=-3<0$ 决定了开根号取负分支！',
-              solution: 'Separate variables: $y\\,dy = x\\,dx$.\nIntegrate both sides:\n$$\\frac{y^2}{2} = \\frac{x^2}{2} + C_1 \\implies y^2 = x^2 + C.$$\nApply $y(0) = -3$: $(-3)^2 = 0^2 + C \\implies C = 9$, so $y^2 = x^2 + 9$.\nSince $y(0) = -3 < 0$, we must choose the negative square root:\n$$y(x) = -\\sqrt{x^2 + 9}.$$'
+              question: String.raw`Evaluate $\int_0^1 xe^{2x}\,dx$ using integration by parts.`,
+              hint: String.raw`选 $u=x$，$dv=e^{2x}dx$。注意 $v$ 的系数 $1/2$。`,
+              solution: String.raw`$du=dx$，$v=e^{2x}/2$。因此 $\int_0^1 xe^{2x}dx=[xe^{2x}/2]_0^1-\frac12[e^{2x}/2]_0^1=\frac{e^2+1}{4}$。先对 $xe^{2x}/2-e^{2x}/4$ 求导，再检查上下限。`
             },
             pitfalls: [
-              '开平方求显式解 $y = \\pm\\sqrt{\\cdots}$ 时直接默认取正号，忽略初值 $y(0)<0$ 应取负号。',
-              '指数型方程 $\\ln|y| = kt + C_1 \\implies y = \\pm e^{C_1} e^{kt} = A e^{kt}$ 中，忘记用初值确定 $A$ 的正负号。'
+              '漏掉指数函数原函数的链式系数。',
+              '只把积分限代入边界项的一半。应对整条原函数取上限减下限。'
             ]
           }
         ]
@@ -577,7 +580,7 @@
         explanation: 'On $[-2,2]$, $x^5\\cos x$ is odd (integral $= 0$), while $3x^2$ is even: $2\\int_0^2 3x^2\\,dx = 2[x^3]_0^2 = 16$.'
       },
       {
-        id: 'q-m26-5', course: 'MTH026', part: 'Part A · 单选题（3 分）', type: 'mcq', chapter: 'Ch7 §7.1–7.2',
+        id: 'q-m26-5', course: 'MTH026', part: 'Part A · 单选题（3 分）', type: 'mcq', chapter: '补充 · 微分方程',
         prompt: 'Which of the following is the solution to $\\frac{dy}{dx} = 2xy$ with $y(0) = 3$?',
         options: ['$y = 3e^{x^2}$', '$y = e^{x^2} + 2$', '$y = 3e^{2x}$', '$y = \\sqrt{2x^2 + 9}$'],
         answer: 0,
@@ -596,7 +599,7 @@
         explanation: 'Let $u = x \\implies du = dx$, $dv = e^{2x}dx \\implies v = \\frac{1}{2}e^{2x}$.\n$$\\int_0^1 xe^{2x}dx = \\left[\\frac{x}{2}e^{2x}\\right]_0^1 - \\frac{1}{2}\\int_0^1 e^{2x}dx = \\frac{e^2}{2} - \\left[\\frac{1}{4}e^{2x}\\right]_0^1 = \\frac{e^2}{2} - \\frac{e^2 - 1}{4} = \\frac{e^2 + 1}{4}.$$'
       },
       {
-        id: 'q-m26-7', course: 'MTH026', part: 'Part B · 综合大题（步骤分自检）', type: 'long', chapter: 'Ch7 §7.1–7.2',
+        id: 'q-m26-7', course: 'MTH026', part: 'Part B · 综合大题（步骤分自检）', type: 'long', chapter: '补充 · 微分方程',
         prompt: 'Solve the separable initial-value problem: $$\\frac{dy}{dx} = \\frac{3x^2 + 1}{2y}, \\quad y(1) = -2$$',
         rubric: [
           '正确分离变量：$2y\\,dy = (3x^2 + 1)\\,dx$',
@@ -1188,7 +1191,7 @@
         try {
           const tx = db.transaction(STORE_NAME, 'readonly');
           const req = tx.objectStore(STORE_NAME).getAll();
-          req.onsuccess = () => resolve([...COURSE_ORIGINALS, ...(req.result || [])]);
+          req.onsuccess = () => resolve([...COURSE_ORIGINALS, ...(req.result || []), ...memoryFiles]);
           req.onerror = () => resolve([...COURSE_ORIGINALS, ...memoryFiles]);
         } catch (e) {
           resolve([...COURSE_ORIGINALS, ...memoryFiles]);
@@ -1198,22 +1201,19 @@
 
     async function saveLibraryFile(record) {
       const db = await openLibraryDB();
-      if (!db) {
+      const keepForSession = () => {
         memoryFiles = [record, ...memoryFiles.filter(f => f.id !== record.id)];
-        return true;
-      }
-      return new Promise((resolve) => {
+        return false;
+      };
+      if (!db) return keepForSession();
+      return new Promise(resolve => {
         try {
           const tx = db.transaction(STORE_NAME, 'readwrite');
-          tx.objectStore(STORE_NAME).put(record);
           tx.oncomplete = () => resolve(true);
-          tx.onerror = () => {
-            memoryFiles = [record, ...memoryFiles];
-            resolve(true);
-          };
-        } catch (e) {
-          memoryFiles = [record, ...memoryFiles];
-          resolve(true);
+          tx.onabort = () => resolve(keepForSession());
+          tx.objectStore(STORE_NAME).put(record);
+        } catch {
+          resolve(keepForSession());
         }
       });
     }
@@ -1429,7 +1429,7 @@
     const STUDY_TASKS = {
       'exam-scw1': [25, 'scw1', '做一轮完整口语模拟。Part 1 准备 1 分钟、讲不超过 2 分钟。Part 2 换主题，即兴回答四题。', '回听最卡的一题，补上明确观点、理由和一个具体例子，再答一次。'],
       'ddl-fin001': [240, '', '先找出影响提交的阻塞项。确认分工、缺失数据和证据，再完成自己的小节并交给组员合稿。', '合稿、引用和提交责任都确认，交一份能直接提交的版本。'],
-      'exam-mth026': [480, 'MTH026', '先限时做积分或微分方程，再用随机单选和旧错题找失分点。出现同类错题时回到对应章节补方法。', '订正后合上解析复做，综合题写出关键步骤并检验答案。'],
+      'exam-mth026': [480, 'MTH026', '先限时做定积分或分部积分，再用随机单选和旧错题找失分点。出现同类错题时回到对应章节补方法。', '订正后合上解析复做，综合题写出关键步骤并检验答案。'],
       'exam-mth028': [480, 'MTH028', '优先练特征值、对角化综合题和秩、零空间填空。再用判断与选择检验概念。', '填空逐项验算，综合题写出特征空间与矩阵对应关系，然后闭卷复做错题。'],
       'exam-eap-final': [360, 'final1', '先测最弱一项。听力只放一遍，阅读先定位证据，写作先列论点再写约 300 词并引用课文。', '记下失分原因，复做一次薄弱题型。写作核查 2–5 处证据与对应参考文献。'],
       'exam-cct001': [240, '', '按课程范围做闭卷检索，先自测最不熟的概念，再查讲义校正。', '能用自己的话说明薄弱概念并举例。'],
@@ -1496,8 +1496,29 @@
       return {today, logged, tasks: dailyPractice.allocation(tasks, state.studyBudget, logged, worked)};
     }
 
-    function renderDailyPlan() {
-      const {today, logged, tasks} = getDailyPlan();
+    let visibleDailyPlan;
+    let manualPlanResult = '';
+    function describeReplan(previous, next) {
+      const before = previous?.tasks || [];
+      const oldBlocks = before.filter(task => task.minutesToday && !previous.logged[task.id]);
+      const newBlocks = next.tasks.filter(task => task.minutesToday && !next.logged[task.id]);
+      const oldSignatures = new Map(oldBlocks.map((task, i) => [task.id, i + ':' + task.minutesToday]));
+      const newSignatures = new Map(newBlocks.map((task, i) => [task.id, i + ':' + task.minutesToday]));
+      const changed = new Set([...oldSignatures.keys(), ...newSignatures.keys()]);
+      const changedCount = [...changed].filter(id => oldSignatures.get(id) !== newSignatures.get(id)).length;
+      const oldIds = new Set(before.map(task => task.id));
+      const newIds = new Set(next.tasks.map(task => task.id));
+      const added = next.tasks.filter(task => !oldIds.has(task.id)).length;
+      const removed = before.filter(task => !newIds.has(task.id)).length;
+      const minutes = newBlocks.reduce((sum,task) => sum + task.minutesToday, 0);
+      const first = newBlocks[0];
+      const changes = [added ? '新增 ' + added + ' 项' : '', removed ? '移出 ' + removed + ' 项' : '', changedCount ? '调整 ' + changedCount + ' 项时段或顺序' : '练习时段与顺序相同'].filter(Boolean).join('，');
+      return `已按最新 DDL 检查 ${next.tasks.length} 项。 ${changes}。 ${first ? '接下来先做「' + first.title + '」' + first.minutesToday + ' 分钟，今日还安排 ' + minutes + ' 分钟。' : '今日没有剩余安排。'}`;
+    }
+
+    function renderDailyPlan(plan = getDailyPlan()) {
+      visibleDailyPlan = plan;
+      const {today, logged, tasks} = plan;
       const scheduled = tasks.filter(task => task.minutesToday);
       const shortfall = tasks.reduce((total, task) =>
         total + Math.max(0, task.neededToday - (logged[task.id] ? 0 : task.minutesToday)), 0);
@@ -1519,6 +1540,7 @@
               <button id="refreshDailyPlan" type="button" class="px-3 py-2 rounded-lg border border-blue-300 dark:border-blue-700 text-blue-700 dark:text-blue-300 hover:bg-blue-50 dark:hover:bg-blue-950">现在重排</button>
             </div>
           </div>
+          <p id="dailyPlanResult" role="status" class="text-sm px-3 py-2 rounded-lg bg-blue-50 dark:bg-blue-950 empty:hidden">${escapeHtml(manualPlanResult)}</p>
           ${shortfall ? `<p class="rounded-xl p-3 text-sm bg-amber-50 text-amber-900 dark:bg-amber-950 dark:text-amber-200">按各项的目标完成时间计算，今天还有约 ${shortfall} 分钟未排入。先完成下面优先级最高的交付或自测，再给剩余工作留出时段。</p>` : ''}
           ${!tasks.length ? '<p class="text-sm">当前没有待处理的未来 DDL。添加新节点后会重新安排。</p>' : ''}
           <ol class="space-y-2">
@@ -1558,14 +1580,14 @@
         </section>`;
     }
 
-    function renderDashboard() {
+    function renderDashboard(plan) {
       const m26 = getCourseProgress('mth026');
       const m28 = getCourseProgress('mth028');
       const allDeadlines = [...PRESET_DEADLINES, ...state.customDeadlines].sort((a, b) => dailyPractice.deadlineTime(a.date) - dailyPractice.deadlineTime(b.date));
 
       return `
         <div class="space-y-6">
-          ${renderDailyPlan()}
+          ${renderDailyPlan(plan)}
           ${dailyPractice.deadlineTime(PRESET_DEADLINES[0].date) > Date.now() ? `
           <section class="rounded-2xl p-5 bg-gradient-to-r from-rose-600 via-rose-500 to-orange-500 text-white shadow-md">
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -1884,7 +1906,7 @@
                             <div class="text-xs font-semibold truncate">${escapeHtml(f.name)}</div>
                             <div class="text-[11px] text-slate-500">${formatBytes(f.size)} · ${f.url || f.chunks ? '站内原件' : new Date(f.createdAt).toLocaleDateString()}</div>
                           </div>
-                          <button data-preview-file="${f.id}" data-preview-chapter="${chapter.id}" class="shrink-0 px-2.5 py-1 rounded-lg text-xs font-medium bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-blue-500 transition">预览</button>
+                          <button data-preview-file="${f.id}" data-preview-chapter="${chapter.id}" class="shrink-0 px-2.5 py-1 rounded-lg text-xs font-medium bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-blue-500 transition">${coursewareKind(f) ? '课件精讲' : '预览'}</button>
                         </div>
                       `).join('')}
                     </div>
@@ -1897,150 +1919,27 @@
       `;
     }
 
-    /* =========================================================================
-       SCW1 6-DIMENSION SPEAKING EVALUATOR, ERROR CORRECTOR & BAND-UP COACH
-       ========================================================================= */
-    const GRAMMAR_RULES = [
-      { regex: /\bbecause\b[^.?!]{1,60}\bso\b/gi, err: 'because ... so 重复连词', fix: '英文中 because 和 so 不能连用，删去其中一个（如保留 Because..., [主句]）' },
-      { regex: /\b(although|though)\b[^.?!]{1,60}\bbut\b/gi, err: 'although/though ... but 重复连词', fix: '删去 but（如 Although..., [主句]）' },
-      { regex: /\bdiscuss\s+about\b/gi, err: 'discuss about 介词冗余', fix: 'discuss 是及物动词，直接说 discuss + 话题（或 talk about）' },
-      { regex: /\bcan\s+able\s+to\b/gi, err: 'can able to 情态动词叠用', fix: '改为 can + 动词原形 或 be able to' },
-      { regex: /\bknowledges\b/gi, err: 'knowledges 不可数名词复数错误', fix: 'knowledge 不可数，改为 knowledge 或 pieces of knowledge' },
-      { regex: /\binformations\b/gi, err: 'informations 不可数名词复数错误', fix: 'information 不可数，改为 information' },
-      { regex: /\bmore\s+better\b/gi, err: 'more better 双重比较级', fix: '改为 much better 或 significantly better' },
-      { regex: /\bvery\s+like\b/gi, err: 'very like 中式语序', fix: '改为 really enjoy / strongly favor / am passionate about' },
-      { regex: /\bis\s+depend\s+on\b/gi, err: 'is depend on 动词叠用', fix: '改为 depends on 或 is dependent on' },
-      { regex: /\bpeople\s+is\b/gi, err: 'people is 主谓不一致', fix: 'people 作“人们”恒为复数，改为 people are' },
-      { regex: /\bmake\s+me\s+feel\s+stress\b/gi, err: 'feel stress 词性错误', fix: '改为 make me feel stressed / cause significant stress' }
-    ];
-
-    const LEXICAL_UPGRADES = [
-      { regex: /\bvery\s+good\b/gi, weak: 'very good', upgrade: 'compelling / highly beneficial / advantageous' },
-      { regex: /\bvery\s+important\b/gi, weak: 'very important', upgrade: 'pivotal / indispensable / crucial' },
-      { regex: /\bmore\s+and\s+more\b/gi, weak: 'more and more', upgrade: 'an increasing number of / increasingly' },
-      { regex: /\ba\s+lot\s+of\b/gi, weak: 'a lot of', upgrade: 'a substantial amount of / numerous / widespread' },
-      { regex: /\bbig\s+problem\b/gi, weak: 'big problem', upgrade: 'pressing challenge / critical drawback' },
-      { regex: /\bnowadays\b/gi, weak: 'nowadays', upgrade: 'in contemporary society / today' },
-      { regex: /\bget\s+a\s+job\b/gi, weak: 'get a job', upgrade: 'secure employment / enter the job market' },
-      { regex: /\bgood\s+for\b/gi, weak: 'good for', upgrade: 'conducive to / beneficial for' },
-      { regex: /\bbad\s+for\b/gi, weak: 'bad for', upgrade: 'detrimental to / harmful to' }
-    ];
-
-    const scwWords = text => text.match(/[A-Za-z]+(?:['’‑-][A-Za-z]+)*/g) || [];
-    function evaluateScwTranscript(text, partType) {
-      const cleaned = (text || '').trim();
-      const words = scwWords(cleaned);
-      const wc = words.length;
-      const sentences = cleaned ? cleaned.split(/[.!?]+/).map(s => s.trim()).filter(Boolean) : [];
-
-      if (wc < 12) {
-        return {
-          band: '0',
-          overallScore: 0,
-          wordCount: wc,
-          sentenceCount: sentences.length,
-          dims: [
-            { name: partType === 'part1' ? 'Part 1 任务完成' : 'Part 2 问答展开', score: 0, note: '内容过短（少于 12 词），无法构成有效口语作答。' },
-            { name: '流利度与长度', score: 0, note: partType === 'part1' ? 'Part 1 需讲满接近 2 分钟（约 180–240 词）。' : 'Part 2 每题至少 3–4 句（约 55–90 词）。' },
-            { name: '词汇与学术语域', score: 0, note: '暂无足够语料评估。' },
-            { name: '语法准确与复杂度', score: 0, note: '暂无足够语料评估。' },
-            { name: '逻辑结构与衔接', score: 0, note: '缺少立场、理由与例证。' },
-            { name: '发音与语速自检', score: 0, note: '建议录音回听重音与停顿。' }
-          ],
-          grammarErrors: [],
-          lexicalUpgrades: [],
-          missingStruct: ['请先说出或粘贴你的英文作答（Part 1 建议 180–240 词，Part 2 单题建议 55–90 词）。'],
-          actionPlan: ['先点「开始语音转写」直接口说一遍，或把你准备的英文逐字稿贴进来，立刻为你按 6 维评分并纠错。']
-        };
-      }
-
-      // Check structure signals
-      const hasStance = /\b(in my view|from my perspective|i strongly believe|i would argue|i think|i prefer|i contend|in my opinion|personally|yes,|no,|it depends)\b/i.test(cleaned);
-      const hasSignpost = /\b(firstly|first of all|secondly|moreover|furthermore|in addition|on the other hand|however|therefore|overall|in short|to conclude|finally)\b/i.test(cleaned);
-      const hasExample = /\b(for example|for instance|such as|take .* as an example|specifically|in practice|like when)\b/i.test(cleaned);
-      const hasCounter = /\b(admittedly|granted|although|even though|while|critics|some argue|on the other hand|nevertheless|yet)\b/i.test(cleaned);
-
-      // Grammar & Lexical checks
-      const grammarErrors = [];
-      GRAMMAR_RULES.forEach(r => {
-        const matches = cleaned.match(r.regex);
-        if (matches) grammarErrors.push({ matched: matches[0], err: r.err, fix: r.fix });
-      });
-
-      const lexicalUpgrades = [];
-      LEXICAL_UPGRADES.forEach(r => {
-        const matches = cleaned.match(r.regex);
-        if (matches) lexicalUpgrades.push({ weak: matches[0], upgrade: r.upgrade });
-      });
-      const iThinkMatches = cleaned.match(/\bi think\b/gi) || [];
-      if (iThinkMatches.length >= 2) {
-        lexicalUpgrades.push({ weak: `I think（重复 ${iThinkMatches.length} 次）`, upgrade: '交替使用 From my perspective / I would contend that / In my view' });
-      }
-
-      // Unique academic vocabulary ratio
-      const lowerWords = words.map(w => w.toLowerCase().replace(/[^a-z'-]/g, '')).filter(Boolean);
-      const uniqueRatio = new Set(lowerWords).size / Math.max(lowerWords.length, 1);
-      const longWords = lowerWords.filter(w => w.length >= 7).length;
-      const longWordRatio = longWords / Math.max(lowerWords.length, 1);
-
-      // Complex grammar signals
-      const complexMatches = (cleaned.match(/\b(which|whereas|although|provided that|unless|not only|rather than|because|however|therefore|if)\b/gi) || []).length;
-
-      // Dimension scoring (0-100 scale mapped to B1..C1)
-      const targetMin = partType === 'part1' ? 165 : 50;
-      const targetIdeal = partType === 'part1' ? 210 : 75;
-      let lengthScore = wc >= targetIdeal ? 92 : wc >= targetMin ? 80 : wc >= targetMin * 0.65 ? 68 : 54;
-
-      let taskScore = 58 + (hasStance ? 12 : 0) + (hasExample ? 14 : 0) + (hasCounter ? 10 : 0) + (wc >= targetMin ? 6 : 0);
-      taskScore = Math.min(96, taskScore);
-
-      let structScore = 55 + (hasStance ? 12 : 0) + (hasSignpost ? 15 : 0) + (hasExample ? 10 : 0) + (hasCounter ? 8 : 0);
-      structScore = Math.min(95, structScore);
-
-      let vocabScore = Math.round(58 + Math.min(20, longWordRatio * 95) + Math.min(18, uniqueRatio * 24) - lexicalUpgrades.length * 4);
-      vocabScore = Math.max(48, Math.min(96, vocabScore));
-
-      let gramScore = Math.round(72 + Math.min(20, complexMatches * 4) - grammarErrors.length * 9);
-      gramScore = Math.max(45, Math.min(95, gramScore));
-
-      const deliveryScore = Math.round((lengthScore + structScore) / 2);
-      const avg = Math.round((taskScore + lengthScore + vocabScore + gramScore + structScore + deliveryScore) / 6);
-
-      const band = avg >= 86 ? 'C1' : avg >= 78 ? 'B2+' : avg >= 70 ? 'B2' : avg >= 62 ? 'B1+' : 'B1';
-
-      const missingStruct = [];
-      if (!hasStance) missingStruct.push('缺少明确立场开篇句（建议开场 10 秒内直接给出观点，如 From my perspective, ...）。');
-      if (!hasSignpost) missingStruct.push('缺少结构信号词（如 Firstly / Secondly / Therefore），考官难以听清你的逻辑分层。');
-      if (!hasExample) missingStruct.push('缺少具体例证（SCW1 明确要求带例子，用 For instance / For example 补一个校园或生活案例）。');
-      if (partType === 'part1' && !hasCounter) missingStruct.push('缺少让步反驳句（加入 Admittedly, ... However, ... 是从 B2+ 冲上 C1 的关键分水岭）。');
-      if (wc < targetMin) missingStruct.push(partType === 'part1'
-        ? `篇幅偏短（当前 ${wc} 词，接近 2 分钟正常语速约需 180–230 词），容易提前冷场。`
-        : `回答偏短（当前 ${wc} 词），Part 2 切忌只答一两句话，建议扩展到 60–85 词（观点 + 机制 + 例子）。`);
-
-      const actionPlan = [];
-      if (grammarErrors.length > 0) actionPlan.push(`先清零 ${grammarErrors.length} 处硬伤语法（如 ${grammarErrors[0].err}），这类错误在录音回听里最容易拉低语法档位。`);
-      if (missingStruct.length > 0) actionPlan.push(missingStruct[0]);
-      if (lexicalUpgrades.length > 0) actionPlan.push(`把口语高频平替词（如 "${lexicalUpgrades[0].weak}"）升级为学术表达 "${lexicalUpgrades[0].upgrade.split('/')[0].trim()}"。`);
-      if (actionPlan.length < 3) actionPlan.push('对照上方 C1 High-Analysis 范文的 [Reason 2 + Counter-argument] 段，再开 2 分钟倒计时重说一轮并争取提档！');
-
-      return {
-        band,
-        overallScore: avg,
-        wordCount: wc,
-        sentenceCount: sentences.length,
-        dims: [
-          { name: partType === 'part1' ? 'Part 1 任务完成' : 'Part 2 问答展开', score: taskScore, note: hasExample ? '有观点且含例证支撑' : '需补充具体例子支撑论点' },
-          { name: '流利度与篇幅', score: lengthScore, note: `共 ${wc} 词 / ${sentences.length} 句（目标 ≥ ${targetMin} 词）` },
-          { name: '词汇与学术语域', score: vocabScore, note: lexicalUpgrades.length ? `发现 ${lexicalUpgrades.length} 处可升档表达` : '学术词汇密度较好' },
-          { name: '语法准确与复杂度', score: gramScore, note: grammarErrors.length ? `检测到 ${grammarErrors.length} 处语法错误` : `未检出典型语法错误，含 ${complexMatches} 处复合结构` },
-          { name: '逻辑结构与衔接', score: structScore, note: hasCounter ? '具备正反思辨与过渡词' : '建议增加让步转折句冲击 C1' },
-          { name: '发音与节奏自检', score: deliveryScore, note: '语音清晰度与停顿建议结合下方复盘再练一遍' }
-        ],
-        grammarErrors,
-        lexicalUpgrades,
-        missingStruct,
-        actionPlan
-      };
+    function renderLanguageReview(review) {
+      return `
+        <section class="space-y-3" aria-label="逐句纠错">
+          <div class="flex flex-wrap gap-2 items-baseline"><h3 class="text-base font-bold">逐句纠错</h3>
+            <span class="rounded-lg bg-rose-100 text-rose-900 dark:bg-rose-950 dark:text-rose-200 px-2 py-1 text-xs">${review.flags.length} 处命中规则</span></div>
+          ${review.flags.length ? `<ol class="space-y-3">${review.flags.map(flag => `
+            <li class="rounded-xl p-3 border border-slate-200 dark:border-slate-700 space-y-1.5 text-sm">
+              <h4 class="font-semibold">${escapeHtml(flag.label)}</h4>
+              <div><span class="font-medium text-rose-700 dark:text-rose-300">原句</span> <span lang="en">${escapeHtml(flag.context)}</span></div>
+              <div><span class="font-medium text-emerald-700 dark:text-emerald-300">建议改成</span> <span lang="en">${escapeHtml(flag.revised)}</span></div>
+              <p class="text-xs text-slate-600 dark:text-slate-300">${escapeHtml(flag.reason)}</p>
+            </li>`).join('')}</ol>`
+            : '<p class="text-sm text-slate-600 dark:text-slate-300">这次没有命中已覆盖的语法规则。接下来可用下面的检查点复述。</p>'}
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-950 p-3 space-y-2 text-sm">
+            <h4 class="font-semibold">下一次具体改哪里</h4>
+            ${review.opening ? `<p>你的开头 <q lang="en">${escapeHtml(review.opening)}</q></p>` : ''}
+            ${review.style ? `<p>检查 <strong lang="en">${escapeHtml(review.style.word)}</strong> 在这句里的含义。 <q lang="en">${escapeHtml(review.style.context)}</q> ${escapeHtml(review.style.advice)}</p>` : ''}
+            ${review.example ? `<p>你给的例子 <q lang="en">${escapeHtml(review.example)}</q>。复述时检查它是否证明了前一句理由。</p>` : ''}
+            <p>${escapeHtml(review.practice)}</p>
+          </div>
+        </section>`;
     }
 
     const scwDateTime = new Intl.DateTimeFormat('zh-CN', {
@@ -2104,7 +2003,7 @@
               <details class="text-xs p-2 rounded-lg bg-slate-50 dark:bg-slate-950/60">
                 <summary class="cursor-pointer space-y-1">
                   <time datetime="${Number.isFinite(h.at) ? new Date(h.at).toISOString() : ''}" class="font-semibold tabular-nums">${Number.isFinite(h.at) ? scwDateTime.format(h.at) : '时间未记录'}</time>
-                  <div>${escapeHtml(h.topic)} · ${scwPartName(h.part)}${h.questionLabel ? ' · ' + escapeHtml(h.questionLabel) : ''} · ${Number(h.wordCount)} 词 · ${escapeHtml(h.band)}（${Number(h.score)} 分）</div>
+                  <div>${escapeHtml(h.topic)} · ${scwPartName(h.part)}${h.questionLabel ? ' · ' + escapeHtml(h.questionLabel) : ''} · ${Number(h.wordCount)} 词 · ${h.band ? escapeHtml(h.band) + '（' + Number(h.score) + ' 分，旧版估计）' : '逐句诊断'}</div>
                 </summary>
                 <div class="pt-2 space-y-2">
                   ${h.prompt ? `<p lang="en" class="font-semibold">${escapeHtml(h.prompt)}</p>` : ''}
@@ -2158,7 +2057,7 @@
       const p1Idx = state.eapPart1Idx || 0;
       const p2Idx = state.eapPart2Idx || 0;
       const reviewedAttempt = state.scwHistory.find(attempt => attempt.id === state.scwReviewId);
-      const rev = reviewedAttempt?.transcript ? evaluateScwTranscript(reviewedAttempt.transcript, reviewedAttempt.part) : null;
+      const rev = reviewedAttempt?.transcript ? reviewScwLanguage(reviewedAttempt.transcript, reviewedAttempt.part) : null;
       const essay = state.essayRound;
       const mins = String(Math.floor(scwTimerSeconds / 60)).padStart(2, '0');
       const secs = String(scwTimerSeconds % 60).padStart(2, '0');
@@ -2262,71 +2161,20 @@
                   ${renderScwOriginals(part2Topic, 'part2')}
                 </section>
 
-                <section id="scwReview" tabindex="-1" ${rev ? '' : 'hidden'}>
-                  ${rev ? `<h2 class="text-base font-bold">${scwPartName(reviewedAttempt.part)} · ${escapeHtml(reviewedAttempt.questionLabel)} · 本次反馈</h2>
-                    <p class="text-xs text-slate-500 mt-1">${scwDateTime.format(reviewedAttempt.at)} · 中国时间</p>` : ''}
+                <section id="scwReview" class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 space-y-4" tabindex="-1" ${rev ? '' : 'hidden'}>
                   ${rev ? `
-                    <div class="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-4">
-                      <!-- Band Summary -->
-                      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-950/40 dark:to-indigo-950/40 border border-blue-200 dark:border-blue-900">
-                        <div>
-                          <div class="text-xs font-semibold text-blue-700 dark:text-blue-300">SCW1 综合预估档位（C1 / B2+ / B2 / B1+ / B1 / 0）</div>
-                          <div class="flex items-baseline gap-2.5 mt-1">
-                            <span class="text-3xl font-extrabold text-blue-700 dark:text-blue-300">${rev.band}</span>
-                            <span class="text-sm font-semibold text-slate-600 dark:text-slate-300">综合分 ${rev.overallScore} / 100 · ${rev.wordCount} 词</span>
-                          </div>
-                        </div>
-                        <div class="text-xs text-slate-600 dark:text-slate-300 max-w-xs">
-                          ${rev.band === 'C1' ? '结构较完整。下一轮换新题，检查能否维持同样的表现。' : rev.band === 'B2+' ? '已经很接近 C1，补齐下方标出的让步转折或词汇升档即可冲顶。' : '建议先按下方纠错清单改掉硬伤与结构缺口，再重说一轮！'}
-                        </div>
-                      </div>
-
-                      <!-- 6 Dimension Breakdown -->
-                      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5">
-                        ${rev.dims.map(d => `
-                          <div class="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/50 space-y-1">
-                            <div class="flex items-center justify-between text-xs">
-                              <span class="font-semibold">${d.name}</span>
-                              <span class="font-bold ${d.score >= 85 ? 'text-emerald-600' : d.score >= 70 ? 'text-blue-600' : 'text-amber-600'}">${d.score}</span>
-                            </div>
-                            <div class="h-1.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
-                              <div class="h-full ${d.score >= 85 ? 'bg-emerald-500' : d.score >= 70 ? 'bg-blue-500' : 'bg-amber-500'}" style="width:${d.score}%"></div>
-                            </div>
-                            <div class="text-[11px] text-slate-500 leading-snug">${d.note}</div>
-                          </div>
-                        `).join('')}
-                      </div>
-
-                      <!-- Grammar Corrections & Lexical Upgrades -->
-                      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                        <div class="p-3.5 rounded-xl border border-rose-200 dark:border-rose-900/60 bg-rose-50/40 dark:bg-rose-950/20 space-y-2">
-                          <div class="text-xs font-bold text-rose-700 dark:text-rose-300">语法与表达硬伤纠错（${rev.grammarErrors.length}）</div>
-                          ${rev.grammarErrors.length === 0 ? `<div class="text-xs text-slate-600 dark:text-slate-300">未检测到典型中式语法硬伤（如 because...so、discuss about 等），继续保持！</div>` : `
-                            <ul class="space-y-1.5 text-xs">
-                              ${rev.grammarErrors.map(g => `<li><span class="px-1.5 py-0.5 rounded bg-rose-100 dark:bg-rose-900/50 text-rose-700 dark:text-rose-200 font-mono">${escapeHtml(g.matched)}</span> → <strong>${escapeHtml(g.err)}</strong>：${escapeHtml(g.fix)}</li>`).join('')}
-                            </ul>
-                          `}
-                        </div>
-
-                        <div class="p-3.5 rounded-xl border border-amber-200 dark:border-amber-900/60 bg-amber-50/40 dark:bg-amber-950/20 space-y-2">
-                          <div class="text-xs font-bold text-amber-800 dark:text-amber-300">C1 词汇升档替换建议（${rev.lexicalUpgrades.length}）</div>
-                          ${rev.lexicalUpgrades.length === 0 ? `<div class="text-xs text-slate-600 dark:text-slate-300">未发现高频口语平庸词（如 very good / more and more / a lot of）。</div>` : `
-                            <ul class="space-y-1.5 text-xs">
-                              ${rev.lexicalUpgrades.map(l => `<li><span class="line-through text-slate-400">${escapeHtml(l.weak)}</span> → <strong class="text-emerald-700 dark:text-emerald-300">${escapeHtml(l.upgrade)}</strong></li>`).join('')}
-                            </ul>
-                          `}
-                        </div>
-                      </div>
-
-                      <!-- Next-Round Action Plan -->
-                      <div class="p-3.5 rounded-xl border border-emerald-200 dark:border-emerald-900/60 bg-emerald-50/40 dark:bg-emerald-950/20 space-y-1.5">
-                        <div class="text-xs font-bold text-emerald-800 dark:text-emerald-300">下一轮复盘提升重点</div>
-                        <ul class="space-y-1 text-xs text-slate-700 dark:text-slate-200 list-disc list-inside">
-                          ${rev.actionPlan.map(a => `<li>${escapeHtml(a)}</li>`).join('')}
-                        </ul>
-                      </div>
+                    <div>
+                      <h2 class="text-base font-bold">${scwPartName(reviewedAttempt.part)} · ${escapeHtml(reviewedAttempt.questionLabel)} · 本次反馈</h2>
+                      <p class="text-xs text-slate-500 mt-1">${scwDateTime.format(reviewedAttempt.at)} · 中国时间 · ${reviewedAttempt.wordCount} 词</p>
+                      <p class="text-sm mt-2" lang="en">${escapeHtml(reviewedAttempt.prompt)}</p>
                     </div>
-                  ` : ''}
+                    ${renderLanguageReview(rev)}
+                    <section class="border-t border-slate-200 dark:border-slate-800 pt-3 space-y-2">
+                      <label for="scwRevision" class="block text-sm font-semibold">用改好的原句重新作答</label>
+                      <textarea id="scwRevision" rows="5" lang="en" class="w-full rounded-lg p-3 text-sm border border-slate-300 dark:border-slate-700 dark:bg-slate-950">${escapeHtml(reviewedAttempt.transcript)}</textarea>
+                      <button type="button" id="scwCheckRevision" class="rounded-lg px-3 py-2 bg-blue-600 text-white text-sm">复查修改</button>
+                      <div id="scwRevisionResult" class="space-y-3" aria-live="polite"></div>
+                    </section>` : ''}
                 </section>
               </div>
             </div>
@@ -2426,6 +2274,7 @@
       return QUESTIONS.filter(q => {
         if (state.practiceFilter.course !== 'ALL' && q.course !== state.practiceFilter.course) return false;
         if (state.practiceFilter.chapter !== 'ALL' && q.chapter !== state.practiceFilter.chapter) return false;
+        if (state.practiceFilter.chapter === 'ALL' && !state.practiceFilter.wrongOnly && q.chapter === '补充 · 微分方程') return false;
         if (state.practiceFilter.type !== 'ALL' && q.type !== state.practiceFilter.type) return false;
         if (state.practiceFilter.wrongOnly && !state.wrongIds.includes(q.id)) return false;
         return true;
@@ -2578,7 +2427,7 @@
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-2">
               <div>
                 <h1 class="text-lg font-bold">统一资料库（上传即绑定章节）</h1>
-                <p class="text-xs text-slate-500 mt-0.5">修复原站“只进本地门户不进资料库”问题：上传的 PDF/PPTX/图片会自动存入 IndexedDB 并直接挂载到你选择的课程章节页。</p>
+                <p class="text-xs text-slate-500 mt-0.5">上传后会存到当前浏览器并绑定章节。PPTX 可按页打开精讲，和同章节教材、讲义和原题对照学习。</p>
               </div>
               <div class="text-xs text-slate-500 bg-slate-100 dark:bg-slate-800 px-3 py-1.5 rounded-xl shrink-0">
                 已入库 <strong>${libraryFiles.length}</strong> 份（站内原件 ${COURSE_ORIGINALS.length} 份） · 总大小 <strong>${formatBytes(totalSize)}</strong>
@@ -2654,7 +2503,7 @@
                       </div>
                     </div>
                     <div class="flex items-center gap-2 shrink-0">
-                      <button data-preview-file="${f.id}" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300 hover:bg-blue-100 transition">预览</button>
+                      <button data-preview-file="${f.id}" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300 hover:bg-blue-100 transition">${coursewareKind(f) ? '课件精讲' : '预览'}</button>
                       ${f.url || f.chunks ? '' : `<button data-delete-file="${f.id}" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition" title="删除"><i data-lucide="trash-2" class="w-4 h-4"></i></button>`}
                     </div>
                   </div>
@@ -2669,12 +2518,12 @@
     /* =========================================================================
        8. MASTER RENDER & EVENT BINDING
        ========================================================================= */
-    function renderApp() {
+    function renderApp(plan) {
       updateNavHighlights();
       const main = document.getElementById('appMain');
       if (!main) return;
 
-      if (state.view === 'dashboard') main.innerHTML = renderDashboard();
+      if (state.view === 'dashboard') main.innerHTML = renderDashboard(plan);
       else if (state.view === 'mth026') main.innerHTML = renderCourseView('mth026');
       else if (state.view === 'mth028') main.innerHTML = renderCourseView('mth028');
       else if (state.view === 'eap045') main.innerHTML = renderEapView();
@@ -2693,11 +2542,12 @@
         renderApp();
       });
       document.getElementById('refreshDailyPlan')?.addEventListener('click', () => {
+        const plan = getDailyPlan();
+        manualPlanResult = describeReplan(visibleDailyPlan, plan);
         state.lastManualPlanAt = Date.now();
         persistState();
-        renderApp();
+        renderApp(plan);
         document.getElementById('refreshDailyPlan')?.focus({preventScroll: true});
-        showToast('已按最新 DDL 和学习进度重排。', 'success');
       });
       document.querySelectorAll('[data-plan-log]').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -2861,13 +2711,13 @@
         const transcript = (state.scwDrafts[key] || '').trim();
         if (!transcript) return showToast('先录音或输入本题作答。', 'info');
         const index = scwQuestionIndex(part);
-        const result = evaluateScwTranscript(transcript, part);
+        const wordCount = scwWords(transcript).length;
         const attempt = {
           id: globalThis.crypto?.randomUUID?.() ?? String(Date.now()) + '-' + Math.random().toString(36).slice(2), at: Date.now(), part, transcript,
           topic: SCW1_TOPICS[part === 'part1' ? state.speakingRound.topicIndex : state.speakingRound.part2Index].topic,
           prompt: state.speakingRound[part][index].text,
           questionLabel: part === 'part1' ? '选项 ' + (index === 0 ? 'A' : 'B') : 'Q' + (index + 1),
-          band: result.band, score: result.overallScore, wordCount: result.wordCount
+          wordCount
         };
         const previousReview = state.scwReviewId;
         state.scwHistory.unshift(attempt);
@@ -2884,7 +2734,7 @@
         renderApp();
         const field = document.getElementById('scwTranscriptInput-' + part);
         field?.focus({preventScroll: true});
-        showToast(`已保存 ${scwPartName(part)} 独立作答 · ${result.wordCount} 词`, 'success');
+        showToast(`已保存 ${scwPartName(part)} 独立作答 · ${wordCount} 词`, 'success');
       }));
       document.querySelectorAll('[data-scw-clear]').forEach(button => button.addEventListener('click', () => {
         const part = button.dataset.scwClear;
@@ -2900,6 +2750,28 @@
         renderApp();
         document.getElementById('scwReview')?.focus();
       }));
+      document.getElementById('scwCheckRevision')?.addEventListener('click', () => {
+        const attempt = state.scwHistory.find(item => item.id === state.scwReviewId);
+        const text = document.getElementById('scwRevision').value.trim();
+        const result = document.getElementById('scwRevisionResult');
+        if (!text) { result.textContent = '输入修改后的作答再复查。'; return; }
+        const before = reviewScwLanguage(attempt.transcript, attempt.part);
+        const after = reviewScwLanguage(text, attempt.part);
+        const compare = (a,b) => {
+          const counts = new Map();
+          b.forEach(item => { const key = item.label + '|' + item.original.toLowerCase(); counts.set(key,(counts.get(key)||0)+1); });
+          return a.filter(item => {
+            const key = item.label + '|' + item.original.toLowerCase(), left = counts.get(key) || 0;
+            if (!left) return true;
+            counts.set(key,left - 1);
+            return false;
+          });
+        };
+        const resolved = compare(before.flags,after.flags), added = compare(after.flags,before.flags);
+        result.innerHTML = `<p class="text-sm font-medium">原稿命中 ${before.flags.length} 处，修改后 ${after.flags.length} 处。已改掉 ${resolved.length} 处，新增 ${added.length} 处。</p>
+          ${resolved.length ? `<p class="text-sm">已改掉：${resolved.map(item => `<q lang="en">${escapeHtml(item.original.trim())}</q>`).join(' · ')}</p>` : ''}
+          ${renderLanguageReview(after)}`;
+      });
       scwSpeech.bind();
       const randTopicBtn = document.getElementById('randomTopicBtn');
       if (randTopicBtn) {
@@ -3204,6 +3076,7 @@
     async function handleFileUpload(fileList, course, chapterId, note) {
       if (!fileList || fileList.length === 0) return;
       let count = 0;
+      let lastRecord, temporary = 0;
       for (const file of Array.from(fileList)) {
         const record = {
           id: 'file-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7),
@@ -3216,18 +3089,121 @@
           createdAt: Date.now(),
           blob: file
         };
-        await saveLibraryFile(record);
+        if (!await saveLibraryFile(record)) temporary++;
+        lastRecord = record;
         count++;
       }
       libraryFiles = await getAllLibraryFiles();
-      showToast(`已将 ${count} 份课件入库并绑定到「${getChapterLabelById(chapterId)}」`, 'success');
+      showToast(temporary ? `已打开课件，${temporary} 份仅在本次页面会话中可用。` : `已将 ${count} 份课件入库并绑定到「${getChapterLabelById(chapterId)}」`, temporary ? 'warn' : 'success');
       renderApp();
+      if (count === 1 && coursewareKind(lastRecord)) void openFilePreview(lastRecord.id, chapterId);
     }
 
-    async function openFilePreview(fileId, chapterId) {
+    function lectureSources(lesson) {
+      return `<ul class="space-y-1.5 text-sm">${lesson.sources.map(([source,page,label]) => source.startsWith('../')
+        ? `<li><a class="text-blue-700 dark:text-blue-300 underline" href="${source}#page=${page}" target="_blank" rel="noopener">${escapeHtml(label)}</a></li>`
+        : `<li><button type="button" class="text-blue-700 dark:text-blue-300 underline text-left" data-lecture-source="${escapeHtml(source)}" data-page="${page}">${escapeHtml(label)}</button></li>`).join('')}</ul>`;
+    }
+
+    function lectureCard(lesson, index) {
+      return `
+        <article class="p-4 sm:p-5 space-y-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+          <div class="flex flex-wrap items-center gap-2 justify-between">
+            <h3 class="text-base font-bold">${escapeHtml(lesson.title)}</h3>
+            <button type="button" class="px-3 py-2 rounded-lg border text-sm font-semibold" data-read-lecture="${index}">听这一讲</button>
+          </div>
+          <p class="text-sm p-3 bg-blue-50 dark:bg-blue-950 rounded-lg">${escapeHtml(lesson.concept)}</p>
+          <ol class="space-y-3 list-decimal pl-5 text-sm leading-relaxed">
+            ${lesson.steps.map(([name, explanation]) => `<li><strong>${escapeHtml(name)}</strong><p class="mt-0.5">${escapeHtml(explanation)}</p></li>`).join('')}
+          </ol>
+          <details class="p-3 bg-slate-50 dark:bg-slate-950 rounded-lg text-sm">
+            <summary class="cursor-pointer font-semibold">自测 · ${escapeHtml(lesson.check[0])}</summary>
+            <p class="mt-2">${escapeHtml(lesson.check[1])}</p>
+          </details>
+          <div class="space-y-1.5"><h4 class="text-xs font-semibold">教材与资料库原题</h4>${lectureSources(lesson)}</div>
+        </article>`;
+    }
+
+    function bindLectureSources(body) {
+      body.querySelectorAll('[data-lecture-source]').forEach(button => button.addEventListener('click', () => {
+        openFilePreview(button.dataset.lectureSource, undefined, Number(button.dataset.page));
+      }));
+    }
+
+    function renderPptLesson(body, file, slides, selected) {
+      const slide = slides[selected];
+      const matched = matchCourseware(slide, file);
+      matched.sort((a,b) => Number(b.chapter === file.chapterId) - Number(a.chapter === file.chapterId));
+      const related = libraryFiles.filter(record => record.id !== file.id && record.course === file.course &&
+        [record.chapterId, ...(record.chapterIds || [])].includes(file.chapterId)).slice(0,8);
+      body.innerHTML = `
+        <section class="w-full space-y-4">
+          <div class="rounded-xl border border-blue-200 dark:border-blue-900 bg-blue-50 dark:bg-blue-950 p-4 space-y-2">
+            <h3 class="font-bold">课件精讲</h3>
+            <label for="lectureSlide" class="text-sm font-medium">按原始放映顺序选页</label>
+            <select id="lectureSlide" class="block w-full min-w-0 text-sm rounded-lg p-2 bg-white dark:bg-slate-900">
+              ${slides.map((page,i) => `<option value="${i}" ${i === selected ? 'selected' : ''}>第 ${page.number} 页${page.paragraphs.length ? ' · ' + escapeHtml(page.paragraphs[0].slice(0,75)) : ''}</option>`).join('')}
+            </select>
+          </div>
+          <details open class="rounded-xl border border-slate-200 dark:border-slate-700 p-3 text-sm">
+            <summary class="cursor-pointer font-semibold">课件证据 · 第 ${slide.number} 页文字</summary>
+            ${slide.paragraphs.length ? `<ul class="mt-2 list-disc pl-5 space-y-0.5 break-words">${slide.paragraphs.map(line => `<li>${escapeHtml(line)}</li>`).join('')}</ul>`
+              : '<p class="mt-2">这一页没有可提取文字。请打开原件查看图像、扫描或公式。</p>'}
+            ${slide.hasVisuals ? '<p class="mt-2 text-xs text-slate-500">本页还有图形内容，图表与图片请和原件对照。</p>' : ''}
+          </details>
+          ${matched.length ? `<p class="text-sm text-slate-600 dark:text-slate-300">以下讲解依据本页可读文字匹配，包含推导、演算、验算和原件入口。</p>${matched.map(lectureCard).join('')}`
+            : '<p class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950 text-sm">本页没有匹配到已校对的讲解。可以展开本页原文和下方同章节资料继续对照。</p>'}
+          <p id="lectureAudioStatus" class="text-xs text-slate-500 empty:hidden" role="status"></p>
+          ${related.length ? `<details class="p-3 border border-slate-200 dark:border-slate-700 rounded-xl text-sm">
+            <summary class="cursor-pointer font-semibold">资料库 · 同章节资料</summary>
+            <ul class="mt-2 space-y-2">${related.map(record => `<li><button type="button" class="text-blue-700 dark:text-blue-300 underline text-left" data-lecture-source="${escapeHtml(record.id)}">${escapeHtml(record.name)}</button></li>`).join('')}</ul>
+          </details>` : ''}
+        </section>`;
+      const select = body.querySelector('#lectureSlide');
+      select.addEventListener('change', () => {
+        globalThis.speechSynthesis?.cancel();
+        renderPptLesson(body,file,slides,Number(select.value));
+        body.querySelector('#lectureSlide')?.focus({preventScroll:true});
+      });
+      body.querySelectorAll('[data-read-lecture]').forEach(button => button.addEventListener('click', () => {
+        const status = body.querySelector('#lectureAudioStatus');
+        if (!globalThis.speechSynthesis || !globalThis.SpeechSynthesisUtterance) {
+          status.textContent = '这台设备的浏览器未提供朗读。可以阅读上方讲解。';
+          return;
+        }
+        if (button.textContent === '停止朗读') {
+          speechSynthesis.cancel();
+          button.textContent = '听这一讲';
+          status.textContent = '朗读已停止。';
+          return;
+        }
+        speechSynthesis.cancel();
+        body.querySelectorAll('[data-read-lecture]').forEach(item => { item.textContent = '听这一讲'; });
+        const lesson = matched[Number(button.dataset.readLecture)];
+        const voice = new SpeechSynthesisUtterance(lesson.title + '。' + lesson.read + '。现在暂停想一想：' + lesson.check[0]);
+        voice.lang = 'zh-CN';
+        voice.rate = 0.92;
+        const chineseVoice = speechSynthesis.getVoices().find(item => /^zh[-_]/i.test(item.lang));
+        if (chineseVoice) voice.voice = chineseVoice;
+        button.textContent = '停止朗读';
+        status.textContent = '正在朗读讲解。';
+        voice.onend = () => { button.textContent = '听这一讲'; status.textContent = '朗读完成。'; };
+        voice.onerror = event => {
+          if (event.error === 'interrupted' || event.error === 'canceled') return;
+          button.textContent = '听这一讲';
+          status.textContent = '朗读无法播放。请检查设备的中文语音设置。';
+        };
+        speechSynthesis.speak(voice);
+      }));
+      renderMath(body);
+      bindLectureSources(body);
+    }
+
+    async function openFilePreview(fileId, chapterId, sourcePage) {
       const f = libraryFiles.find(item => item.id === fileId);
       if (!f) return;
       const revision = ++previewRevision;
+      globalThis.speechSynthesis?.cancel();
       if (currentPreviewUrl) URL.revokeObjectURL(currentPreviewUrl);
       currentPreviewUrl = null;
       const modal = document.getElementById('previewModal');
@@ -3237,6 +3213,8 @@
       document.getElementById('previewMeta').textContent = f.course.toUpperCase() + ' · ' + formatBytes(f.size);
       download.removeAttribute('href');
       download.download = f.filename || f.name;
+      body.classList.toggle('items-start', Boolean(coursewareKind(f)));
+      body.classList.toggle('items-center', !coursewareKind(f));
       body.textContent = '正在读取原件…';
       modal.classList.remove('hidden');
       refreshIcons();
@@ -3261,7 +3239,19 @@
         }
         if (!url) throw Error('找不到原件');
         download.href = url;
-        if (f.type.startsWith('image/')) {
+        if (coursewareKind(f) === 'pptx') {
+          body.textContent = '正在读取幻灯片并匹配教材讲解…';
+          try {
+            const slides = await readCourseware(blob || await (await fetch(url)).blob());
+            if (revision !== previewRevision) return;
+            const firstMatch = slides.findIndex(slide => matchCourseware(slide,f).length > 0);
+            renderPptLesson(body, f, slides, Math.max(0,firstMatch));
+          } catch (error) {
+            if (revision === previewRevision) body.textContent = error.message || '无法提取此 PPTX 的文字。';
+          }
+        } else if (coursewareKind(f) === 'ppt') {
+          body.textContent = '这是旧版 .ppt 文件。请在 PowerPoint 中另存为 .pptx 后上传，即可打开逐页讲解。';
+        } else if (f.type.startsWith('image/')) {
           const image = document.createElement('img');
           image.src = url;
           image.alt = f.name;
@@ -3269,7 +3259,7 @@
           body.replaceChildren(image);
         } else if (f.type === 'application/pdf' || f.name.toLowerCase().endsWith('.pdf')) {
           const frame = document.createElement('iframe');
-          const page = f.pages?.[chapterId];
+          const page = sourcePage || f.pages?.[chapterId];
           frame.src = page ? url + '#page=' + page : url;
           frame.title = f.name;
           frame.className = 'w-full h-[68vh] rounded-lg border border-slate-200 dark:border-slate-700 bg-white';
@@ -3359,6 +3349,7 @@
 
     document.getElementById('closePreviewBtn').addEventListener('click', () => {
       previewRevision++;
+      globalThis.speechSynthesis?.cancel();
       if (currentPreviewUrl) URL.revokeObjectURL(currentPreviewUrl);
       currentPreviewUrl = null;
       document.getElementById('previewModal').classList.add('hidden');
