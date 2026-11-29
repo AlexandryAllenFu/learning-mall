@@ -172,6 +172,7 @@
   <div id="toast" class="fixed bottom-5 right-5 z-50 hidden max-w-sm px-4 py-2.5 rounded-xl text-xs font-medium shadow-lg border transition-all"></div>
 
   <script src="math-library.js?v=1"></script>
+  <script src="speech.js?v=1"></script>
   <script>
     /* =========================================================================
        1. GROUNDED EXAM DATA & TEXTBOOK-GRADE CURRICULUM
@@ -1916,8 +1917,12 @@
       };
     }
 
-    let speechRecognition = null;
-    let isRecordingSpeech = false;
+    const scwSpeech = createSpeechTranscriber(text => {
+      state.scwTranscript = [String(state.scwTranscript || '').trim(), text].filter(Boolean).join('\n');
+      const field = document.getElementById('scwTranscriptInput');
+      if (field) field.value = state.scwTranscript;
+      persistState();
+    });
 
     function renderEapView() {
       const topicObj = SCW1_TOPICS[state.eapTopicIdx] || SCW1_TOPICS[0];
@@ -2078,7 +2083,7 @@
                         <i data-lucide="sparkles" class="w-4 h-4 text-blue-600"></i>
                         <span>口语作答打分、纠错与复盘提升</span>
                       </h2>
-                      <p class="text-xs text-slate-500 mt-0.5">支持麦克风实时语音转写（Chrome/Edge）或直接输入/粘贴你刚才说的话，按 SCW1 六项官方标准打分纠错。</p>
+                      <p class="text-xs text-slate-500 mt-0.5">用本机 Whisper 英语模型转写完整录音。首次需要联网下载模型（约 77 MB），录音在浏览器内处理。可回听并修改转写后再复盘。</p>
                     </div>
                     <div class="flex gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-lg">
                       <button data-scw-eval-part="part1" class="px-2.5 py-1 rounded-md text-xs font-semibold ${state.scwPracticePart === 'part1' ? 'bg-blue-600 text-white' : 'text-slate-600 dark:text-slate-300'}">评 Part 1（2分钟）</button>
@@ -2086,14 +2091,18 @@
                     </div>
                   </div>
 
-                  <textarea id="scwTranscriptInput" rows="5" placeholder="点击下方「麦克风语音转写」直接开口说，或把你刚才说的英文内容敲/粘贴在这里（示例：In my view, universities should allow AI because...）..." class="w-full p-3.5 rounded-xl text-sm leading-relaxed border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-blue-500">${escapeHtml(state.scwTranscript)}</textarea>
+                  <textarea id="scwTranscriptInput" rows="5" placeholder="点击下方「开始录音转写」直接开口说，或把你刚才说的英文内容敲/粘贴在这里（示例：In my view, universities should allow AI because...）..." class="w-full p-3.5 rounded-xl text-sm leading-relaxed border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-blue-500">${escapeHtml(state.scwTranscript)}</textarea>
 
                   <div class="flex flex-wrap items-center justify-between gap-2">
                     <div class="flex flex-wrap gap-2">
-                      <button id="scwMicBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold ${isRecordingSpeech ? 'bg-rose-600 text-white animate-pulse' : 'bg-slate-900 dark:bg-white text-white dark:text-slate-900'} transition">
+                      <button id="scwMicBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-900 dark:bg-white text-white dark:text-slate-900 aria-pressed:bg-rose-600 aria-pressed:text-white disabled:opacity-50 transition">
                         <i data-lucide="mic" class="w-3.5 h-3.5"></i>
-                        <span>${isRecordingSpeech ? '正在录音转写（点击停止）' : '麦克风语音转写 (EN)'}</span>
+                        <span>开始录音转写</span>
                       </button>
+                      <label class="inline-flex flex-wrap items-center gap-2 text-xs">选录音转写
+                        <input id="scwAudioFile" type="file" accept="audio/*,.m4a,.webm" class="max-w-full">
+                      </label>
+                      <button id="scwRetryAudio" type="button" hidden class="text-xs underline disabled:opacity-50">重新转写这段录音</button>
                       <button id="scwEvaluateBtn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-blue-600 text-white hover:bg-blue-700 transition">
                         <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
                         <span>立即打分 & 纠错复盘</span>
@@ -2102,6 +2111,8 @@
                     <button id="scwClearTranscriptBtn" type="button" class="text-xs text-slate-400 hover:text-rose-500">清空内容</button>
                   </div>
 
+                  <p id="scwSpeechStatus" role="status" aria-live="polite" class="text-sm text-slate-600 dark:text-slate-300"></p>
+                  <audio id="scwAudioPlayback" controls hidden class="max-w-full" aria-label="回听本次录音"></audio>
                   ${rev ? `
                     <div class="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-4">
                       <!-- Band Summary -->
@@ -2637,56 +2648,7 @@
           renderApp();
         });
       }
-      const scwMicBtn = document.getElementById('scwMicBtn');
-      if (scwMicBtn) {
-        scwMicBtn.addEventListener('click', () => {
-          const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-          if (!SpeechRec) {
-            showToast('当前预览浏览器不支持 Web Speech 录音转写，请直接粘贴或输入英文作答，或导出 index.html 用 Chrome 打开即可语音转写。', 'warn');
-            return;
-          }
-          if (isRecordingSpeech && speechRecognition) {
-            isRecordingSpeech = false;
-            try { speechRecognition.stop(); } catch (e) {}
-            renderApp();
-            return;
-          }
-          try {
-            speechRecognition = new SpeechRec();
-            speechRecognition.lang = 'en-US';
-            speechRecognition.continuous = true;
-            speechRecognition.interimResults = true;
-            let baseText = (state.scwTranscript || '').trim();
-            speechRecognition.onresult = (event) => {
-              let transcript = '';
-              for (let i = 0; i < event.results.length; i++) {
-                transcript += event.results[i][0].transcript + ' ';
-              }
-              const combined = (baseText ? baseText + ' ' : '') + transcript.trim();
-              state.scwTranscript = combined;
-              const ta = document.getElementById('scwTranscriptInput');
-              if (ta) ta.value = combined;
-              persistState();
-            };
-            speechRecognition.onerror = () => {
-              isRecordingSpeech = false;
-              showToast('麦克风权限未开启或环境受限，请直接输入英文作答。', 'warn');
-              renderApp();
-            };
-            speechRecognition.onend = () => {
-              isRecordingSpeech = false;
-              renderApp();
-            };
-            isRecordingSpeech = true;
-            speechRecognition.start();
-            showToast('开始英语语音转写，请直接对着麦克风作答...', 'info');
-            renderApp();
-          } catch (e) {
-            isRecordingSpeech = false;
-            showToast('无法启动麦克风，请直接输入或粘贴英文作答。', 'warn');
-          }
-        });
-      }
+      scwSpeech.bind();
       const randTopicBtn = document.getElementById('randomTopicBtn');
       if (randTopicBtn) {
         randTopicBtn.addEventListener('click', () => {
