@@ -171,6 +171,7 @@
   <!-- Toast Notification -->
   <div id="toast" class="fixed bottom-5 right-5 z-50 hidden max-w-sm px-4 py-2.5 rounded-xl text-xs font-medium shadow-lg border transition-all"></div>
 
+  <script src="math-library.js?v=1"></script>
   <script>
     /* =========================================================================
        1. GROUNDED EXAM DATA & TEXTBOOK-GRADE CURRICULUM
@@ -1185,15 +1186,15 @@
 
     async function getAllLibraryFiles() {
       const db = await openLibraryDB();
-      if (!db) return memoryFiles;
+      if (!db) return [...COURSE_ORIGINALS, ...memoryFiles];
       return new Promise((resolve) => {
         try {
           const tx = db.transaction(STORE_NAME, 'readonly');
           const req = tx.objectStore(STORE_NAME).getAll();
-          req.onsuccess = () => resolve(req.result || []);
-          req.onerror = () => resolve(memoryFiles);
+          req.onsuccess = () => resolve([...COURSE_ORIGINALS, ...(req.result || [])]);
+          req.onerror = () => resolve([...COURSE_ORIGINALS, ...memoryFiles]);
         } catch (e) {
-          resolve(memoryFiles);
+          resolve([...COURSE_ORIGINALS, ...memoryFiles]);
         }
       });
     }
@@ -1281,7 +1282,8 @@
     }
 
     let state = loadState();
-    let libraryFiles = [];
+    let libraryFiles = [...COURSE_ORIGINALS];
+    let previewRevision = 0;
     let currentPreviewUrl = null;
     let scwTimerInterval = null;
     let scwTimerSeconds = 60;
@@ -1579,12 +1581,21 @@
       `;
     }
 
+    function renderMathGuidance(chapterId) {
+      const steps = COURSE_GUIDANCE[chapterId];
+      if (!steps) return '';
+      return `<section class="bg-blue-50 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800 rounded-xl p-4 space-y-2">
+        <h3 class="text-sm font-bold">跟着原件练</h3>
+        <ol class="list-decimal pl-5 text-sm space-y-1">${steps.map(step => `<li>${escapeHtml(step)}</li>`).join('')}</ol>
+      </section>`;
+    }
+
     function renderCourseView(courseKey) {
       const course = COURSES[courseKey];
       const activeId = state.activeChapter[courseKey] || course.chapters[0].id;
       const chapter = course.chapters.find(c => c.id === activeId) || course.chapters[0];
       const masteryStatus = state.mastery[chapter.id] || 'todo';
-      const boundFiles = libraryFiles.filter(f => f.chapterId === chapter.id);
+      const boundFiles = libraryFiles.filter(f => f.chapterIds?.includes(chapter.id) || f.chapterId === chapter.id);
 
       return `
         <div class="space-y-4">
@@ -1721,7 +1732,8 @@
                   </ul>
                 </section>
 
-                <!-- Section 5: Bound Courseware Library for THIS Chapter -->
+                ${renderMathGuidance(chapter.id)}
+                <!-- Bound Courseware Library for THIS Chapter -->
                 <section class="pt-4 border-t border-slate-100 dark:border-slate-800 space-y-3">
                   <div class="flex flex-wrap items-center justify-between gap-2">
                     <h3 class="text-sm font-bold flex items-center gap-2">
@@ -1744,9 +1756,9 @@
                         <div class="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/50 flex items-center justify-between gap-2">
                           <div class="min-w-0">
                             <div class="text-xs font-semibold truncate">${escapeHtml(f.name)}</div>
-                            <div class="text-[11px] text-slate-500">${formatBytes(f.size)} · ${new Date(f.createdAt).toLocaleDateString()}</div>
+                            <div class="text-[11px] text-slate-500">${formatBytes(f.size)} · ${f.url || f.chunks ? '站内原件' : new Date(f.createdAt).toLocaleDateString()}</div>
                           </div>
-                          <button data-preview-file="${f.id}" class="shrink-0 px-2.5 py-1 rounded-lg text-xs font-medium bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-blue-500 transition">预览</button>
+                          <button data-preview-file="${f.id}" data-preview-chapter="${chapter.id}" class="shrink-0 px-2.5 py-1 rounded-lg text-xs font-medium bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-blue-500 transition">预览</button>
                         </div>
                       `).join('')}
                     </div>
@@ -1931,6 +1943,12 @@
             </div>
           </div>
 
+          <section class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 space-y-2">
+            <h2 class="text-base font-semibold">怎么用课文练到考场</h2>
+            <p class="text-sm">先看课文，选一个段落写 6–10 个词的主旨和一句证据。盖住原文口头复述，再用不同措辞答一个追问，最后回到原文核对有无改变范围或作者立场。</p>
+            <p class="text-sm">练听力时先扫题干，只听一遍，记录观点转折和关键词。回听时标记漏听原因。练写作时先列自己的立场，再选原文证据，解释它能支撑哪一句判断并按课程要求标注出处。</p>
+            <p class="text-sm">上传 EAP045 课本或讲义后，可以在资料库选择 EAP045 查询和预览。练习自评仅用于复盘。</p>
+          </section>
           ${state.eapTab === 'scw1' ? `
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
               <!-- Left Column: Timer + 10 Topics + Score History -->
@@ -2205,11 +2223,14 @@
 
       return `
         <div class="space-y-5">
-          <!-- Streamlined Filter Header (Zero 3-step pre-quiz!) -->
+          <section class="flex flex-wrap gap-3 text-sm">
+          <a class="underline text-blue-700 dark:text-blue-300" href="../#questions/0" target="_blank" rel="noopener">MTH026 原题题库（128 题）</a>
+          <a class="underline text-blue-700 dark:text-blue-300" href="../algebra/#questions/0" target="_blank" rel="noopener">MTH028 原题题库（151 题）</a>
+          </section>
           <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
             <div>
-              <h1 class="text-lg font-bold">期末真题题型直通刷题</h1>
-              <p class="text-xs text-slate-500 mt-0.5">已砍掉原站拖节奏的 3 步前置选择题，直接按期末试卷结构刷题（快捷键：← / → 切题）。</p>
+              <h1 class="text-lg font-bold">期末题型练习</h1>
+              <p class="text-xs text-slate-500 mt-0.5">以下是按考试题型编排的训练题。课程作业和 Quiz 原题可从这里打开（快捷键：← / → 切题）。</p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
               <select id="pracCourseSel" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950">
@@ -2338,7 +2359,7 @@
                 <p class="text-xs text-slate-500 mt-0.5">修复原站“只进本地门户不进资料库”问题：上传的 PDF/PPTX/图片会自动存入 IndexedDB 并直接挂载到你选择的课程章节页。</p>
               </div>
               <div class="text-xs text-slate-500 bg-slate-100 dark:bg-slate-800 px-3 py-1.5 rounded-xl shrink-0">
-                已入库 <strong>${libraryFiles.length}</strong> 份 · 占用 <strong>${formatBytes(totalSize)}</strong>
+                已入库 <strong>${libraryFiles.length}</strong> 份（站内原件 ${COURSE_ORIGINALS.length} 份） · 总大小 <strong>${formatBytes(totalSize)}</strong>
               </div>
             </div>
 
@@ -2405,14 +2426,14 @@
                         <span class="text-sm font-semibold truncate">${escapeHtml(f.name)}</span>
                       </div>
                       <div class="text-xs text-slate-500 flex flex-wrap gap-x-3">
-                        <span>绑定章节：<strong>${escapeHtml(getChapterLabelById(f.chapterId))}</strong></span>
+                        <span>绑定章节：<strong>${escapeHtml((f.chapterIds || [f.chapterId]).map(getChapterLabelById).join(' / '))}</strong></span>
                         <span>${formatBytes(f.size)}</span>
                         ${f.note ? `<span>备注：${escapeHtml(f.note)}</span>` : ''}
                       </div>
                     </div>
                     <div class="flex items-center gap-2 shrink-0">
                       <button data-preview-file="${f.id}" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300 hover:bg-blue-100 transition">预览</button>
-                      <button data-delete-file="${f.id}" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition" title="删除"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                      ${f.url || f.chunks ? '' : `<button data-delete-file="${f.id}" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition" title="删除"><i data-lucide="trash-2" class="w-4 h-4"></i></button>`}
                     </div>
                   </div>
                 `).join('')}
@@ -2532,7 +2553,7 @@
 
       // Preview & delete library files
       document.querySelectorAll('[data-preview-file]').forEach(btn => {
-        btn.addEventListener('click', () => openFilePreview(btn.dataset.previewFile));
+        btn.addEventListener('click', () => openFilePreview(btn.dataset.previewFile, btn.dataset.previewChapter));
       });
       document.querySelectorAll('[data-delete-file]').forEach(btn => {
         btn.addEventListener('click', async () => {
@@ -2895,7 +2916,8 @@
             chapterId: f.chapterId,
             chapterLabel: getChapterLabelById(f.chapterId),
             note: f.note || '',
-            relativePath: `assets/courseware/${f.course}/${f.name}`
+            relativePath: f.url || (f.chunks ? null : `assets/courseware/${f.course}/${f.name}`),
+            ...(f.chunks ? {parts: f.chunks.map(chunk => chunk.url)} : {})
           }));
           downloadJsonFile('courseware-manifest.json', { exportedAt: new Date().toISOString(), files: manifest });
           showToast('已导出 courseware-manifest.json', 'success');
@@ -2967,33 +2989,71 @@
       renderApp();
     }
 
-    function openFilePreview(fileId) {
-      const f = libraryFiles.find(x => x.id === fileId);
+    async function openFilePreview(fileId, chapterId) {
+      const f = libraryFiles.find(item => item.id === fileId);
       if (!f) return;
+      const revision = ++previewRevision;
       if (currentPreviewUrl) URL.revokeObjectURL(currentPreviewUrl);
-      currentPreviewUrl = URL.createObjectURL(f.blob);
-
-      document.getElementById('previewTitle').textContent = f.name;
-      document.getElementById('previewMeta').textContent = `${f.course.toUpperCase()} · ${getChapterLabelById(f.chapterId)} · ${formatBytes(f.size)}`;
-      const dl = document.getElementById('previewDownloadLink');
-      dl.href = currentPreviewUrl;
-      dl.download = f.name;
-
+      currentPreviewUrl = null;
+      const modal = document.getElementById('previewModal');
       const body = document.getElementById('previewBody');
-      if (f.type.startsWith('image/')) {
-        body.innerHTML = `<img src="${currentPreviewUrl}" alt="${escapeHtml(f.name)}" class="max-w-full max-h-[70vh] rounded-lg shadow" />`;
-      } else if (f.type === 'application/pdf' || f.name.toLowerCase().endsWith('.pdf')) {
-        body.innerHTML = `<iframe src="${currentPreviewUrl}" class="w-full h-[68vh] rounded-lg border border-slate-200 dark:border-slate-700 bg-white"></iframe>`;
-      } else if (f.type.startsWith('text/') || f.name.toLowerCase().endsWith('.md') || f.name.toLowerCase().endsWith('.txt')) {
-        f.blob.text().then(txt => {
-          body.innerHTML = `<pre class="w-full text-xs leading-relaxed whitespace-pre-wrap p-4 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 max-h-[68vh] overflow-auto">${escapeHtml(txt)}</pre>`;
-        });
-      } else {
-        body.innerHTML = `<div class="text-center space-y-2 p-6"><div class="text-sm font-semibold">该格式（${escapeHtml(f.name.split('.').pop())}）暂不支持浏览器内嵌渲染</div><p class="text-xs text-slate-500">文件已安全绑定到本章节资料库，点击右上角「下载原件」即可用本地软件打开。</p></div>`;
-      }
-
-      document.getElementById('previewModal').classList.remove('hidden');
+      const download = document.getElementById('previewDownloadLink');
+      document.getElementById('previewTitle').textContent = f.name;
+      document.getElementById('previewMeta').textContent = f.course.toUpperCase() + ' · ' + formatBytes(f.size);
+      download.removeAttribute('href');
+      download.download = f.filename || f.name;
+      body.textContent = '正在读取原件…';
+      modal.classList.remove('hidden');
       refreshIcons();
+      let blob = f.blob, url = f.url;
+      try {
+        if (f.chunks) {
+          const pieces = [];
+          for (const chunk of f.chunks) {
+            const response = await fetch(chunk.url);
+            if (!response.ok) throw Error('分卷无法读取');
+            const piece = await response.blob();
+            if (piece.size !== chunk.size) throw Error('分卷不完整');
+            if (revision !== previewRevision) return;
+            pieces.push(piece);
+          }
+          blob = new Blob(pieces, {type:'application/pdf'});
+        }
+        if (revision !== previewRevision) return;
+        if (blob) {
+          currentPreviewUrl = URL.createObjectURL(blob);
+          url = currentPreviewUrl;
+        }
+        if (!url) throw Error('找不到原件');
+        download.href = url;
+        if (f.type.startsWith('image/')) {
+          const image = document.createElement('img');
+          image.src = url;
+          image.alt = f.name;
+          image.className = 'max-w-full max-h-[70vh] rounded-lg shadow';
+          body.replaceChildren(image);
+        } else if (f.type === 'application/pdf' || f.name.toLowerCase().endsWith('.pdf')) {
+          const frame = document.createElement('iframe');
+          const page = f.pages?.[chapterId];
+          frame.src = page ? url + '#page=' + page : url;
+          frame.title = f.name;
+          frame.className = 'w-full h-[68vh] rounded-lg border border-slate-200 dark:border-slate-700 bg-white';
+          body.replaceChildren(frame);
+        } else if (f.type.startsWith('text/') || /\.(md|txt)$/i.test(f.name)) {
+          const response = blob ? null : await fetch(url);
+          if (response && !response.ok) throw Error('原件无法读取');
+          const content = await (blob || response).text();
+          if (revision !== previewRevision) return;
+          const pre = document.createElement('pre');
+          pre.className = 'w-full text-xs whitespace-pre-wrap p-4 max-h-[68vh] overflow-auto';
+          pre.textContent = content;
+          body.replaceChildren(pre);
+        } else {
+          body.textContent = '该格式可用「下载原件」保存，再在本地软件打开。';
+        }
+      } catch {
+        if (revision === previewRevision) body.textContent = '无法打开原件。请检查网络后重试。';
+      }
     }
 
     function downloadJsonFile(filename, dataObj) {
@@ -3062,6 +3122,9 @@
     });
 
     document.getElementById('closePreviewBtn').addEventListener('click', () => {
+      previewRevision++;
+      if (currentPreviewUrl) URL.revokeObjectURL(currentPreviewUrl);
+      currentPreviewUrl = null;
       document.getElementById('previewModal').classList.add('hidden');
     });
 
