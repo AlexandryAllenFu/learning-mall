@@ -9,7 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script>
-    if (window.tailwind) tailwind.config = {
+    tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
@@ -75,7 +75,7 @@
       </nav>
 
       <div class="flex items-center gap-1.5 shrink-0">
-        <button id="downloadIndexBtn" type="button" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800 hover:bg-blue-100 transition" title="导出本页 HTML 副本">
+        <button id="downloadIndexBtn" type="button" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800 hover:bg-blue-100 transition" title="下载完整 index.html 覆盖到你的 GitHub Pages 仓库">
           <i data-lucide="rocket" class="w-3.5 h-3.5"></i>
           <span>导出 index.html 部署</span>
         </button>
@@ -89,7 +89,6 @@
       </div>
     </div>
 
-    <nav aria-label="原站导航" class="flex flex-wrap gap-4 max-w-screen-xl mx-auto px-4 py-2 text-sm"><a class="underline" href="../">微积分原站与离线</a><a class="underline" href="../algebra/">线性代数原站与离线</a><a class="underline" href="../deadlines/">个人 DDL</a></nav>
     <!-- Mobile Navigation Drawer -->
     <div id="mobileNav" class="hidden lg:hidden border-t border-slate-200 dark:border-slate-800 px-4 py-2 bg-white/95 dark:bg-slate-900/95">
       <div class="grid grid-cols-3 gap-1.5">
@@ -178,11 +177,20 @@
        ========================================================================= */
     const PRESET_DEADLINES = [
       {
+        id: 'exam-scw1',
+        course: 'EAP045',
+        title: 'SCW1 一对一口语考核',
+        date: '2026-11-30T12:30:00',
+        venue: 'BS390B（SIP 校区，非 FB/LS）',
+        weight: '占 15%',
+        urgent: true,
+        rules: 'EAP045-22 组 No.1（学号 2687916）。必须 12:15 前到门口，带学生证，晚于 12:30 直接 0 分。'
+      },
+      {
         id: 'ddl-fin001',
         course: 'FIN001',
         title: 'FIN001 小组报告截止',
-        date: '2026-12-14',
-        dateOnly: true,
+        date: '2026-12-14T23:59:00',
         venue: '线上提交',
         weight: '占 70%',
         urgent: false,
@@ -241,7 +249,7 @@
     ];
 
     const STUDY_ROADMAP = [
-      { phase: '今晚（11/29）', focus: '只攻 SCW1', detail: '用下方模拟器完整练 1 轮 Part 1 + 1 轮 Part 2，重点练 Technology 和 Jobs，准备好学生证并核对校方通知中的考场与路线。' },
+      { phase: '今晚（11/29）', focus: '只攻 SCW1', detail: '用下方模拟器完整练 1 轮 Part 1 + 1 轮 Part 2，重点练 Technology 和 Jobs，准备好学生证并确认 BS390B 路线。' },
       { phase: '12/1 – 12/13', focus: '主攻双数学 + 推进 FIN001', detail: '先吃透 MTH028 填空（全对才给分）与特征值/对角化大题，再刷 MTH026 Ch5 积分与 Ch7 微分方程选择/大题，同步复盘期中错题。' },
       { phase: '12/14 – 12/15', focus: '连续两场数学期末', detail: '14 日下午 MTH026，当晚严禁熬夜；15 日下午 MTH028，考前带好 Casio fx82es 系列计算器与黑/蓝笔。' },
       { phase: '12/16 – 12/28', focus: '转入 EAP045 期末', detail: '每天练一段“只听一遍”的听力，重点练 300 词议论文 + 2–5 处资料引用与 Reference 规范格式。' }
@@ -1422,11 +1430,11 @@
               <div class="space-y-1.5">
                 <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/20 text-xs font-semibold">
                   <i data-lucide="alert-triangle" class="w-3.5 h-3.5"></i>
-                  <span>口语考核练习</span>
+                  <span>最近一场考核 · 周一 11 月 30 日 12:30</span>
                 </div>
-                <h1 class="text-lg sm:text-xl font-bold">EAP045 SCW1 一对一口语考核</h1>
+                <h1 class="text-lg sm:text-xl font-bold">EAP045 SCW1 一对一口语考核 · BS390B（No.1 · 学号 2687916）</h1>
                 <p class="text-xs sm:text-sm text-rose-50 leading-relaxed">
-                  提前至少 15 分钟到场并带学生证。考试场次和地点请查阅校方通知。练习话题： <strong>Technology</strong> 和 <strong>Jobs</strong>！
+                  <strong>12:15 前必须到门口等候</strong>，必带学生证，晚于 12:30 直接 0 分。地点在 SIP 校区 BS390B（不是 FB/LS 楼）。今晚只攻一件事：练熟 <strong>Technology</strong> 和 <strong>Jobs</strong>！
                 </p>
               </div>
               <button data-goto="eap045" class="shrink-0 px-4 py-2.5 rounded-xl bg-white text-rose-600 font-semibold text-xs sm:text-sm hover:bg-rose-50 transition shadow-sm flex items-center justify-center gap-1.5">
@@ -1518,9 +1526,9 @@
               </div>
               <div class="space-y-2.5">
                 ${allDeadlines.map(item => {
-                  const cd = item.dateOnly ? {label:'时刻待确认', badgeClass:'bg-slate-100 text-slate-700'} : computeCountdown(item.date);
+                  const cd = computeCountdown(item.date);
                   const dObj = new Date(item.date);
-                  const dateStr = item.dateOnly ? item.date : isNaN(dObj) ? escapeHtml(item.date) : `${dObj.getMonth()+1}月${dObj.getDate()}日 ${String(dObj.getHours()).padStart(2,'0')}:${String(dObj.getMinutes()).padStart(2,'0')}`;
+                  const dateStr = isNaN(dObj) ? item.date : `${dObj.getMonth()+1}月${dObj.getDate()}日 ${String(dObj.getHours()).padStart(2,'0')}:${String(dObj.getMinutes()).padStart(2,'0')}`;
                   const isCustom = !PRESET_DEADLINES.some(p => p.id === item.id);
                   return `
                     <div class="p-3.5 rounded-xl border ${item.urgent ? 'border-rose-300 dark:border-rose-800 bg-rose-50/50 dark:bg-rose-950/20' : 'border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/40'} flex flex-col sm:flex-row sm:items-start justify-between gap-2.5">
@@ -1930,7 +1938,7 @@
                 <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 space-y-4">
                   <div class="flex items-center justify-between">
                     <h2 class="text-sm font-bold">真实考场倒计时</h2>
-                    <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 dark:bg-rose-900/50 dark:text-rose-300">提前 15 分钟到场</span>
+                    <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 dark:bg-rose-900/50 dark:text-rose-300">BS390B · 12:15 到场</span>
                   </div>
                   <div class="grid grid-cols-3 gap-1.5">
                     <button data-scw-mode="prep" class="py-1.5 rounded-lg text-[11px] font-medium border ${scwTimerMode === 'prep' ? 'bg-amber-500 text-slate-950 border-amber-500 font-semibold' : 'border-slate-200 dark:border-slate-700'}">准备 1:00</button>
@@ -3105,6 +3113,12 @@
     });
 
     window.addEventListener('load', async () => {
+      if ('serviceWorker' in navigator) {
+        try {
+          const regs = await navigator.serviceWorker.getRegistrations();
+          regs.forEach(r => r.unregister());
+        } catch (e) {}
+      }
       applyTheme();
       libraryFiles = await getAllLibraryFiles();
       renderApp();
