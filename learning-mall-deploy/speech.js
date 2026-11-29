@@ -48,6 +48,32 @@ function createSpeechTranscriber(reportText) {
     clipTranscribed = false;
   }
 
+  function normalizeQuiet(samples) {
+    // Measure short frames after removing DC and low-frequency rumble.
+    const filtered = new Float32Array(samples.length);
+    const frameSize = sampleRate / 50;
+    const levels = [];
+    let baseline = 0, peak = 0, energy = 0;
+    for (let i = 0; i < samples.length; i++) {
+      baseline += .026 * (samples[i] - baseline);
+      const value = samples[i] - baseline;
+      filtered[i] = value;
+      energy += value * value;
+      peak = Math.max(peak, Math.abs(value));
+      if ((i+1) % frameSize === 0) {
+        levels.push(Math.sqrt(energy / frameSize));
+        energy = 0;
+      }
+    }
+    const active = levels.filter(level => level >= .000003).sort((a,b) => a-b);
+    if (active.length < 6) throw Error('这一段几乎没有录到声音。请回听录音，检查麦克风或靠近后重试。');
+    const reference = active[Math.floor((active.length-1) * .9)];
+    if (reference >= .025) return {samples, boost:0};
+    const gain = Math.max(1, Math.min(1024, .055/reference, .95/peak));
+    for (let i = 0; i < filtered.length; i++) filtered[i] *= gain;
+    return {samples:filtered, boost:Math.round(20 * Math.log10(gain))};
+  }
+
   async function samplesFor(blob) {
     const OfflineContext = window.OfflineAudioContext || window.webkitOfflineAudioContext;
     if (!OfflineContext) throw Error('此浏览器无法解码录音。');
@@ -58,10 +84,8 @@ function createSpeechTranscriber(reportText) {
       const input = audio.getChannelData(c);
       for (let i = 0; i < input.length; i++) samples[i] += input[i] / audio.numberOfChannels;
     }
-    let voiced = 0;
-    for (const sample of samples) if (Math.abs(sample) > .002) voiced++;
-    if (audio.duration < .4 || voiced < 1600) throw Error('录到的声音太少。请回听录音，检查麦克风或靠近后重试。');
-    return samples;
+    if (audio.duration < .4) throw Error('录音太短，请再说一句完整的话后重试。');
+    return normalizeQuiet(samples);
   }
 
   function runModel(samples) {
@@ -133,17 +157,18 @@ function createSpeechTranscriber(reportText) {
     if (phase !== 'idle' || !clip) return;
     update('transcribing', '正在读取录音…');
     try {
-      let samples;
-      try { samples = await samplesFor(clip); }
+      let audio;
+      try { audio = await samplesFor(clip); }
       catch (error) {
         if (error instanceof DOMException) throw Error('无法读取此录音格式。可以试试 WAV、MP3 或浏览器录音。');
         throw error;
       }
-      const result = await runModel(samples);
+      const result = await runModel(audio.samples);
       if (!result) throw Error('没有识别到英文内容。请先回听录音。');
       reportText(result);
       clipTranscribed = true;
-      update('idle', '已填入转写。你可以对照录音修改，再开始复盘。');
+      const gainNote = audio.boost >= 6 ? '本次已自动增强低音量录音（+' + audio.boost + ' dB）。' : '';
+      update('idle', '已填入转写。' + gainNote + '你可以对照录音修改，再开始复盘。');
     } catch (error) {
       update('idle', (error.message || '转写失败。') + ' 录音保留在当前页面。');
     }
@@ -166,7 +191,9 @@ function createSpeechTranscriber(reportText) {
     update('permission', '请允许浏览器使用麦克风。');
     let stream;
     try {
-      stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation:true, noiseSuppression:true, autoGainControl:true } });
+      stream = await navigator.mediaDevices.getUserMedia({
+        audio: { echoCancellation:true, noiseSuppression:false, autoGainControl:true, channelCount:1 }
+      });
       if (!control('scwMicBtn')) {
         stream.getTracks().forEach(track => track.stop());
         return update('idle', '');
@@ -174,7 +201,7 @@ function createSpeechTranscriber(reportText) {
       const parts = [];
       let failure = false;
       recordingInterrupted = false;
-      recorder = new MediaRecorder(stream);
+      recorder = new MediaRecorder(stream, {audioBitsPerSecond:128000});
       recorder.ondataavailable = event => { if (event.data.size) parts.push(event.data); };
       recorder.onerror = () => { failure = true; };
       recorder.onstop = () => {
