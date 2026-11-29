@@ -6,33 +6,49 @@ function createSpeechTranscriber(reportText) {
   const rate = 16000, maxSeconds = 240;
   const assets = speakingAssets;
   const $ = id => document.getElementById(id);
-  let model, loading, capture, clip, clipURL, clipTranscribed;
+  let model, loading, capture, activePart;
+  const parts = ['part1', 'part2'];
+  const clips = {};
   let phase = 'idle', note = '', modelNote = '尚未检查此浏览器的英语模型。';
 
   function show() {
-    const mic = $('scwMicBtn');
-    if (!mic) return;
-    const idle = phase === 'idle', recording = phase === 'recording';
-    mic.disabled = !idle && !recording;
-    mic.querySelector('span').textContent = recording ? '停止实时转写' : '开始实时转写';
-    mic.setAttribute('aria-pressed', String(recording));
-    $('scwPrepareModel').disabled = !idle;
-    $('scwAudioFile').disabled = !idle;
-    $('scwRetryAudio').hidden = !clip || clipTranscribed;
-    $('scwRetryAudio').disabled = !idle;
-    $('scwEvaluateBtn').disabled = !idle;
-    $('scwClearTranscriptBtn').disabled = !idle;
-    $('scwTranscriptInput').readOnly = !idle;
-    const player = $('scwAudioPlayback');
-    player.hidden = !clipURL;
-    if (clipURL && player.src !== clipURL) player.src = clipURL;
-    $('scwModelProgress').hidden = !loading;
-    for (const [id,text] of [['scwSpeechStatus',note],['scwModelStatus',modelNote]]) {
-      const element = $(id);
-      if (element.textContent !== text) element.textContent = text;
+    const busy = phase !== 'idle';
+    document.querySelectorAll('[data-scw-lock]').forEach(control => { control.disabled = busy; });
+    for (const part of parts) {
+      const mic = $('scwMicBtn-' + part);
+      if (!mic) continue;
+      const node = id => $(id + '-' + part);
+      const current = activePart === part;
+      const recording = current && phase === 'recording';
+      const clip = clips[part];
+      mic.disabled = busy && !recording;
+      mic.querySelector('span').textContent = recording ? '停止实时转写' : '开始实时转写';
+      mic.setAttribute('aria-pressed', String(recording));
+      node('scwAudioFile').disabled = busy;
+      node('scwRetryAudio').hidden = !clip || clip.transcribed;
+      node('scwRetryAudio').disabled = busy;
+      node('scwEvaluateBtn').disabled = busy;
+      node('scwClearTranscriptBtn').disabled = busy;
+      node('scwTranscriptInput').readOnly = busy && current;
+      const player = node('scwAudioPlayback');
+      player.hidden = !clip;
+      if (clip && player.src !== clip.url) player.src = clip.url;
+      else if (!clip && player.hasAttribute('src')) { player.removeAttribute('src'); player.load(); }
+      const status = node('scwSpeechStatus');
+      const message = current ? note : '';
+      if (status.textContent !== message) status.textContent = message;
+      const live = node('scwLiveText');
+      const preview = current ? capture?.preview || '' : '';
+      if (live.textContent !== preview) live.textContent = preview;
+      live.hidden = !preview;
     }
-    $('scwLiveText').textContent = capture?.preview || '';
-    $('scwLiveText').hidden = !capture?.preview;
+    const modelButton = $('scwPrepareModel');
+    if (modelButton) {
+      modelButton.disabled = busy;
+      $('scwModelProgress').hidden = !loading;
+      const modelStatus = $('scwModelStatus');
+      if (modelStatus.textContent !== modelNote) modelStatus.textContent = modelNote;
+    }
   }
 
   function display(next, message = '') {
@@ -142,32 +158,40 @@ function createSpeechTranscriber(reportText) {
     };
   }
 
-  function setClip(blob) {
-    if (clipURL) URL.revokeObjectURL(clipURL);
-    clip = blob;
-    clipURL = URL.createObjectURL(blob);
-    clipTranscribed = false;
+  function clear(part) {
+    const previous = clips[part];
+    if (previous) URL.revokeObjectURL(previous.url);
+    delete clips[part];
+    if (activePart === part && phase === 'idle') note = '';
     show();
   }
 
-  function publish(text) {
+  function setClip(part, blob) {
+    clear(part);
+    clips[part] = {blob, url: URL.createObjectURL(blob), transcribed: false};
+    show();
+  }
+
+  function publish(part, text) {
     if (!text) return display('idle','没有识别到英文。可以回听录音，检查麦克风和输入音量。');
-    reportText(text);
-    clipTranscribed = true;
-    display('idle','转写已填入草稿。可以回听校对。');
+    reportText(part, text);
+    if (clips[part]) clips[part].transcribed = true;
+    display('idle','转写已填入本部分作答。可以回听校对。');
   }
 
   async function prepare() {
     if (phase !== 'idle') return;
+    activePart = undefined;
     display('preparing');
     try { await load(); display('idle'); }
     catch (error) { display('idle',error.message); }
   }
 
-  async function fromFile(file) {
+  async function fromFile(part, file) {
     if (!file || phase !== 'idle') return;
+    activePart = part;
     if (file.size > 30 * 1024 * 1024) return display('idle','请选择 30 MB 以内的录音。');
-    setClip(file);
+    setClip(part, file);
     display('working','正在读取录音并转写…');
     try {
       const Offline = window.OfflineAudioContext || window.webkitOfflineAudioContext;
@@ -182,7 +206,7 @@ function createSpeechTranscriber(reportText) {
         }
         speech.push(samples);
       }
-      publish(await speech.finish());
+      publish(part, await speech.finish());
     } catch (error) {
       display('idle',error instanceof DOMException ? '无法读取这段录音。可以试试 WAV 或 MP3。' : error.message);
     }
@@ -200,7 +224,7 @@ function createSpeechTranscriber(reportText) {
       await active.context.close();
       const [text] = await Promise.all([active.speech.finish(), active.saved]);
       capture = null;
-      publish(text);
+      publish(active.part, text);
     } catch (error) {
       active.stream.getTracks().forEach(track=>track.stop());
       if (active.context.state !== 'closed') void active.context.close().catch(()=>{});
@@ -209,9 +233,10 @@ function createSpeechTranscriber(reportText) {
     }
   }
 
-  async function microphone() {
-    if (phase === 'recording') return stop();
+  async function microphone(part) {
+    if (phase === 'recording' && activePart === part) return stop();
     if (phase !== 'idle') return;
+    activePart = part;
     const Context = window.AudioContext || window.webkitAudioContext;
     if (!navigator.mediaDevices?.getUserMedia || !Context || !window.MediaRecorder) {
       return display('idle','此浏览器无法录音。可以选择录音文件转写。');
@@ -223,16 +248,16 @@ function createSpeechTranscriber(reportText) {
       catch { context = new Context(); }
       await context.resume();
       const engine = await load();
-      if (!$('scwMicBtn')) { await context.close(); return display('idle'); }
+      if (!$('scwMicBtn-' + part)) { await context.close(); return display('idle'); }
       stream = await navigator.mediaDevices.getUserMedia({
         audio:{echoCancellation:true,noiseSuppression:false,autoGainControl:true,channelCount:1}
       });
-      if (!$('scwMicBtn')) {
+      if (!$('scwMicBtn-' + part)) {
         stream.getTracks().forEach(track=>track.stop());
         await context.close();
         return display('idle');
       }
-      const active = {context,stream,preview:''};
+      const active = {part,context,stream,preview:''};
       const speech = session(engine,context.sampleRate,text=>{active.preview=text;show();});
       speech.result.catch(()=>{if (capture === active && phase === 'recording') void stop();});
       active.speech = speech;
@@ -264,7 +289,7 @@ function createSpeechTranscriber(reportText) {
       active.saved = new Promise(resolve=>{
         recorder.ondataavailable = event=>{ if (event.data.size) pieces.push(event.data); };
         recorder.onstop = ()=>{
-          if (pieces.length) setClip(new Blob(pieces,{type:recorder.mimeType}));
+          if (pieces.length) setClip(part, new Blob(pieces,{type:recorder.mimeType}));
           resolve();
         };
       });
@@ -282,17 +307,19 @@ function createSpeechTranscriber(reportText) {
   }
 
   function bind() {
-    if (!$('scwMicBtn') && phase === 'recording') void stop();
-    $('scwMicBtn')?.addEventListener('click', microphone);
+    if (!$('scwMicBtn-' + activePart) && phase === 'recording') void stop();
+    for (const part of parts) {
+      $('scwMicBtn-' + part)?.addEventListener('click', () => microphone(part));
+      $('scwAudioFile-' + part)?.addEventListener('change', event => {
+        const file = event.target.files[0];
+        event.target.value = '';
+        void fromFile(part, file);
+      });
+      $('scwRetryAudio-' + part)?.addEventListener('click', () => fromFile(part, clips[part]?.blob));
+    }
     $('scwPrepareModel')?.addEventListener('click', prepare);
-    $('scwAudioFile')?.addEventListener('change', event=>{
-      const file = event.target.files[0];
-      event.target.value = '';
-      void fromFile(file);
-    });
-    $('scwRetryAudio')?.addEventListener('click', () => fromFile(clip));
     show();
   }
 
-  return {bind};
+  return {bind, clear};
 }

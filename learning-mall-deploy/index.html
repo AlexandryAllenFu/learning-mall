@@ -172,7 +172,8 @@
   <div id="toast" class="fixed bottom-5 right-5 z-50 hidden max-w-sm px-4 py-2.5 rounded-xl text-xs font-medium shadow-lg border transition-all"></div>
 
   <script src="math-library.js?v=1"></script>
-  <script src="speech.js?v=4"></script>
+  <script src="speech.js?v=5"></script>
+  <script src="scw-examples.js?v=1"></script>
   <script src="daily-practice.js?v=1"></script>
   <script src="math-practice.js?v=2"></script>
   <script>
@@ -1252,9 +1253,10 @@
       eapTab: 'scw1',
       eapTopicIdx: 0,
       eapPart1Idx: 0,
-      scwPracticePart: 'part1',
-      scwTranscript: '',
-      scwLastReview: null,
+      eapPart2Idx: 0,
+      scwDrafts: {},
+      scwReviewId: '',
+      lastManualPlanAt: null,
       scwHistory: [],
       eapEssayText: '',
       libraryFilter: { course: 'ALL', search: '' },
@@ -1266,6 +1268,12 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return structuredClone(DEFAULT_STATE);
         const parsed = JSON.parse(raw);
+        if (!parsed.scwDrafts && typeof parsed.scwTranscript === 'string' && parsed.scwTranscript.trim()) {
+          parsed.scwDrafts = {'legacy': parsed.scwTranscript};
+        }
+        delete parsed.scwTranscript;
+        delete parsed.scwPracticePart;
+        delete parsed.scwLastReview;
         return {
           ...structuredClone(DEFAULT_STATE),
           ...parsed,
@@ -1292,7 +1300,8 @@
     function persistState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) { /* ignore quota/sandbox errors */ }
+        return true;
+      } catch { return false; }
     }
 
     /* =========================================================================
@@ -1499,6 +1508,7 @@
             <div>
               <h2 class="text-lg font-bold">今日任务策略</h2>
               <p class="text-xs text-slate-500">${today} · 中国时间 · 今日安排 ${scheduledMinutes} 分钟</p>
+              <p id="lastManualPlanAt" role="status" class="text-xs text-slate-500">${state.lastManualPlanAt ? '上次手动重排 ' + scwDateTime.format(state.lastManualPlanAt) : ''}</p>
             </div>
             <div class="flex gap-3 items-center text-sm">
               <label for="studyBudget">今日可用
@@ -1506,7 +1516,7 @@
                   ${[20, 40, 60, 90, 120, 180, 240].map(m => `<option value="${m}" ${state.studyBudget === m ? 'selected' : ''}>${m} 分钟</option>`).join('')}
                 </select>
               </label>
-              <button id="refreshDailyPlan" type="button" class="text-blue-600 dark:text-blue-300 underline">现在重排</button>
+              <button id="refreshDailyPlan" type="button" class="px-3 py-2 rounded-lg border border-blue-300 dark:border-blue-700 text-blue-700 dark:text-blue-300 hover:bg-blue-50 dark:hover:bg-blue-950">现在重排</button>
             </div>
           </div>
           ${shortfall ? `<p class="rounded-xl p-3 text-sm bg-amber-50 text-amber-900 dark:bg-amber-950 dark:text-amber-200">按各项的目标完成时间计算，今天还有约 ${shortfall} 分钟未排入。先完成下面优先级最高的交付或自测，再给剩余工作留出时段。</p>` : ''}
@@ -1916,9 +1926,10 @@
       { regex: /\bbad\s+for\b/gi, weak: 'bad for', upgrade: 'detrimental to / harmful to' }
     ];
 
+    const scwWords = text => text.match(/[A-Za-z]+(?:['’‑-][A-Za-z]+)*/g) || [];
     function evaluateScwTranscript(text, partType) {
       const cleaned = (text || '').trim();
-      const words = cleaned ? cleaned.split(/\s+/).filter(Boolean) : [];
+      const words = scwWords(cleaned);
       const wc = words.length;
       const sentences = cleaned ? cleaned.split(/[.!?]+/).map(s => s.trim()).filter(Boolean) : [];
 
@@ -2032,12 +2043,111 @@
       };
     }
 
-    const scwSpeech = createSpeechTranscriber(text => {
-      state.scwTranscript = [String(state.scwTranscript || '').trim(), text].filter(Boolean).join('\n');
-      const field = document.getElementById('scwTranscriptInput');
-      if (field) field.value = state.scwTranscript;
+    const scwDateTime = new Intl.DateTimeFormat('zh-CN', {
+      timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit',
+      hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23'
+    });
+    const scwPartName = part => part === 'part1' ? 'Part 1' : 'Part 2';
+    const scwQuestionIndex = part => part === 'part1' ? state.eapPart1Idx : state.eapPart2Idx;
+    const scwDraftKey = part => part + '-' + scwQuestionIndex(part);
+    function setScwDraft(part, value) {
+      const key = scwDraftKey(part);
+      if (value) state.scwDrafts[key] = value;
+      else delete state.scwDrafts[key];
+      const counter = document.getElementById('scwWords-' + part);
+      if (counter) counter.textContent = scwWords(value).length + ' 词';
+    }
+
+    const scwSpeech = createSpeechTranscriber((part, text) => {
+      setScwDraft(part, text);
+      const field = document.getElementById('scwTranscriptInput-' + part);
+      if (field) field.value = text;
       persistState();
     });
+
+    function renderScwAnswer(sample) {
+      if (!sample) return '';
+      return `
+        <details class="rounded-xl overflow-hidden border border-emerald-200 dark:border-emerald-900 bg-emerald-50/40 dark:bg-emerald-950/30">
+          <summary class="cursor-pointer px-4 py-3 text-sm font-semibold text-emerald-800 dark:text-emerald-200">展开本题解析与示范答案</summary>
+          <div class="px-4 py-3 border-t border-emerald-200 dark:border-emerald-900 space-y-3">
+            <p class="rounded-lg p-3 bg-amber-50 dark:bg-amber-950/50 text-sm"><strong>破题思路</strong> · ${escapeHtml(sample.analysis)}</p>
+            <div lang="en" class="space-y-2 text-sm leading-relaxed">
+              ${sample.paragraphs.map(([label, text]) => `<div><p class="text-xs font-semibold text-emerald-800 dark:text-emerald-200" lang="zh-CN">${escapeHtml(label)}</p><p class="whitespace-pre-line">${escapeHtml(text)}</p></div>`).join('')}
+            </div>
+            ${sample.phrases.length ? `<div class="flex flex-wrap gap-1.5 items-center text-xs"><strong>可复用词块</strong>${sample.phrases.map(phrase => `<span lang="en" class="rounded-md px-2 py-1 bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-900">${escapeHtml(phrase)}</span>`).join('')}</div>` : ''}
+          </div>
+        </details>`;
+    }
+
+    function renderScwOriginals(topic, part) {
+      return `
+        <details class="rounded-xl p-3 border border-slate-200 dark:border-slate-700 text-sm">
+          <summary class="cursor-pointer font-semibold">${escapeHtml(topic.topic)} · 原题详解与范文</summary>
+          <div class="space-y-2 mt-3">
+            ${topic[part].map(item => `<div class="space-y-1">
+              <p class="font-medium" lang="en">${escapeHtml(item.prompt || item.q)}</p>
+              ${renderScwAnswer({analysis: item.analysis, paragraphs: [['完整范文', item.modelAnswer]], phrases: item.c1Vocab})}
+            </div>`).join('')}
+          </div>
+        </details>`;
+    }
+
+    function renderScwHistory() {
+      if (!state.scwHistory.length) return '';
+      return `
+        <section id="scwHistory" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 space-y-3">
+          <h3 class="text-sm font-bold">独立作答记录（${state.scwHistory.length}）</h3>
+          <p class="text-xs text-slate-500">中国时间 · 保存在当前浏览器</p>
+          <div class="space-y-2 max-h-[30rem] overflow-auto">
+            ${state.scwHistory.map((h, index) => `
+              <details class="text-xs p-2 rounded-lg bg-slate-50 dark:bg-slate-950/60">
+                <summary class="cursor-pointer space-y-1">
+                  <time datetime="${Number.isFinite(h.at) ? new Date(h.at).toISOString() : ''}" class="font-semibold tabular-nums">${Number.isFinite(h.at) ? scwDateTime.format(h.at) : '时间未记录'}</time>
+                  <div>${escapeHtml(h.topic)} · ${scwPartName(h.part)}${h.questionLabel ? ' · ' + escapeHtml(h.questionLabel) : ''} · ${Number(h.wordCount)} 词 · ${escapeHtml(h.band)}（${Number(h.score)} 分）</div>
+                </summary>
+                <div class="pt-2 space-y-2">
+                  ${h.prompt ? `<p lang="en" class="font-semibold">${escapeHtml(h.prompt)}</p>` : ''}
+                  ${h.transcript ? `<p lang="en" class="whitespace-pre-wrap break-words">${escapeHtml(h.transcript)}</p>
+                    <button type="button" data-scw-review="${index}" class="text-blue-600 dark:text-blue-300 underline">查看本次反馈</button>`
+                    : '<p class="text-slate-500">早期记录只保存了分数和词数。</p>'}
+                </div>
+              </details>`).join('')}
+          </div>
+        </section>`;
+    }
+
+    function renderScwEditor(part, questionLabel) {
+      const draft = state.scwDrafts[scwDraftKey(part)] || '';
+      const prompt = state.speakingRound[part][scwQuestionIndex(part)].text;
+      const lastIndex = state.scwHistory.findIndex(item => item.part === part && item.prompt === prompt && item.transcript);
+      return `
+        <div class="space-y-3 pt-3 border-t border-slate-200 dark:border-slate-800">
+          <div class="flex items-center justify-between gap-2">
+            <label class="block text-sm font-semibold" for="scwTranscriptInput-${part}">${scwPartName(part)} · ${questionLabel}作答</label>
+            <span id="scwWords-${part}" class="text-xs tabular-nums text-slate-500">${scwWords(draft).length} 词</span>
+          </div>
+          <textarea id="scwTranscriptInput-${part}" data-scw-draft="${part}" rows="5" lang="en" placeholder="录音实时转写，或直接输入你的英文作答" class="w-full p-3.5 rounded-xl text-sm leading-relaxed border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-blue-500">${escapeHtml(draft)}</textarea>
+          <div class="flex flex-wrap gap-2 items-center">
+            <button id="scwMicBtn-${part}" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-900 dark:bg-white text-white dark:text-slate-900 aria-pressed:bg-rose-600 aria-pressed:text-white disabled:opacity-50">
+              <i data-lucide="mic" class="w-3.5 h-3.5"></i><span>开始实时转写</span>
+            </button>
+            <label class="text-xs">选录音转写
+              <input id="scwAudioFile-${part}" type="file" accept="audio/*,.m4a,.webm" class="max-w-full">
+            </label>
+            <button id="scwRetryAudio-${part}" type="button" hidden class="text-xs underline disabled:opacity-50">重新转写录音</button>
+          </div>
+          <p id="scwSpeechStatus-${part}" role="status" aria-live="polite" class="text-xs text-slate-600 dark:text-slate-300 empty:hidden"></p>
+          <p id="scwLiveText-${part}" hidden lang="en" class="text-sm"></p>
+          <audio id="scwAudioPlayback-${part}" controls hidden class="max-w-full" aria-label="回听 ${scwPartName(part)} 录音"></audio>
+          <div class="flex flex-wrap gap-3 items-center">
+            <button id="scwEvaluateBtn-${part}" data-scw-submit="${part}" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold bg-blue-600 text-white hover:bg-blue-700 disabled:opacity-50">提交 ${scwPartName(part)} 本次作答</button>
+            <button id="scwClearTranscriptBtn-${part}" data-scw-clear="${part}" type="button" class="text-xs text-slate-500 hover:text-rose-600">清空本题</button>
+            ${lastIndex >= 0 ? `<button type="button" data-scw-review="${lastIndex}" class="text-xs text-blue-600 dark:text-blue-300 underline">查看本题最近反馈</button>` : ''}
+            <span class="text-xs text-slate-500">提交后保存独立记录并清空本题作答。</span>
+          </div>
+        </div>`;
+    }
 
     function renderEapView() {
       if (!state.speakingRound && state.eapTab === 'scw1') selectSpeakingRound(state.eapTopicIdx);
@@ -2046,12 +2156,14 @@
       const speaking = state.speakingRound;
       const part2Topic = SCW1_TOPICS[speaking?.part2Index ?? state.eapTopicIdx] || topicObj;
       const p1Idx = state.eapPart1Idx || 0;
+      const p2Idx = state.eapPart2Idx || 0;
+      const reviewedAttempt = state.scwHistory.find(attempt => attempt.id === state.scwReviewId);
+      const rev = reviewedAttempt?.transcript ? evaluateScwTranscript(reviewedAttempt.transcript, reviewedAttempt.part) : null;
       const essay = state.essayRound;
       const mins = String(Math.floor(scwTimerSeconds / 60)).padStart(2, '0');
       const secs = String(scwTimerSeconds % 60).padStart(2, '0');
       const pct = Math.max(0, Math.min(100, Math.round((scwTimerSeconds / Math.max(scwTimerTotal, 1)) * 100)));
       const wordCount = (state.eapEssayText || '').trim() ? (state.eapEssayText || '').trim().split(/\s+/).length : 0;
-      const rev = state.scwLastReview;
 
       return `
         <div class="space-y-5">
@@ -2103,11 +2215,11 @@
                 <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 space-y-3">
                   <div class="flex items-center justify-between">
                     <h2 class="text-sm font-bold">SCW1 · 按话题练习</h2>
-                    <button id="randomTopicBtn" type="button" class="text-xs font-medium text-blue-600 dark:text-blue-400 hover:underline">随机模拟（两部分不同话题）</button>
+                    <button id="randomTopicBtn" data-scw-lock type="button" class="text-xs font-medium text-blue-600 dark:text-blue-400 hover:underline">随机模拟（两部分不同话题）</button>
                   </div>
                   <div class="flex flex-wrap gap-1.5">
                     ${SCW1_TOPICS.map((t, idx) => `
-                      <button data-eap-topic="${idx}" class="px-2.5 py-1.5 rounded-lg text-xs font-medium border transition ${idx === state.eapTopicIdx ? 'bg-blue-600 text-white border-blue-600' : t.priority ? 'bg-rose-50 dark:bg-rose-950/30 border-rose-300 dark:border-rose-800 text-rose-700 dark:text-rose-300' : 'border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">
+                      <button type="button" data-scw-lock data-eap-topic="${idx}" class="px-2.5 py-1.5 rounded-lg text-xs font-medium border transition ${idx === state.eapTopicIdx ? 'bg-blue-600 text-white border-blue-600' : t.priority ? 'bg-rose-50 dark:bg-rose-950/30 border-rose-300 dark:border-rose-800 text-rose-700 dark:text-rose-300' : 'border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">
                         ${t.topic}
                       </button>
                     `).join('')}
@@ -2115,93 +2227,44 @@
                   <p class="text-xs text-slate-500">点同一话题可换一组新题，抽完一轮后重洗。</p>
                 </div>
 
-                <!-- Past Attempts Score History -->
-                ${state.scwHistory && state.scwHistory.length > 0 ? `
-                  <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 space-y-2.5">
-                    <div class="flex items-center justify-between">
-                      <h3 class="text-xs font-bold">历次打分成长记录（最近 5 次）</h3>
-                      <button id="clearScwHistBtn" type="button" class="text-[11px] text-slate-400 hover:text-rose-500">清空</button>
-                    </div>
-                    <div class="space-y-1.5">
-                      ${state.scwHistory.slice(0, 5).map(h => `
-                        <div class="flex items-center justify-between text-xs p-2 rounded-lg bg-slate-50 dark:bg-slate-950/60">
-                          <span class="truncate">${escapeHtml(h.topic)} · ${h.part === 'part1' ? 'Part 1' : 'Part 2'} (${h.wordCount}词)</span>
-                          <span class="font-bold px-2 py-0.5 rounded bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300 shrink-0">${h.band} (${h.score})</span>
-                        </div>
-                      `).join('')}
-                    </div>
-                  </div>
-                ` : ''}
+                ${renderScwHistory()}
               </div>
 
-              <!-- Right Column: High-Analysis C1 Answers + Live Speaking Evaluator -->
               <div class="lg:col-span-8 space-y-4">
-                <section class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 space-y-3">
-                  <h2 class="text-base font-bold">Part 1 · 二选一（${topicObj.topic}）</h2>
-                  <div class="grid sm:grid-cols-2 gap-2">
-                    ${speaking.part1.map((q, idx) => `<button data-p1-idx="${idx}" aria-pressed="${idx === p1Idx}" class="p-3 text-left text-sm border rounded-xl ${idx === p1Idx ? 'border-blue-500 bg-blue-50 dark:bg-blue-950' : 'border-slate-300 dark:border-slate-700'}"><strong>${idx === 0 ? 'A' : 'B'}</strong> · ${escapeHtml(q.text)}</button>`).join('')}
-                  </div>
-                  <details class="text-sm p-3 rounded-xl bg-slate-100 dark:bg-slate-800">
-                    <summary class="cursor-pointer">答完后自查</summary>
-                    <p class="mt-2">针对你选的题先给立场。用两个不同理由支撑，至少举一个具体例子，最后回扣问题。重听时检查开头是否直接作答、例子能否说明理由。</p>
-                  </details>
-                </section>
-                <section class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 space-y-3">
-                  <h2 class="text-base font-bold">Part 2 · 即兴追问（${part2Topic.topic}）</h2>
-                  <ol class="space-y-2 list-decimal pl-5 text-sm">
-                    ${speaking.part2.map(q => `<li>${escapeHtml(q.text)}</li>`).join('')}
-                  </ol>
-                  <p class="text-xs text-slate-500">无准备时间。每题先直接回答，再解释原因并举例。</p>
-                </section>
-                <details class="p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl text-sm">
-                  <summary class="cursor-pointer font-semibold">${topicObj.topic} · 原有范文与解析</summary>
-                  ${[...topicObj.part1, ...topicObj.part2].map(item => `<details class="mt-3 border-t border-slate-200 dark:border-slate-800 pt-2"><summary class="cursor-pointer">${escapeHtml(item.prompt || item.q)}</summary><p class="mt-2">${escapeHtml(item.analysis)}</p><p class="whitespace-pre-line mt-2">${escapeHtml(item.modelAnswer)}</p><p class="mt-2 font-medium">${item.c1Vocab.map(escapeHtml).join(' · ')}</p></details>`).join('')}
-                </details>
-
-                <!-- LIVE SPEAKING EVALUATOR, ERROR CORRECTOR & REVIEW COACH -->
-                <div class="bg-white dark:bg-slate-900 border-2 border-blue-200 dark:border-blue-900/70 rounded-2xl p-5 space-y-4">
-                  <div class="flex flex-wrap items-center justify-between gap-2">
-                    <div>
-                      <h2 class="text-base font-bold flex items-center gap-2">
-                        <i data-lucide="sparkles" class="w-4 h-4 text-blue-600"></i>
-                        <span>口语作答打分、纠错与复盘提升</span>
-                      </h2>
-                      <p class="text-xs text-slate-500 mt-0.5">边说边显示英语转写，偏弱的声音会自动增强。首次联网准备实时引擎和模型（约 47 MB）。录音在浏览器内处理。</p>
-                    </div>
-                    <div class="flex gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-lg">
-                      <button data-scw-eval-part="part1" class="px-2.5 py-1 rounded-md text-xs font-semibold ${state.scwPracticePart === 'part1' ? 'bg-blue-600 text-white' : 'text-slate-600 dark:text-slate-300'}">评 Part 1（2分钟）</button>
-                      <button data-scw-eval-part="part2" class="px-2.5 py-1 rounded-md text-xs font-semibold ${state.scwPracticePart === 'part2' ? 'bg-blue-600 text-white' : 'text-slate-600 dark:text-slate-300'}">评 Part 2（单题）</button>
-                    </div>
-                  </div>
-
-                  <textarea id="scwTranscriptInput" rows="5" placeholder="点击下方「开始实时转写」直接开口说，或把你刚才说的英文内容敲/粘贴在这里（示例：In my view, universities should allow AI because...）..." class="w-full p-3.5 rounded-xl text-sm leading-relaxed border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-blue-500">${escapeHtml(state.scwTranscript)}</textarea>
-
-                  <div class="flex flex-wrap items-center justify-between gap-2">
-                    <div class="flex flex-wrap gap-2">
-                      <button id="scwMicBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-900 dark:bg-white text-white dark:text-slate-900 aria-pressed:bg-rose-600 aria-pressed:text-white disabled:opacity-50 transition">
-                        <i data-lucide="mic" class="w-3.5 h-3.5"></i>
-                        <span>开始实时转写</span>
-                      </button>
-                      <label class="inline-flex flex-wrap items-center gap-2 text-xs">选录音转写
-                        <input id="scwAudioFile" type="file" accept="audio/*,.m4a,.webm" class="max-w-full">
-                      </label>
-                      <button id="scwRetryAudio" type="button" hidden class="text-xs underline disabled:opacity-50">重新转写这段录音</button>
-                      <button id="scwEvaluateBtn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-blue-600 text-white hover:bg-blue-700 transition">
-                        <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
-                        <span>立即打分 & 纠错复盘</span>
-                      </button>
-                    </div>
-                    <button id="scwClearTranscriptBtn" type="button" class="text-xs text-slate-400 hover:text-rose-500">清空内容</button>
-                  </div>
-
+                <section class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 space-y-2">
                   <div class="flex flex-wrap items-center gap-2 text-xs">
                     <button id="scwPrepareModel" type="button" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 font-semibold disabled:opacity-50">下载 / 检查模型</button>
                     <progress id="scwModelProgress" hidden aria-label="英语模型正在加载" class="w-32"></progress>
-                    <span id="scwModelStatus" role="status" aria-live="polite"></span>
+                    <span id="scwModelStatus" role="status"></span>
                   </div>
-                  <p id="scwSpeechStatus" role="status" aria-live="polite" class="text-sm text-slate-600 dark:text-slate-300"></p>
-                  <p id="scwLiveText" hidden class="text-sm leading-relaxed text-slate-700 dark:text-slate-200" lang="en"></p>
-                  <audio id="scwAudioPlayback" controls hidden class="max-w-full" aria-label="回听本次录音"></audio>
+                  <p class="text-xs text-slate-500">实时英语转写在浏览器内处理。首次联网准备模型约 47 MB。新一次录音会填入当前题的作答框。</p>
+                  ${state.scwDrafts.legacy ? `<details class="text-xs"><summary class="cursor-pointer">查看旧版未提交草稿</summary><p class="whitespace-pre-wrap mt-2" lang="en">${escapeHtml(state.scwDrafts.legacy)}</p></details>` : ''}
+                </section>
+
+                <section id="scwPart1" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 space-y-3">
+                  <h2 class="text-base font-bold">Part 1 · 二选一（${topicObj.topic}）</h2>
+                  <div class="grid sm:grid-cols-2 gap-2">
+                    ${speaking.part1.map((q, idx) => `<button type="button" data-scw-lock data-p1-idx="${idx}" aria-pressed="${idx === p1Idx}" class="p-3 text-left text-sm border rounded-xl disabled:opacity-60 ${idx === p1Idx ? 'border-blue-500 bg-blue-50 dark:bg-blue-950' : 'border-slate-300 dark:border-slate-700'}" lang="en"><strong>${idx === 0 ? 'A' : 'B'}</strong> · ${escapeHtml(q.text)}</button>`).join('')}
+                  </div>
+                  ${renderScwEditor('part1', '选项 ' + (p1Idx === 0 ? 'A' : 'B') + ' · ')}
+                  ${renderScwAnswer(scwExample(topicObj.topic, 'part1', speaking.part1[p1Idx].id))}
+                  ${renderScwOriginals(topicObj, 'part1')}
+                </section>
+
+                <section id="scwPart2" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 space-y-3">
+                  <h2 class="text-base font-bold">Part 2 · 即兴追问（${part2Topic.topic}）</h2>
+                  <p class="text-xs text-slate-500">选中一道追问作答。每题独立保留草稿、评分和记录。</p>
+                  <ol class="space-y-2 text-sm">
+                    ${speaking.part2.map((q, idx) => `<li><button type="button" data-scw-lock data-p2-idx="${idx}" aria-pressed="${idx === p2Idx}" class="w-full text-left p-3 rounded-xl border disabled:opacity-60 ${idx === p2Idx ? 'border-blue-500 bg-blue-50 dark:bg-blue-950' : 'border-slate-300 dark:border-slate-700'}" lang="en"><strong>Q${idx+1}</strong> · ${escapeHtml(q.text)}</button></li>`).join('')}
+                  </ol>
+                  ${renderScwEditor('part2', 'Q' + (p2Idx + 1) + ' · ')}
+                  ${renderScwAnswer(scwExample(part2Topic.topic, 'part2', speaking.part2[p2Idx].id))}
+                  ${renderScwOriginals(part2Topic, 'part2')}
+                </section>
+
+                <section id="scwReview" tabindex="-1" ${rev ? '' : 'hidden'}>
+                  ${rev ? `<h2 class="text-base font-bold">${scwPartName(reviewedAttempt.part)} · ${escapeHtml(reviewedAttempt.questionLabel)} · 本次反馈</h2>
+                    <p class="text-xs text-slate-500 mt-1">${scwDateTime.format(reviewedAttempt.at)} · 中国时间</p>` : ''}
                   ${rev ? `
                     <div class="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-4">
                       <!-- Band Summary -->
@@ -2264,7 +2327,7 @@
                       </div>
                     </div>
                   ` : ''}
-                </div>
+                </section>
               </div>
             </div>
           ` : `
@@ -2337,10 +2400,20 @@
     }
 
     function selectSpeakingRound(topicIdx) {
+      const drafts = Object.entries(state.scwDrafts).filter(([key, value]) => key !== 'legacy' && value.trim());
+      if (state.speakingRound && drafts.length && !window.confirm('换题会清空本轮未提交的草稿。要继续换题吗？')) return;
+      const legacy = state.scwDrafts.legacy;
+      state.scwDrafts = legacy ? {legacy} : {};
+      scwSpeech.clear('part1');
+      scwSpeech.clear('part2');
+      stopScwTimer();
+      scwTimerMode = 'prep';
+      scwTimerSeconds = scwTimerTotal = 60;
       state.speakingRound = dailyPractice.oralRound(state.drawHistory, SCW1_TOPICS.map(t => t.topic), topicIdx, topicIdx === null);
       state.eapTopicIdx = state.speakingRound.topicIndex;
       state.eapPart1Idx = 0;
-      state.scwLastReview = null;
+      state.eapPart2Idx = 0;
+      state.scwReviewId = '';
       persistState();
     }
 
@@ -2619,7 +2692,13 @@
         persistState();
         renderApp();
       });
-      document.getElementById('refreshDailyPlan')?.addEventListener('click', renderApp);
+      document.getElementById('refreshDailyPlan')?.addEventListener('click', () => {
+        state.lastManualPlanAt = Date.now();
+        persistState();
+        renderApp();
+        document.getElementById('refreshDailyPlan')?.focus({preventScroll: true});
+        showToast('已按最新 DDL 和学习进度重排。', 'success');
+      });
       document.querySelectorAll('[data-plan-log]').forEach(btn => {
         btn.addEventListener('click', () => {
           const {today, logged, tasks} = getDailyPlan();
@@ -2760,63 +2839,67 @@
           renderApp();
         });
       });
-      document.querySelectorAll('[data-p1-idx]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.eapPart1Idx = Number(btn.dataset.p1Idx);
-          persistState();
-          renderApp();
-        });
-      });
-      document.querySelectorAll('[data-scw-eval-part]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.scwPracticePart = btn.dataset.scwEvalPart;
-          persistState();
-          renderApp();
-        });
-      });
-      const scwTransInput = document.getElementById('scwTranscriptInput');
-      if (scwTransInput) {
-        scwTransInput.addEventListener('input', () => {
-          state.scwTranscript = scwTransInput.value;
-          persistState();
+      for (const [part, attr, slot] of [['part1', 'data-p1-idx', 'eapPart1Idx'], ['part2', 'data-p2-idx', 'eapPart2Idx']]) {
+        document.querySelectorAll('[' + attr + ']').forEach(button => {
+          button.addEventListener('click', () => {
+            const index = Number(button.getAttribute(attr));
+            if (index === state[slot]) return;
+            state[slot] = index;
+            scwSpeech.clear(part);
+            persistState();
+            renderApp();
+          });
         });
       }
-      const scwEvalBtn = document.getElementById('scwEvaluateBtn');
-      if (scwEvalBtn) {
-        scwEvalBtn.addEventListener('click', () => {
-          const txt = document.getElementById('scwTranscriptInput')?.value || '';
-          state.scwTranscript = txt;
-          const result = evaluateScwTranscript(txt, state.scwPracticePart);
-          state.scwLastReview = result;
-          if (result.wordCount >= 12) {
-            const topicName = (SCW1_TOPICS[state.scwPracticePart === 'part2' ? state.speakingRound?.part2Index : state.eapTopicIdx] || SCW1_TOPICS[0]).topic;
-            state.scwHistory = [
-              { topic: topicName, part: state.scwPracticePart, band: result.band, score: result.overallScore, wordCount: result.wordCount, at: Date.now() },
-              ...(state.scwHistory || [])
-            ].slice(0, 15);
-          }
-          persistState();
-          showToast(`评估完成：预估档位 ${result.band}（${result.overallScore} 分）`, result.overallScore >= 78 ? 'success' : 'info');
-          renderApp();
-        });
-      }
-      const scwClearTransBtn = document.getElementById('scwClearTranscriptBtn');
-      if (scwClearTransBtn) {
-        scwClearTransBtn.addEventListener('click', () => {
-          state.scwTranscript = '';
-          state.scwLastReview = null;
-          persistState();
-          renderApp();
-        });
-      }
-      const clearHistBtn = document.getElementById('clearScwHistBtn');
-      if (clearHistBtn) {
-        clearHistBtn.addEventListener('click', () => {
-          state.scwHistory = [];
-          persistState();
-          renderApp();
-        });
-      }
+      document.querySelectorAll('[data-scw-draft]').forEach(field => field.addEventListener('input', () => {
+        setScwDraft(field.dataset.scwDraft, field.value);
+        persistState();
+      }));
+      document.querySelectorAll('[data-scw-submit]').forEach(button => button.addEventListener('click', () => {
+        const part = button.dataset.scwSubmit;
+        const key = scwDraftKey(part);
+        const transcript = (state.scwDrafts[key] || '').trim();
+        if (!transcript) return showToast('先录音或输入本题作答。', 'info');
+        const index = scwQuestionIndex(part);
+        const result = evaluateScwTranscript(transcript, part);
+        const attempt = {
+          id: globalThis.crypto?.randomUUID?.() ?? String(Date.now()) + '-' + Math.random().toString(36).slice(2), at: Date.now(), part, transcript,
+          topic: SCW1_TOPICS[part === 'part1' ? state.speakingRound.topicIndex : state.speakingRound.part2Index].topic,
+          prompt: state.speakingRound[part][index].text,
+          questionLabel: part === 'part1' ? '选项 ' + (index === 0 ? 'A' : 'B') : 'Q' + (index + 1),
+          band: result.band, score: result.overallScore, wordCount: result.wordCount
+        };
+        const previousReview = state.scwReviewId;
+        state.scwHistory.unshift(attempt);
+        state.scwReviewId = attempt.id;
+        const previousDraft = state.scwDrafts[key];
+        setScwDraft(part, '');
+        if (!persistState()) {
+          state.scwHistory.shift();
+          state.scwReviewId = previousReview;
+          setScwDraft(part, previousDraft);
+          return showToast('浏览器无法保存记录，作答仍保留在框中。', 'warn');
+        }
+        scwSpeech.clear(part);
+        renderApp();
+        const field = document.getElementById('scwTranscriptInput-' + part);
+        field?.focus({preventScroll: true});
+        showToast(`已保存 ${scwPartName(part)} 独立作答 · ${result.wordCount} 词`, 'success');
+      }));
+      document.querySelectorAll('[data-scw-clear]').forEach(button => button.addEventListener('click', () => {
+        const part = button.dataset.scwClear;
+        setScwDraft(part, '');
+        const field = document.getElementById('scwTranscriptInput-' + part);
+        field.value = '';
+        scwSpeech.clear(part);
+        persistState();
+      }));
+      document.querySelectorAll('[data-scw-review]').forEach(button => button.addEventListener('click', () => {
+        state.scwReviewId = state.scwHistory[Number(button.dataset.scwReview)].id;
+        persistState();
+        renderApp();
+        document.getElementById('scwReview')?.focus();
+      }));
       scwSpeech.bind();
       const randTopicBtn = document.getElementById('randomTopicBtn');
       if (randTopicBtn) {
@@ -3268,6 +3351,7 @@
         wrongIds: state.wrongIds,
         solvedIds: state.solvedIds,
         customDeadlines: state.customDeadlines,
+        speakingHistory: state.scwHistory,
         libraryManifest: libraryFiles.map(f => ({ name: f.name, course: f.course, chapterId: f.chapterId, note: f.note }))
       });
       showToast('已导出进度与资料库索引备份 JSON', 'success');
