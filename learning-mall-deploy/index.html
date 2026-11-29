@@ -172,7 +172,7 @@
   <div id="toast" class="fixed bottom-5 right-5 z-50 hidden max-w-sm px-4 py-2.5 rounded-xl text-xs font-medium shadow-lg border transition-all"></div>
 
   <script src="math-library.js?v=1"></script>
-  <script src="speech.js?v=3"></script>
+  <script src="speech.js?v=4"></script>
   <script>
     /* =========================================================================
        1. GROUNDED EXAM DATA & TEXTBOOK-GRADE CURRICULUM
@@ -2083,7 +2083,7 @@
                         <i data-lucide="sparkles" class="w-4 h-4 text-blue-600"></i>
                         <span>口语作答打分、纠错与复盘提升</span>
                       </h2>
-                      <p class="text-xs text-slate-500 mt-0.5">正常说话或轻声说话都可转写，声音偏弱时会自动增强。首次需联网准备约 77 MB 的 Whisper 英语模型，录音在浏览器内处理。</p>
+                      <p class="text-xs text-slate-500 mt-0.5">边说边显示英语转写，偏弱的声音会自动增强。首次联网准备实时引擎和模型（约 47 MB）。录音在浏览器内处理。</p>
                     </div>
                     <div class="flex gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-lg">
                       <button data-scw-eval-part="part1" class="px-2.5 py-1 rounded-md text-xs font-semibold ${state.scwPracticePart === 'part1' ? 'bg-blue-600 text-white' : 'text-slate-600 dark:text-slate-300'}">评 Part 1（2分钟）</button>
@@ -2091,13 +2091,13 @@
                     </div>
                   </div>
 
-                  <textarea id="scwTranscriptInput" rows="5" placeholder="点击下方「开始录音转写」直接开口说，或把你刚才说的英文内容敲/粘贴在这里（示例：In my view, universities should allow AI because...）..." class="w-full p-3.5 rounded-xl text-sm leading-relaxed border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-blue-500">${escapeHtml(state.scwTranscript)}</textarea>
+                  <textarea id="scwTranscriptInput" rows="5" placeholder="点击下方「开始实时转写」直接开口说，或把你刚才说的英文内容敲/粘贴在这里（示例：In my view, universities should allow AI because...）..." class="w-full p-3.5 rounded-xl text-sm leading-relaxed border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-blue-500">${escapeHtml(state.scwTranscript)}</textarea>
 
                   <div class="flex flex-wrap items-center justify-between gap-2">
                     <div class="flex flex-wrap gap-2">
                       <button id="scwMicBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-900 dark:bg-white text-white dark:text-slate-900 aria-pressed:bg-rose-600 aria-pressed:text-white disabled:opacity-50 transition">
                         <i data-lucide="mic" class="w-3.5 h-3.5"></i>
-                        <span>开始录音转写</span>
+                        <span>开始实时转写</span>
                       </button>
                       <label class="inline-flex flex-wrap items-center gap-2 text-xs">选录音转写
                         <input id="scwAudioFile" type="file" accept="audio/*,.m4a,.webm" class="max-w-full">
@@ -2113,10 +2113,11 @@
 
                   <div class="flex flex-wrap items-center gap-2 text-xs">
                     <button id="scwPrepareModel" type="button" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 font-semibold disabled:opacity-50">下载 / 检查模型</button>
-                    <progress id="scwModelProgress" hidden aria-label="英语模型加载进度" class="w-32"></progress>
+                    <progress id="scwModelProgress" hidden aria-label="英语模型正在加载" class="w-32"></progress>
                     <span id="scwModelStatus" role="status" aria-live="polite"></span>
                   </div>
                   <p id="scwSpeechStatus" role="status" aria-live="polite" class="text-sm text-slate-600 dark:text-slate-300"></p>
+                  <p id="scwLiveText" hidden class="text-sm leading-relaxed text-slate-700 dark:text-slate-200" lang="en"></p>
                   <audio id="scwAudioPlayback" controls hidden class="max-w-full" aria-label="回听本次录音"></audio>
                   ${rev ? `
                     <div class="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-4">
