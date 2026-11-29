@@ -12,6 +12,32 @@ const QUIZ3_GUIDE = {
   '11': '先数主元。每列有主元等价于单射和零空间只有零向量。每行有主元等价于满射和对每个 b 方程都相容。单射时列向量线性无关，可把它们扩充为陪域的一组基，再定义左逆将原列向量送到对应标准基向量。'
 };
 
+let bankDrawTopic;
+
+function bankQuestionTopic(question) {
+  return getQuestionSolution(question)?.topic || MATERIALS.find(item => item.id === question.source)?.name || question.source;
+}
+
+function drawBankQuestion(topic, current) {
+  bankDrawTopic = topic;
+  const candidates = QUESTION_INDEX.flatMap((question, index) => !topic || bankQuestionTopic(question) === topic ? [index] : []);
+  if (!candidates.length) return;
+  const key = 'mth028-original-question-draw-v1';
+  let used = [];
+  try { used = JSON.parse(localStorage.getItem(key)) || []; } catch {}
+  const seen = new Set(Array.isArray(used) ? used : []);
+  seen.add(current);
+  let fresh = candidates.filter(index => !seen.has(index));
+  if (!fresh.length) {
+    candidates.forEach(index => seen.delete(index));
+    fresh = candidates.length > 1 ? candidates.filter(index => index !== current) : candidates;
+  }
+  const index = fresh[Math.floor(Math.random() * fresh.length)];
+  seen.add(index);
+  try { localStorage.setItem(key, JSON.stringify([...seen])); } catch {}
+  location.hash = 'questions/' + index;
+}
+
 function questionBrowser(id) {
   const stored = state.lastQuestion??readStored('mth028-last-question');
   const index = Math.max(0, Math.min(QUESTION_INDEX.length - 1, Math.trunc(Number(id ?? stored)) || 0));
@@ -19,11 +45,17 @@ function questionBrowser(id) {
   if (!question) return head('','全部题目','暂无题目。');
   if(state.lastQuestion!==index){state.lastQuestion=index;save();}
   const source = MATERIALS.find(item => item.id === question.source);
+  const topic = bankQuestionTopic(question);
+  const topics = [...new Set(QUESTION_INDEX.map(bankQuestionTopic))].sort((a,b) => a.localeCompare(b, 'zh-CN'));
+  const randomControls = `<div class="toolbar">
+    <label>抽题范围 <select id="original-bank-topic"><option value="" ${bankDrawTopic === '' ? 'selected' : ''}>全部话题</option>${topics.map(name => `<option ${name === (bankDrawTopic ?? topic) ? 'selected' : ''} value="${esc(name)}">${esc(name)}</option>`).join('')}</select></label>
+    <button type="button" onclick="drawBankQuestion(document.getElementById('original-bank-topic').value,${index})">随机抽原题</button>
+  </div>`;
 
   const controls = `<div class="actions">${index > 0 ? `<a class="button" href="#questions/${index-1}">← 上一题</a>` : ''}${index + 1 < QUESTION_INDEX.length ? `<a class="button primary" href="#questions/${index+1}">下一题 →</a>` : ''}</div>`;
   return head(`第 ${index+1} / ${QUESTION_INDEX.length} 题`, '全部题目', `${esc(source.name)} · 第 ${esc(question.number)} 题 · 原文第 ${question.page} 页`) +
     `<div class="toolbar"><select aria-label="选择题目" onchange="location.hash='questions/'+this.value">${QUESTION_INDEX.map((q,i)=>`<option value="${i}" ${i===index?'selected':''}>${i+1}. ${esc(MATERIALS.find(m=>m.id===q.source).name)} · ${esc(q.number)}（第 ${q.page} 页）</option>`).join('')}</select></div>` +
-    controls +
+    randomControls + controls +
     `<section class="card question-sheet"><h3>原题</h3>${question.images.map(path=>`<img src="${esc(path)}" alt="第 ${esc(question.number)} 题原文">`).join('')}<button onclick="openMaterial('${question.source}',${question.page})">查看完整资料</button></section>` +
     questionStudyPanel(index, question) +
     controls;

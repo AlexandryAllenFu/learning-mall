@@ -173,6 +173,8 @@
 
   <script src="math-library.js?v=1"></script>
   <script src="speech.js?v=4"></script>
+  <script src="daily-practice.js?v=1"></script>
+  <script src="math-practice.js?v=1"></script>
   <script>
     /* =========================================================================
        1. GROUNDED EXAM DATA & TEXTBOOK-GRADE CURRICULUM
@@ -248,13 +250,6 @@
         urgent: false,
         rules: '考前 24 小时查询座位号。'
       }
-    ];
-
-    const STUDY_ROADMAP = [
-      { phase: '今晚（11/29）', focus: '只攻 SCW1', detail: '用下方模拟器完整练 1 轮 Part 1 + 1 轮 Part 2，重点练 Technology 和 Jobs，准备好学生证并确认 BS390B 路线。' },
-      { phase: '12/1 – 12/13', focus: '主攻双数学 + 推进 FIN001', detail: '先吃透 MTH028 填空（全对才给分）与特征值/对角化大题，再刷 MTH026 Ch5 积分与 Ch7 微分方程选择/大题，同步复盘期中错题。' },
-      { phase: '12/14 – 12/15', focus: '连续两场数学期末', detail: '14 日下午 MTH026，当晚严禁熬夜；15 日下午 MTH028，考前带好 Casio fx82es 系列计算器与黑/蓝笔。' },
-      { phase: '12/16 – 12/28', focus: '转入 EAP045 期末', detail: '每天练一段“只听一遍”的听力，重点练 300 词议论文 + 2–5 处资料引用与 Reference 规范格式。' }
     ];
 
     const COURSES = {
@@ -550,7 +545,7 @@
     /* =========================================================================
        2. STREAMLINED FINAL-EXAM FORMAT QUESTION BANK (ZERO FLUFF!)
        ========================================================================= */
-    const QUESTIONS = [
+    const QUESTIONS = [...buildMathPractice(),
       // MTH026 Part A (MCQ - 3 pts each)
       {
         id: 'q-m26-1', course: 'MTH026', part: 'Part A · 单选题（3 分）', type: 'mcq', chapter: 'Ch2',
@@ -1250,7 +1245,9 @@
       wrongIds: [],
       solvedIds: [],
       customDeadlines: [],
-      practiceFilter: { course: 'ALL', type: 'ALL', wrongOnly: false },
+      practiceFilter: { course: 'ALL', type: 'ALL', chapter: 'ALL', wrongOnly: false },
+      drawHistory: {}, mathQuestionId: '', speakingRound: null, essayRound: null,
+      studyBudget: 90, studyLog: {},
       practiceIndex: 0,
       eapTab: 'scw1',
       eapTopicIdx: 0,
@@ -1373,7 +1370,7 @@
     }
 
     function computeCountdown(isoStr) {
-      const target = new Date(isoStr).getTime();
+      const target = dailyPractice.deadlineTime(isoStr);
       const now = Date.now();
       const diffMs = target - now;
       if (isNaN(target)) return { label: '待定', badgeClass: 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300' };
@@ -1420,14 +1417,146 @@
       });
     }
 
+    const STUDY_TASKS = {
+      'exam-scw1': [25, 'scw1', '做一轮完整口语模拟。Part 1 准备 1 分钟、讲不超过 2 分钟。Part 2 换主题，即兴回答四题。', '回听最卡的一题，补上明确观点、理由和一个具体例子，再答一次。'],
+      'ddl-fin001': [240, '', '先找出影响提交的阻塞项。确认分工、缺失数据和证据，再完成自己的小节并交给组员合稿。', '合稿、引用和提交责任都确认，交一份能直接提交的版本。'],
+      'exam-mth026': [480, 'MTH026', '先限时做积分或微分方程，再用随机单选和旧错题找失分点。出现同类错题时回到对应章节补方法。', '订正后合上解析复做，综合题写出关键步骤并检验答案。'],
+      'exam-mth028': [480, 'MTH028', '优先练特征值、对角化综合题和秩、零空间填空。再用判断与选择检验概念。', '填空逐项验算，综合题写出特征空间与矩阵对应关系，然后闭卷复做错题。'],
+      'exam-eap-final': [360, 'final1', '先测最弱一项。听力只放一遍，阅读先定位证据，写作先列论点再写约 300 词并引用课文。', '记下失分原因，复做一次薄弱题型。写作核查 2–5 处证据与对应参考文献。'],
+      'exam-cct001': [240, '', '按课程范围做闭卷检索，先自测最不熟的概念，再查讲义校正。', '能用自己的话说明薄弱概念并举例。'],
+      'exam-cct011': [240, '', '先从往年题或讲义自测，按错因分出概念遗漏与应用错误。', '每类失分能独立做对一道同类题。']
+    };
+    const TIGHT_STUDY_TASKS = {
+      'exam-scw1': ['从两个话题随机抽一轮。先录一次完整模拟，再把最卡的答案重说一遍。', '检查 Part 1 是否限时完成、Part 2 是否直接回应每道题，并准备好学生证和到场路线。'],
+      'ddl-fin001': ['先处理会卡住合稿或提交的部分。缺数据就立即联系负责人，同时写完已有证据支持的部分。', '交付可合稿的段落、对应引文和缺口清单，确认谁负责最终提交。'],
+      'exam-mth026': ['先复做最近失分的高频题。用选择题定位缺口，再手写一道同类综合题的完整过程。', '重点错题能在不看提示时独立解出，并能检查符号、定义域和端点。'],
+      'exam-mth028': ['先验算最容易整题丢分的填空，再完整做一道特征空间与对角化综合题。余下时间查错因。', '每个填空独立验算，综合题的特征值、基向量与对角矩阵次序一致。'],
+      'exam-eap-final': ['先做诊断里失分最多的题型。若写作最弱，优先完成一篇有论据和规范引用的限时提纲与正文。', '至少完成一组限时自测并订正，写作核对论点、引用和参考文献。']
+    };
+    function mathPlanChapter(course) {
+      const found = new Map();
+      QUESTIONS.forEach(q => {
+        if (q.course === course && state.wrongIds.includes(q.id)) found.set(q.chapter, (found.get(q.chapter) || 0) + 1);
+      });
+      const weakest = [...found].sort((a, b) => b[1] - a[1])[0];
+      return weakest ? {chapter: weakest[0], useMistakes: true}
+        : {chapter: course === 'MTH026' ? 'Ch5' : '§5.1–5.3', useMistakes: false};
+    }
+    const readPlanData = key => {
+      try { return JSON.parse(localStorage.getItem(key)); } catch { return null; }
+    };
+    const campusDate = new Intl.DateTimeFormat('zh-CN', {
+      timeZone: 'Asia/Shanghai', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+    });
+
+    function collectPlanTasks(deadlines) {
+      const personal = readPlanData('learning-mall-all-deadlines-v1');
+      const courseTasks = ['026', '028'].flatMap(code => {
+        const items = readPlanData('mth' + code + '-evidence-v1')?.tasks;
+        return Array.isArray(items) ? items.filter(Boolean).map(task => ({
+          ...task, id: 'mth' + code + '.' + task.id, course: 'MTH' + code, done: ['submitted', 'verified', 'done'].includes(task.status)
+        })) : [];
+      });
+      const records = [...(Array.isArray(personal) ? personal : []), ...courseTasks, ...deadlines];
+      const entries = new Map();
+      for (const task of records) {
+        if (!task || typeof task.title !== 'string' || typeof task.id !== 'string') continue;
+        const due = dailyPractice.deadlineTime(task.due ?? task.date);
+        if (!Number.isFinite(due)) continue;
+        const key = String(task.course).split(/[ ·]/)[0].toUpperCase() + '|' + task.title.trim().replace(/\s+/g, ' ').toLowerCase() + '|' + due;
+        const current = entries.get(key);
+        if (current) {
+          current.done ||= task.done === true;
+          continue;
+        }
+        const kind = task.kind || (task.id.startsWith('exam-') ? 'exam' : task.id === 'ddl-fin001' ? 'project' : 'assignment');
+        const minutes = STUDY_TASKS[task.id]?.[0] ?? (Number(task.minutes) || (kind === 'exam' ? 240 : kind === 'project' ? 360 : kind === 'admin' ? 30 : 90));
+        entries.set(key, {...task, due, kind, minutes});
+      }
+      return [...entries.values()];
+    }
+
+    function getDailyPlan() {
+      const tasks = collectPlanTasks([...PRESET_DEADLINES, ...state.customDeadlines]);
+      const today = dailyPractice.dayKey();
+      const logged = state.studyLog[today] || {};
+      const worked = Object.create(null);
+      Object.values(state.studyLog).forEach(entries => Object.entries(entries).forEach(([id, amount]) => {
+        worked[id] = (worked[id] || 0) + amount;
+      }));
+      return {today, logged, tasks: dailyPractice.allocation(tasks, state.studyBudget, logged, worked)};
+    }
+
+    function renderDailyPlan() {
+      const {today, logged, tasks} = getDailyPlan();
+      const scheduled = tasks.filter(task => task.minutesToday);
+      const shortfall = tasks.reduce((total, task) =>
+        total + Math.max(0, task.neededToday - (logged[task.id] ? 0 : task.minutesToday)), 0);
+      const scheduledMinutes = scheduled.reduce((total, item) => total + item.minutesToday, 0);
+      return `
+        <section id="dailyPlan" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 space-y-4">
+          <div class="flex flex-wrap gap-3 items-center justify-between">
+            <div>
+              <h2 class="text-lg font-bold">今日任务策略</h2>
+              <p class="text-xs text-slate-500">${today} · 中国时间 · 今日安排 ${scheduledMinutes} 分钟</p>
+            </div>
+            <div class="flex gap-3 items-center text-sm">
+              <label for="studyBudget">今日可用
+                <select id="studyBudget" class="mx-1 py-1 px-2 bg-slate-100 dark:bg-slate-800 rounded-lg">
+                  ${[20, 40, 60, 90, 120, 180, 240].map(m => `<option value="${m}" ${state.studyBudget === m ? 'selected' : ''}>${m} 分钟</option>`).join('')}
+                </select>
+              </label>
+              <button id="refreshDailyPlan" type="button" class="text-blue-600 dark:text-blue-300 underline">现在重排</button>
+            </div>
+          </div>
+          ${shortfall ? `<p class="rounded-xl p-3 text-sm bg-amber-50 text-amber-900 dark:bg-amber-950 dark:text-amber-200">按各项的目标完成时间计算，今天还有约 ${shortfall} 分钟未排入。先完成下面优先级最高的交付或自测，再给剩余工作留出时段。</p>` : ''}
+          ${!tasks.length ? '<p class="text-sm">当前没有待处理的未来 DDL。添加新节点后会重新安排。</p>' : ''}
+          <ol class="space-y-2">
+            ${tasks.map(task => {
+              const saved = logged[task.id];
+              const [, view, action, check] = STUDY_TASKS[task.id] || [];
+              const tight = task.target - Date.now() < 48 * 3600000 || task.minutesToday < task.neededToday;
+              const [urgentAction, urgentCheck] = tight ? TIGHT_STUDY_TASKS[task.id] || [] : [];
+              const guidance = urgentAction || action || (task.kind === 'exam'
+                ? '从考纲做一轮闭卷自测，先订正失分最多的部分。'
+                : tight ? '先处理阻止提交的前置事项，完成可交付的关键部分，再安排核对与完善。'
+                  : '分解提交要求和依赖，先完成需要别人反馈的部分。');
+              const finish = urgentCheck || check || (task.kind === 'exam'
+                ? '闭卷复做错题，并记录下一轮优先补的知识点。'
+                : '对照要求验收本轮产出，记录仍缺的内容和下一步。');
+              const mathFocus = /^MTH02[68]$/.test(view || '') ? mathPlanChapter(view) : null;
+              const next = mathFocus?.useMistakes ? `先复做 ${mathFocus.chapter} 的错题，再用一道新题做迁移。 ${guidance}` : guidance;
+              const phase = tight ? '先攻关键项' : task.kind === 'exam' ? '自测与订正' : '推进与交付';
+              return `
+                <li class="rounded-xl border border-slate-200 dark:border-slate-700 p-3 space-y-1">
+                  <div class="flex flex-wrap gap-2 items-baseline">
+                    <strong class="text-sm">${escapeHtml(task.title)}</strong>
+                    <span class="text-xs font-semibold text-blue-600 dark:text-blue-300">${saved ? '本段已记 ' + saved + ' 分钟' : task.minutesToday ? task.minutesToday + ' 分钟 · ' + phase : task.remainingMinutes ? '待排' : '待核查完成'}</span>
+                  </div>
+                  <p class="text-xs text-slate-500">DDL ${campusDate.format(task.due)} · 建议 ${campusDate.format(task.target)} 前完成 · ${task.remainingMinutes ? '预计剩余 ' + task.remainingMinutes + ' 分钟' : '预计工时已用完，请确认最终成果'}</p>
+                  ${task.minutesToday ? `
+                    <p class="text-sm">${escapeHtml(next)}</p>
+                    <p class="text-xs text-slate-600 dark:text-slate-300">做到这一步再收工：${escapeHtml(finish)}</p>
+                    <div class="flex flex-wrap gap-3 items-center text-xs">
+                      ${view ? `<button type="button" data-plan-view="${view}" data-plan-chapter="${mathFocus ? escapeHtml(mathFocus.chapter) : 'ALL'}" class="text-blue-600 dark:text-blue-300 underline">开始练习</button>` : ''}
+                      ${saved ? '' : `<button type="button" data-plan-log="${escapeHtml(task.id)}" class="text-emerald-700 dark:text-emerald-300 underline">记为完成本段</button>`}
+                    </div>
+                  ` : ''}
+                </li>`;
+            }).join('')}
+          </ol>
+        </section>`;
+    }
+
     function renderDashboard() {
       const m26 = getCourseProgress('mth026');
       const m28 = getCourseProgress('mth028');
-      const allDeadlines = [...PRESET_DEADLINES, ...state.customDeadlines].sort((a, b) => new Date(a.date) - new Date(b.date));
+      const allDeadlines = [...PRESET_DEADLINES, ...state.customDeadlines].sort((a, b) => dailyPractice.deadlineTime(a.date) - dailyPractice.deadlineTime(b.date));
 
       return `
         <div class="space-y-6">
-          <!-- Urgent Tomorrow Banner: SCW1 -->
+          ${renderDailyPlan()}
+          ${dailyPractice.deadlineTime(PRESET_DEADLINES[0].date) > Date.now() ? `
           <section class="rounded-2xl p-5 bg-gradient-to-r from-rose-600 via-rose-500 to-orange-500 text-white shadow-md">
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div class="space-y-1.5">
@@ -1437,16 +1566,17 @@
                 </div>
                 <h1 class="text-lg sm:text-xl font-bold">EAP045 SCW1 一对一口语考核 · BS390B（No.1 · 学号 2687916）</h1>
                 <p class="text-xs sm:text-sm text-rose-50 leading-relaxed">
-                  <strong>12:15 前必须到门口等候</strong>，必带学生证，晚于 12:30 直接 0 分。地点在 SIP 校区 BS390B（不是 FB/LS 楼）。今晚只攻一件事：练熟 <strong>Technology</strong> 和 <strong>Jobs</strong>！
+                  <strong>12:15 前必须到门口等候</strong>，必带学生证，晚于 12:30 直接 0 分。地点在 SIP 校区 BS390B（不是 FB/LS 楼）。先做一轮完整模拟，再复练答得最卡的一题。
                 </p>
               </div>
-              <button data-goto="eap045" class="shrink-0 px-4 py-2.5 rounded-xl bg-white text-rose-600 font-semibold text-xs sm:text-sm hover:bg-rose-50 transition shadow-sm flex items-center justify-center gap-1.5">
+              <button data-plan-view="scw1" class="shrink-0 px-4 py-2.5 rounded-xl bg-white text-rose-600 font-semibold text-xs sm:text-sm hover:bg-rose-50 transition shadow-sm flex items-center justify-center gap-1.5">
                 <i data-lucide="mic" class="w-4 h-4"></i>
                 <span>立刻进入 SCW1 实战模拟</span>
               </button>
             </div>
           </section>
 
+          ` : ''}
           <!-- 3-Column Progress & Quick Actions -->
           <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 flex flex-col justify-between gap-3">
@@ -1542,7 +1672,7 @@
                           ${item.weight ? `<span class="text-[11px] font-medium text-indigo-600 dark:text-indigo-400">${escapeHtml(item.weight)}</span>` : ''}
                         </div>
                         <div class="text-xs text-slate-600 dark:text-slate-300 flex flex-wrap gap-x-3 gap-y-1">
-                          <span><i data-lucide="calendar" class="w-3.5 h-3.5 inline mr-1"></i>${dateStr}</span>
+                          <span><i data-lucide="calendar" class="w-3.5 h-3.5 inline mr-1"></i>${escapeHtml(dateStr)}</span>
                           ${item.venue ? `<span><i data-lucide="map-pin" class="w-3.5 h-3.5 inline mr-1"></i>${escapeHtml(item.venue)}</span>` : ''}
                         </div>
                         ${item.rules ? `<p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">${escapeHtml(item.rules)}</p>` : ''}
@@ -1557,26 +1687,11 @@
               </div>
             </div>
 
-            <!-- Study Order Roadmap -->
-            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 flex flex-col justify-between gap-4">
-              <div>
-                <h2 class="font-semibold text-base mb-1">期末备考先后顺序</h2>
-                <p class="text-xs text-slate-500 mb-4">按考期优先级排好，避免同时铺开抓不住重点。</p>
-                <ol class="relative border-l border-slate-200 dark:border-slate-700 ml-2 space-y-5">
-                  ${STUDY_ROADMAP.map((step, i) => `
-                    <li class="pl-5">
-                      <span class="absolute -left-2.5 flex items-center justify-center w-5 h-5 rounded-full text-[11px] font-bold ${i === 0 ? 'bg-rose-600 text-white' : 'bg-blue-100 text-blue-700 dark:bg-blue-900 dark:text-blue-300'}">${i + 1}</span>
-                      <div class="text-xs font-semibold text-blue-600 dark:text-blue-400">${step.phase}</div>
-                      <div class="text-sm font-semibold mt-0.5">${step.focus}</div>
-                      <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">${step.detail}</p>
-                    </li>
-                  `).join('')}
-                </ol>
-              </div>
+            <aside class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5">
               <div class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/60 text-xs text-amber-800 dark:text-amber-300 leading-relaxed">
                 <strong>未公布规则提醒：</strong>EAP 与两门数学手册均未写明具体及格线，勿轻信网传分数；MTH026 期末计算器规则待考前确认。
               </div>
-            </div>
+            </aside>
           </section>
         </div>
       `;
@@ -1925,9 +2040,13 @@
     });
 
     function renderEapView() {
+      if (!state.speakingRound && state.eapTab === 'scw1') selectSpeakingRound(state.eapTopicIdx);
+      if (!state.essayRound && state.eapTab === 'final1') selectEssayRound(SCW1_TOPICS[0].topic);
       const topicObj = SCW1_TOPICS[state.eapTopicIdx] || SCW1_TOPICS[0];
+      const speaking = state.speakingRound;
+      const part2Topic = SCW1_TOPICS[speaking?.part2Index ?? state.eapTopicIdx] || topicObj;
       const p1Idx = state.eapPart1Idx || 0;
-      const activeP1 = topicObj.part1[p1Idx] || topicObj.part1[0];
+      const essay = state.essayRound;
       const mins = String(Math.floor(scwTimerSeconds / 60)).padStart(2, '0');
       const secs = String(scwTimerSeconds % 60).padStart(2, '0');
       const pct = Math.max(0, Math.min(100, Math.round((scwTimerSeconds / Math.max(scwTimerTotal, 1)) * 100)));
@@ -1943,7 +2062,7 @@
               <p class="text-xs text-slate-500 mt-0.5">全 10 大官方话题均配备 <strong>C1 High-Analysis 范文解析</strong> + <strong>语音/文本实时纠错与 6 维打分复盘</strong>。</p>
             </div>
             <div class="flex items-center gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl shrink-0">
-              <button data-eap-tab="scw1" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition ${state.eapTab === 'scw1' ? 'bg-rose-600 text-white' : 'text-slate-600 dark:text-slate-300'}">明天 SCW1 陪练与打分（15%）</button>
+              <button data-eap-tab="scw1" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition ${state.eapTab === 'scw1' ? 'bg-rose-600 text-white' : 'text-slate-600 dark:text-slate-300'}">SCW1 陪练与打分（15%）</button>
               <button data-eap-tab="final1" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition ${state.eapTab === 'final1' ? 'bg-blue-600 text-white' : 'text-slate-600 dark:text-slate-300'}">12/29 Final Exam 1（10%）</button>
             </div>
           </div>
@@ -1983,16 +2102,17 @@
                 <!-- 10 Official Topics -->
                 <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 space-y-3">
                   <div class="flex items-center justify-between">
-                    <h2 class="text-sm font-bold">学期 10 大官方话题（全附 C1 范文）</h2>
-                    <button id="randomTopicBtn" type="button" class="text-xs font-medium text-blue-600 dark:text-blue-400 hover:underline">随机抽题</button>
+                    <h2 class="text-sm font-bold">SCW1 · 按话题练习</h2>
+                    <button id="randomTopicBtn" type="button" class="text-xs font-medium text-blue-600 dark:text-blue-400 hover:underline">随机模拟（两部分不同话题）</button>
                   </div>
                   <div class="flex flex-wrap gap-1.5">
                     ${SCW1_TOPICS.map((t, idx) => `
                       <button data-eap-topic="${idx}" class="px-2.5 py-1.5 rounded-lg text-xs font-medium border transition ${idx === state.eapTopicIdx ? 'bg-blue-600 text-white border-blue-600' : t.priority ? 'bg-rose-50 dark:bg-rose-950/30 border-rose-300 dark:border-rose-800 text-rose-700 dark:text-rose-300' : 'border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">
-                        ${t.topic}${t.priority ? ' ★今晚必练' : ''}
+                        ${t.topic}
                       </button>
                     `).join('')}
                   </div>
+                  <p class="text-xs text-slate-500">点同一话题可换一组新题，抽完一轮后重洗。</p>
                 </div>
 
                 <!-- Past Attempts Score History -->
@@ -2016,64 +2136,27 @@
 
               <!-- Right Column: High-Analysis C1 Answers + Live Speaking Evaluator -->
               <div class="lg:col-span-8 space-y-4">
-                <!-- Part 1 Card with Toggleable High-Analysis C1 Model Answer -->
-                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 space-y-4">
-                  <div class="flex flex-wrap items-center justify-between gap-2">
-                    <h2 class="text-base font-bold">Part 1 · 二选一深度解析（${topicObj.topic}）</h2>
-                    <div class="flex gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-lg">
-                      ${topicObj.part1.map((opt, idx) => `
-                        <button data-p1-idx="${idx}" class="px-2.5 py-1 rounded-md text-xs font-medium transition ${idx === p1Idx ? 'bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-sm' : 'text-slate-600 dark:text-slate-300'}">${opt.label}</button>
-                      `).join('')}
-                    </div>
+                <section class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 space-y-3">
+                  <h2 class="text-base font-bold">Part 1 · 二选一（${topicObj.topic}）</h2>
+                  <div class="grid sm:grid-cols-2 gap-2">
+                    ${speaking.part1.map((q, idx) => `<button data-p1-idx="${idx}" aria-pressed="${idx === p1Idx}" class="p-3 text-left text-sm border rounded-xl ${idx === p1Idx ? 'border-blue-500 bg-blue-50 dark:bg-blue-950' : 'border-slate-300 dark:border-slate-700'}"><strong>${idx === 0 ? 'A' : 'B'}</strong> · ${escapeHtml(q.text)}</button>`).join('')}
                   </div>
-
-                  <div class="p-3.5 rounded-xl bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-900/60 text-sm font-semibold leading-relaxed">
-                    ${activeP1.prompt}
-                  </div>
-
-                  <div class="p-3.5 rounded-xl bg-amber-50/60 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900/50 text-xs text-amber-950 dark:text-amber-200 leading-relaxed">
-                    <strong>High-Analysis 破题思路：</strong>${activeP1.analysis}
-                  </div>
-
-                  <details class="group rounded-xl border border-emerald-200 dark:border-emerald-900/60 bg-emerald-50/30 dark:bg-emerald-950/15 overflow-hidden">
-                    <summary class="cursor-pointer px-4 py-3 text-xs font-bold text-emerald-800 dark:text-emerald-300 flex items-center justify-between select-none">
-                      <span>展开 C1 级 High-Analysis 示范作答（含 4 段式结构标签 + 高阶词汇）</span>
-                      <span class="text-[11px] font-medium opacity-75">建议自己说完再对照</span>
-                    </summary>
-                    <div class="px-4 pb-4 space-y-3 border-t border-emerald-200/70 dark:border-emerald-900/40 pt-3">
-                      <div class="text-xs sm:text-sm leading-relaxed whitespace-pre-line text-slate-800 dark:text-slate-100">${escapeHtml(activeP1.modelAnswer)}</div>
-                      <div class="flex flex-wrap items-center gap-1.5 pt-2 border-t border-emerald-200/60 dark:border-emerald-900/40">
-                        <span class="text-[11px] font-bold text-emerald-700 dark:text-emerald-300">C1 提分词块：</span>
-                        ${activeP1.c1Vocab.map(v => `<span class="text-[11px] px-2 py-0.5 rounded-md bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-800 font-medium">${escapeHtml(v)}</span>`).join('')}
-                      </div>
-                    </div>
+                  <details class="text-sm p-3 rounded-xl bg-slate-100 dark:bg-slate-800">
+                    <summary class="cursor-pointer">答完后自查</summary>
+                    <p class="mt-2">针对你选的题先给立场。用两个不同理由支撑，至少举一个具体例子，最后回扣问题。重听时检查开头是否直接作答、例子能否说明理由。</p>
                   </details>
-                </div>
-
-                <!-- Part 2 Card with High-Analysis Answer for EVERY Question -->
-                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 space-y-3">
-                  <div class="flex items-center justify-between">
-                    <h2 class="text-sm font-bold">Part 2 · 4 道追问逐题 High-Analysis 答案（点击展开每题解析）</h2>
-                    <span class="text-[11px] text-slate-500">无准备时间 · 观点 + 解释 + 例子</span>
-                  </div>
-                  <div class="space-y-2.5">
-                    ${topicObj.part2.map((item, i) => `
-                      <details class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/40 overflow-hidden">
-                        <summary class="cursor-pointer px-4 py-3 text-xs sm:text-sm font-medium flex items-start justify-between gap-2 select-none">
-                          <span><strong class="text-blue-600 dark:text-blue-400 mr-1.5">Q${i + 1}.</strong>${escapeHtml(item.q)}</span>
-                          <span class="text-[11px] text-blue-600 dark:text-blue-400 shrink-0 font-semibold">看 C1 答案</span>
-                        </summary>
-                        <div class="px-4 pb-3.5 pt-2 border-t border-slate-200/80 dark:border-slate-800 space-y-2 bg-white dark:bg-slate-900">
-                          <div class="text-xs text-amber-800 dark:text-amber-300"><strong>破题逻辑：</strong>${escapeHtml(item.analysis)}</div>
-                          <div class="text-xs sm:text-sm leading-relaxed text-slate-800 dark:text-slate-100">${escapeHtml(item.modelAnswer)}</div>
-                          <div class="flex flex-wrap gap-1.5 pt-1">
-                            ${item.c1Vocab.map(v => `<span class="text-[10px] px-2 py-0.5 rounded bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 font-medium">${escapeHtml(v)}</span>`).join('')}
-                          </div>
-                        </div>
-                      </details>
-                    `).join('')}
-                  </div>
-                </div>
+                </section>
+                <section class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 space-y-3">
+                  <h2 class="text-base font-bold">Part 2 · 即兴追问（${part2Topic.topic}）</h2>
+                  <ol class="space-y-2 list-decimal pl-5 text-sm">
+                    ${speaking.part2.map(q => `<li>${escapeHtml(q.text)}</li>`).join('')}
+                  </ol>
+                  <p class="text-xs text-slate-500">无准备时间。每题先直接回答，再解释原因并举例。</p>
+                </section>
+                <details class="p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl text-sm">
+                  <summary class="cursor-pointer font-semibold">${topicObj.topic} · 原有范文与解析</summary>
+                  ${[...topicObj.part1, ...topicObj.part2].map(item => `<details class="mt-3 border-t border-slate-200 dark:border-slate-800 pt-2"><summary class="cursor-pointer">${escapeHtml(item.prompt || item.q)}</summary><p class="mt-2">${escapeHtml(item.analysis)}</p><p class="whitespace-pre-line mt-2">${escapeHtml(item.modelAnswer)}</p><p class="mt-2 font-medium">${item.c1Vocab.map(escapeHtml).join(' · ')}</p></details>`).join('')}
+                </details>
 
                 <!-- LIVE SPEAKING EVALUATOR, ERROR CORRECTOR & REVIEW COACH -->
                 <div class="bg-white dark:bg-slate-900 border-2 border-blue-200 dark:border-blue-900/70 rounded-2xl p-5 space-y-4">
@@ -2131,7 +2214,7 @@
                           </div>
                         </div>
                         <div class="text-xs text-slate-600 dark:text-slate-300 max-w-xs">
-                          ${rev.band === 'C1' ? '结构完整、思辨自然，保持这个节奏明天的 SCW1 非常稳！' : rev.band === 'B2+' ? '已经很接近 C1，补齐下方标出的让步转折或词汇升档即可冲顶。' : '建议先按下方纠错清单改掉硬伤与结构缺口，再重说一轮！'}
+                          ${rev.band === 'C1' ? '结构较完整。下一轮换新题，检查能否维持同样的表现。' : rev.band === 'B2+' ? '已经很接近 C1，补齐下方标出的让步转折或词汇升档即可冲顶。' : '建议先按下方纠错清单改掉硬伤与结构缺口，再重说一轮！'}
                         </div>
                       </div>
 
@@ -2212,6 +2295,15 @@
                   <h2 class="text-sm font-bold">300 词议论文模拟写作器</h2>
                   <span id="essayWordCount" class="text-xs font-semibold px-2.5 py-1 rounded-lg ${wordCount >= 280 && wordCount <= 330 ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300' : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300'}">${wordCount} / ~300 词</span>
                 </div>
+                <div class="flex flex-wrap gap-2 items-center">
+                  <label for="essayTopicSel" class="text-xs">话题</label>
+                  <select id="essayTopicSel" class="text-xs p-2 rounded-lg bg-slate-100 dark:bg-slate-800">
+                    ${SCW1_TOPICS.map(({topic}) => `<option ${topic === essay?.topic ? 'selected' : ''}>${escapeHtml(topic)}</option>`).join('')}
+                  </select>
+                  <button id="newEssayBtn" type="button" class="text-xs font-semibold text-blue-600 dark:text-blue-300 underline">换一道</button>
+                </div>
+                <p id="essayPrompt" class="p-3 rounded-xl text-sm bg-blue-50 dark:bg-blue-950">${escapeHtml(essay?.text)}</p>
+                <p class="text-xs text-slate-500">随机题用于练论证。练引用时，请搭配真实课文或讲义，并在文中标注来源。</p>
                 <textarea id="eapEssayInput" rows="12" placeholder="在此练习 300 词议论文（建议结构：Introduction 50w + Body 1 100w + Body 2 100w + Conclusion 50w，嵌入 2–5 处 in-text citations）..." class="w-full p-3.5 rounded-xl text-sm leading-relaxed border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-blue-500">${escapeHtml(state.eapEssayText)}</textarea>
                 <div class="flex justify-between items-center text-xs text-slate-500">
                   <span>内容自动保存在本机浏览器</span>
@@ -2224,9 +2316,43 @@
       `;
     }
 
+    const practiceChapters = () => [...new Set(QUESTIONS.filter(q => state.practiceFilter.course === 'ALL' || q.course === state.practiceFilter.course).map(q => q.chapter))];
+    function drawMath(list = getFilteredQuestions()) {
+      if (!list.length) return;
+      const key = state.practiceFilter.wrongOnly ? 'math-wrong' : 'math';
+      const entry = state.drawHistory[key] || {used: [], last: []};
+      const seen = new Set(entry.used);
+      let candidates = list.filter(q => !seen.has(q.id));
+      if (!candidates.length) {
+        const eligible = new Set(list.map(q => q.id));
+        entry.used = entry.used.filter(id => !eligible.has(id));
+        candidates = list.length > 1 ? list.filter(q => q.id !== entry.last[0]) : list;
+      }
+      const drawn = dailyPractice.pick(candidates);
+      entry.used.push(drawn.id);
+      entry.last = [drawn.id];
+      state.drawHistory[key] = entry;
+      state.mathQuestionId = drawn.id;
+      persistState();
+    }
+
+    function selectSpeakingRound(topicIdx) {
+      state.speakingRound = dailyPractice.oralRound(state.drawHistory, SCW1_TOPICS.map(t => t.topic), topicIdx, topicIdx === null);
+      state.eapTopicIdx = state.speakingRound.topicIndex;
+      state.eapPart1Idx = 0;
+      state.scwLastReview = null;
+      persistState();
+    }
+
+    function selectEssayRound(topic) {
+      state.essayRound = dailyPractice.essayRound(state.drawHistory, topic);
+      persistState();
+    }
+
     function getFilteredQuestions() {
       return QUESTIONS.filter(q => {
         if (state.practiceFilter.course !== 'ALL' && q.course !== state.practiceFilter.course) return false;
+        if (state.practiceFilter.chapter !== 'ALL' && q.chapter !== state.practiceFilter.chapter) return false;
         if (state.practiceFilter.type !== 'ALL' && q.type !== state.practiceFilter.type) return false;
         if (state.practiceFilter.wrongOnly && !state.wrongIds.includes(q.id)) return false;
         return true;
@@ -2235,7 +2361,8 @@
 
     function renderPracticeView() {
       const list = getFilteredQuestions();
-      if (state.practiceIndex >= list.length) state.practiceIndex = 0;
+      if (list.length && !list.some(q => q.id === state.mathQuestionId)) drawMath(list);
+      state.practiceIndex = list.findIndex(q => q.id === state.mathQuestionId);
       const q = list[state.practiceIndex];
 
       return `
@@ -2247,13 +2374,17 @@
           <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
             <div>
               <h1 class="text-lg font-bold">期末题型练习</h1>
-              <p class="text-xs text-slate-500 mt-0.5">以下是按考试题型编排的训练题。课程作业和 Quiz 原题可从这里打开（快捷键：← / → 切题）。</p>
+              <p class="text-xs text-slate-500 mt-0.5">以下是按考试题型编排的训练题。按章节或题型筛选，再用「随机换题」依次抽完未见题。← / → 可按题号浏览。</p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
               <select id="pracCourseSel" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950">
                 <option value="ALL" ${state.practiceFilter.course === 'ALL' ? 'selected' : ''}>全部科目</option>
                 <option value="MTH026" ${state.practiceFilter.course === 'MTH026' ? 'selected' : ''}>MTH026 微积分</option>
                 <option value="MTH028" ${state.practiceFilter.course === 'MTH028' ? 'selected' : ''}>MTH028 线性代数</option>
+              </select>
+              <select id="pracChapterSel" aria-label="章节" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950">
+                <option value="ALL">全部章节</option>
+                ${practiceChapters().map(ch => `<option value="${escapeHtml(ch)}" ${state.practiceFilter.chapter === ch ? 'selected' : ''}>${escapeHtml(ch)}</option>`).join('')}
               </select>
               <select id="pracTypeSel" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950">
                 <option value="ALL" ${state.practiceFilter.type === 'ALL' ? 'selected' : ''}>全部题型</option>
@@ -2280,7 +2411,7 @@
                 <div class="flex items-center gap-2">
                   <span class="text-xs font-bold px-2 py-0.5 rounded-md bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300">${q.course}</span>
                   <span class="text-xs font-semibold text-slate-700 dark:text-slate-200">${q.part}</span>
-                  <span class="text-xs text-slate-400">· ${q.chapter}</span>
+                  <span class="text-xs text-slate-400">· ${q.chapter}${q.generated ? " · 生成练习" : ""}</span>
                 </div>
                 <div class="flex items-center gap-2">
                   ${state.wrongIds.includes(q.id) ? `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 dark:bg-rose-900/50 dark:text-rose-300">错题本中</span>` : ''}
@@ -2346,6 +2477,7 @@
               <!-- Footer Prev / Next -->
               <div class="flex items-center justify-between pt-3 border-t border-slate-100 dark:border-slate-800">
                 <button id="pracPrevBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-medium border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">← 上一题</button>
+                <button id="pracRandomBtn" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold bg-blue-600 text-white">${state.practiceFilter.wrongOnly ? '随机抽错题' : '随机换题'}</button>
                 <button id="pracNextBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:opacity-90 transition">下一题 →</button>
               </div>
             </div>
@@ -2482,6 +2614,37 @@
     }
 
     function bindViewEvents() {
+      document.getElementById('studyBudget')?.addEventListener('change', event => {
+        state.studyBudget = Number(event.target.value);
+        persistState();
+        renderApp();
+      });
+      document.getElementById('refreshDailyPlan')?.addEventListener('click', renderApp);
+      document.querySelectorAll('[data-plan-log]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const {today, logged, tasks} = getDailyPlan();
+          const task = tasks.find(item => item.id === btn.dataset.planLog && item.minutesToday > 0);
+          if (!task || logged[task.id]) return;
+          state.studyLog[today] = {...logged, [task.id]: task.minutesToday};
+          persistState();
+          renderApp();
+        });
+      });
+      document.querySelectorAll('[data-plan-view]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const dest = btn.dataset.planView;
+          if (dest === 'scw1' || dest === 'final1') {
+            state.view = 'eap045';
+            state.eapTab = dest;
+          } else {
+            state.view = 'practice';
+            state.practiceFilter = {...DEFAULT_STATE.practiceFilter, course: dest, chapter: btn.dataset.planChapter || 'ALL'};
+            state.mathQuestionId = '';
+          }
+          persistState();
+          renderApp();
+        });
+      });
       // Quick jump buttons
       document.querySelectorAll('[data-goto]').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -2496,6 +2659,8 @@
         btn.addEventListener('click', () => {
           state.practiceFilter.course = btn.dataset.gotoPractice;
           state.practiceFilter.type = 'ALL';
+          state.practiceFilter.chapter = 'ALL';
+          state.mathQuestionId = '';
           state.practiceFilter.wrongOnly = false;
           state.practiceIndex = 0;
           state.view = 'practice';
@@ -2591,9 +2756,7 @@
       });
       document.querySelectorAll('[data-eap-topic]').forEach(btn => {
         btn.addEventListener('click', () => {
-          state.eapTopicIdx = Number(btn.dataset.eapTopic);
-          state.eapPart1Idx = 0;
-          persistState();
+          selectSpeakingRound(Number(btn.dataset.eapTopic));
           renderApp();
         });
       });
@@ -2626,7 +2789,7 @@
           const result = evaluateScwTranscript(txt, state.scwPracticePart);
           state.scwLastReview = result;
           if (result.wordCount >= 12) {
-            const topicName = (SCW1_TOPICS[state.eapTopicIdx] || SCW1_TOPICS[0]).topic;
+            const topicName = (SCW1_TOPICS[state.scwPracticePart === 'part2' ? state.speakingRound?.part2Index : state.eapTopicIdx] || SCW1_TOPICS[0]).topic;
             state.scwHistory = [
               { topic: topicName, part: state.scwPracticePart, band: result.band, score: result.overallScore, wordCount: result.wordCount, at: Date.now() },
               ...(state.scwHistory || [])
@@ -2658,8 +2821,7 @@
       const randTopicBtn = document.getElementById('randomTopicBtn');
       if (randTopicBtn) {
         randTopicBtn.addEventListener('click', () => {
-          state.eapTopicIdx = Math.floor(Math.random() * SCW1_TOPICS.length);
-          persistState();
+          selectSpeakingRound(null);
           renderApp();
         });
       }
@@ -2728,6 +2890,21 @@
         });
       }
 
+      const essayTopicSel = document.getElementById('essayTopicSel');
+      const changeEssay = () => { selectEssayRound(essayTopicSel.value); renderApp(); };
+      essayTopicSel?.addEventListener('change', changeEssay);
+      document.getElementById('newEssayBtn')?.addEventListener('click', changeEssay);
+      document.getElementById('pracChapterSel')?.addEventListener('change', event => {
+        state.practiceFilter.chapter = event.target.value;
+        state.mathQuestionId = '';
+        persistState();
+        renderApp();
+      });
+      document.getElementById('pracRandomBtn')?.addEventListener('click', () => {
+        drawMath();
+        renderApp();
+      });
+
       // Practice Controls
       const pracCourseSel = document.getElementById('pracCourseSel');
       const pracTypeSel = document.getElementById('pracTypeSel');
@@ -2736,6 +2913,8 @@
       if (pracCourseSel) {
         pracCourseSel.addEventListener('change', () => {
           state.practiceFilter.course = pracCourseSel.value;
+          state.practiceFilter.chapter = 'ALL';
+          state.mathQuestionId = '';
           state.practiceIndex = 0;
           persistState();
           renderApp();
@@ -2744,6 +2923,7 @@
       if (pracTypeSel) {
         pracTypeSel.addEventListener('change', () => {
           state.practiceFilter.type = pracTypeSel.value;
+          state.mathQuestionId = '';
           state.practiceIndex = 0;
           persistState();
           renderApp();
@@ -2752,6 +2932,7 @@
       if (pracWrongBtn) {
         pracWrongBtn.addEventListener('click', () => {
           state.practiceFilter.wrongOnly = !state.practiceFilter.wrongOnly;
+          state.mathQuestionId = '';
           state.practiceIndex = 0;
           persistState();
           renderApp();
@@ -2759,7 +2940,8 @@
       }
       if (resetPracBtn) {
         resetPracBtn.addEventListener('click', () => {
-          state.practiceFilter = { course: 'ALL', type: 'ALL', wrongOnly: false };
+          state.practiceFilter = { ...DEFAULT_STATE.practiceFilter };
+          state.mathQuestionId = '';
           state.practiceIndex = 0;
           persistState();
           renderApp();
@@ -2820,6 +3002,7 @@
         if (prevBtn) {
           prevBtn.addEventListener('click', () => {
             state.practiceIndex = (state.practiceIndex - 1 + list.length) % list.length;
+            state.mathQuestionId = list[state.practiceIndex].id;
             persistState();
             renderApp();
           });
@@ -2827,6 +3010,7 @@
         if (nextBtn) {
           nextBtn.addEventListener('click', () => {
             state.practiceIndex = (state.practiceIndex + 1) % list.length;
+            state.mathQuestionId = list[state.practiceIndex].id;
             persistState();
             renderApp();
           });
@@ -3134,20 +3318,38 @@
       if (!list.length) return;
       if (e.key === 'ArrowRight') {
         state.practiceIndex = (state.practiceIndex + 1) % list.length;
+        state.mathQuestionId = list[state.practiceIndex].id;
         persistState();
         renderApp();
       } else if (e.key === 'ArrowLeft') {
         state.practiceIndex = (state.practiceIndex - 1 + list.length) % list.length;
+        state.mathQuestionId = list[state.practiceIndex].id;
         persistState();
         renderApp();
       }
     });
 
+    // Keep the board current across midnight and edits in the personal DDL tab.
+    let lastPlanDay = dailyPractice.dayKey();
+    function refreshPlanOnReturn() {
+      if (document.visibilityState === 'hidden') return;
+      lastPlanDay = dailyPractice.dayKey();
+      if (state.view === 'dashboard') renderApp();
+    }
+    document.addEventListener('visibilitychange', refreshPlanOnReturn);
+    window.addEventListener('storage', event => {
+      if (['learning-mall-all-deadlines-v1', 'mth026-evidence-v1', 'mth028-evidence-v1'].includes(event.key)) refreshPlanOnReturn();
+    });
+    setInterval(() => {
+      if (lastPlanDay !== dailyPractice.dayKey()) refreshPlanOnReturn();
+    }, 30000);
+
     window.addEventListener('load', async () => {
       if ('serviceWorker' in navigator) {
         try {
           const regs = await navigator.serviceWorker.getRegistrations();
-          regs.forEach(r => r.unregister());
+          const ownScope = new URL('./', location.href).href;
+          regs.filter(reg => reg.scope === ownScope).forEach(reg => reg.unregister());
         } catch (e) {}
       }
       applyTheme();
