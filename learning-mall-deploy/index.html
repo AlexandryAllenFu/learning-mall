@@ -115,7 +115,7 @@
         </div>
         <div class="flex items-center gap-2 shrink-0">
           <a id="previewDownloadLink" download class="px-3 py-1.5 rounded-lg text-xs font-medium bg-blue-600 text-white hover:bg-blue-700 transition">下载原件</a>
-          <button id="closePreviewBtn" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">
+          <button id="closePreviewBtn" type="button" aria-label="关闭预览" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">
             <i data-lucide="x" class="w-4 h-4"></i>
           </button>
         </div>
@@ -1587,6 +1587,9 @@
 
       return `
         <div class="space-y-6">
+          <a href="#courseware" class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-blue-200 dark:border-blue-900 bg-blue-50 dark:bg-blue-950 px-4 py-3 text-sm text-blue-900 dark:text-blue-100">
+            <span><strong>课件精讲</strong> · 查看推导、例题和已上传的 PPTX</span><span aria-hidden="true">打开 →</span>
+          </a>
           ${renderDailyPlan(plan)}
           ${dailyPractice.deadlineTime(PRESET_DEADLINES[0].date) > Date.now() ? `
           <section class="rounded-2xl p-5 bg-gradient-to-r from-rose-600 via-rose-500 to-orange-500 text-white shadow-md">
@@ -2408,6 +2411,35 @@
       `;
     }
 
+    function renderCoursewareEntry() {
+      const uploads = libraryFiles.filter(file => file.blob && coursewareKind(file)).sort((a,b) => b.createdAt - a.createdAt);
+      const groups = [['mth026','MTH026 微积分'], ['mth028','MTH028 线性代数']];
+      return `
+        <section id="courseware" aria-labelledby="coursewareTitle" class="scroll-mt-20 rounded-2xl border border-blue-200 dark:border-blue-900 bg-white dark:bg-slate-900 p-4 sm:p-5 space-y-4">
+          <div>
+            <h1 id="coursewareTitle" tabindex="-1" class="text-lg font-bold">课件精讲</h1>
+            <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">选一个专题查看推导、例题和教材出处，也可以打开自己的 PPTX，按幻灯片页码学习。</p>
+          </div>
+          <div class="grid gap-4 sm:grid-cols-2">
+            ${groups.map(([course,label]) => `
+              <div class="rounded-xl border border-slate-200 dark:border-slate-700 p-3">
+                <h2 class="text-sm font-semibold">${label}</h2>
+                <ul class="mt-2 space-y-1">
+                  ${coursewareLessons.map((lesson,index) => lesson.course === course ? `<li><button type="button" data-courseware-lesson="${index}" class="w-full text-left rounded-lg px-2 py-2 text-sm text-blue-700 dark:text-blue-300 hover:bg-blue-50 dark:hover:bg-blue-950">${escapeHtml(lesson.title)} <span aria-hidden="true">→</span></button></li>` : '').join('')}
+                </ul>
+              </div>`).join('')}
+          </div>
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-950 p-3 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="text-sm font-semibold">我上传的课件</h2>
+              <a href="#courseware-upload" class="text-sm text-blue-700 dark:text-blue-300 underline">上传 PPTX</a>
+            </div>
+            ${uploads.length ? `<ul class="space-y-1">${uploads.map(file => `<li><button type="button" data-preview-file="${escapeHtml(file.id)}" class="w-full rounded-lg px-2 py-2 text-left text-sm text-blue-700 dark:text-blue-300 hover:bg-blue-50 dark:hover:bg-blue-950 break-words">${escapeHtml(file.name)}</button></li>`).join('')}</ul>`
+              : '<p class="text-sm text-slate-600 dark:text-slate-300">这个浏览器还没有保存课件。上传后会出现在这里。</p>'}
+          </div>
+        </section>`;
+    }
+
     function renderLibraryView() {
       const totalSize = libraryFiles.reduce((acc, f) => acc + (f.size || 0), 0);
       const chapterOpts = getAllChaptersOptions(state.uploadTarget.course);
@@ -2422,8 +2454,8 @@
 
       return `
         <div class="space-y-5">
-          <!-- Unified Upload + Chapter Binding Portal -->
-          <section class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 space-y-4">
+          ${renderCoursewareEntry()}
+          <section id="courseware-upload" class="scroll-mt-20 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 space-y-4">
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-2">
               <div>
                 <h1 class="text-lg font-bold">统一资料库（上传即绑定章节）</h1>
@@ -2663,6 +2695,9 @@
       });
 
       // Preview & delete library files
+      document.querySelectorAll('[data-courseware-lesson]').forEach(button => button.addEventListener('click', () => {
+        openCoursewareLesson(Number(button.dataset.coursewareLesson));
+      }));
       document.querySelectorAll('[data-preview-file]').forEach(btn => {
         btn.addEventListener('click', () => openFilePreview(btn.dataset.previewFile, btn.dataset.previewChapter));
       });
@@ -3124,6 +3159,29 @@
         </article>`;
     }
 
+    function openCoursewareLesson(index) {
+      const lesson = coursewareLessons[index];
+      if (!lesson) return;
+      previewRevision++;
+      globalThis.speechSynthesis?.cancel();
+      if (currentPreviewUrl) URL.revokeObjectURL(currentPreviewUrl);
+      currentPreviewUrl = null;
+      const body = document.getElementById('previewBody');
+      document.getElementById('previewTitle').textContent = lesson.title;
+      document.getElementById('previewMeta').textContent = lesson.course.toUpperCase() + ' · 专题精讲';
+      const download = document.getElementById('previewDownloadLink');
+      download.removeAttribute('href');
+      download.classList.add('hidden');
+      body.classList.remove('items-center');
+      body.classList.add('items-start');
+      body.innerHTML = `<div class="w-full space-y-3">${lectureCard(lesson,0)}<p id="lectureAudioStatus" class="text-xs text-slate-500 empty:hidden" role="status"></p></div>`;
+      document.getElementById('previewModal').classList.remove('hidden');
+      bindLectureControls(body,[lesson]);
+      renderMath(body);
+      refreshIcons();
+      document.getElementById('closePreviewBtn').focus();
+    }
+
     function bindLectureSources(body) {
       body.querySelectorAll('[data-lecture-source]').forEach(button => button.addEventListener('click', () => {
         openFilePreview(button.dataset.lectureSource, undefined, Number(button.dataset.page));
@@ -3165,6 +3223,11 @@
         renderPptLesson(body,file,slides,Number(select.value));
         body.querySelector('#lectureSlide')?.focus({preventScroll:true});
       });
+      bindLectureControls(body,matched);
+      renderMath(body);
+    }
+
+    function bindLectureControls(body, lessons) {
       body.querySelectorAll('[data-read-lecture]').forEach(button => button.addEventListener('click', () => {
         const status = body.querySelector('#lectureAudioStatus');
         if (!globalThis.speechSynthesis || !globalThis.SpeechSynthesisUtterance) {
@@ -3179,7 +3242,7 @@
         }
         speechSynthesis.cancel();
         body.querySelectorAll('[data-read-lecture]').forEach(item => { item.textContent = '听这一讲'; });
-        const lesson = matched[Number(button.dataset.readLecture)];
+        const lesson = lessons[Number(button.dataset.readLecture)];
         const voice = new SpeechSynthesisUtterance(lesson.title + '。' + lesson.read + '。现在暂停想一想：' + lesson.check[0]);
         voice.lang = 'zh-CN';
         voice.rate = 0.92;
@@ -3195,7 +3258,6 @@
         };
         speechSynthesis.speak(voice);
       }));
-      renderMath(body);
       bindLectureSources(body);
     }
 
@@ -3212,6 +3274,7 @@
       document.getElementById('previewTitle').textContent = f.name;
       document.getElementById('previewMeta').textContent = f.course.toUpperCase() + ' · ' + formatBytes(f.size);
       download.removeAttribute('href');
+      download.classList.remove('hidden');
       download.download = f.filename || f.name;
       body.classList.toggle('items-start', Boolean(coursewareKind(f)));
       body.classList.toggle('items-center', !coursewareKind(f));
@@ -3299,6 +3362,7 @@
     document.querySelectorAll('.nav-tab, .nav-tab-mobile').forEach(btn => {
       btn.addEventListener('click', () => {
         state.view = btn.dataset.view;
+        if (state.view !== 'library' && isCoursewareHash()) history.replaceState(null, '', location.pathname + location.search);
         document.getElementById('mobileNav').classList.add('hidden');
         persistState();
         renderApp();
@@ -3419,6 +3483,19 @@
       if (lastPlanDay !== dailyPractice.dayKey()) refreshPlanOnReturn();
     }, 30000);
 
+    const isCoursewareHash = () => ['#courseware', '#courseware-upload'].includes(location.hash);
+    function openCoursewareHash() {
+      if (!isCoursewareHash()) return;
+      if (state.view !== 'library') {
+        state.view = 'library';
+        renderApp();
+      }
+      const target = document.getElementById(location.hash.slice(1));
+      target?.scrollIntoView({behavior:'instant', block:'start'});
+      if (location.hash === '#courseware') document.getElementById('coursewareTitle')?.focus({preventScroll:true});
+    }
+    window.addEventListener('hashchange', openCoursewareHash);
+
     window.addEventListener('load', async () => {
       if ('serviceWorker' in navigator) {
         try {
@@ -3428,8 +3505,14 @@
         } catch (e) {}
       }
       applyTheme();
+      if (isCoursewareHash()) {
+        state.view = 'library';
+        renderApp();
+        openCoursewareHash();
+      }
       libraryFiles = await getAllLibraryFiles();
       renderApp();
+      openCoursewareHash();
     });
   </script>
 </body>
