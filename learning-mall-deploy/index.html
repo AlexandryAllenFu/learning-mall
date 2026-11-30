@@ -5831,6 +5831,195 @@
       }
     }
 
+    function persistState() { try { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {} } catch (e) {} }
+
+    /* Rich Winter Atelier Snowfall + Crystalline 6-Point Flakes + Warm Golden Bokeh */
+    let snowRaf = null, flakes = [], bokehs = [], flurryBoost = 0;
+    function drawCrystalFlake(ctx, x, y, r, rot, color) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(rot);
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 1;
+      for (let i = 0; i < 6; i++) {
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(0, -r);
+        ctx.moveTo(0, -r * 0.55);
+        ctx.lineTo(-r * 0.28, -r * 0.8);
+        ctx.moveTo(0, -r * 0.55);
+        ctx.lineTo(r * 0.28, -r * 0.8);
+        ctx.stroke();
+        ctx.rotate(Math.PI / 3);
+      }
+      ctx.restore();
+    }
+    function initSnow() {
+      const canvas = document.getElementById('snowCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+      resize();
+      window.addEventListener('resize', resize);
+      flakes = Array.from({ length: 58 }, (_, idx) => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: idx < 16 ? (4.5 + Math.random() * 4.5) : (1.3 + Math.random() * 2.4),
+        crystal: idx < 16,
+        rot: Math.random() * Math.PI,
+        vrot: (Math.random() - 0.5) * 0.015,
+        vy: 0.35 + Math.random() * 0.85,
+        vx: (Math.random() - 0.5) * 0.4,
+        a: 0.28 + Math.random() * 0.52
+      }));
+      bokehs = Array.from({ length: 12 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: 14 + Math.random() * 24,
+        vy: -0.15 - Math.random() * 0.2,
+        a: 0.06 + Math.random() * 0.09,
+        hue: Math.random() > 0.45 ? '251, 191, 36' : '248, 113, 113'
+      }));
+      function tick() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        if (state.xmasMode) {
+          const isDark = state.theme === 'dark';
+          if (flurryBoost > 0) flurryBoost = Math.max(0, flurryBoost - 0.02);
+          // Warm holiday bokeh lights
+          bokehs.forEach(b => {
+            b.y += b.vy;
+            if (b.y < -40) { b.y = canvas.height + 40; b.x = Math.random() * canvas.width; }
+            const g = ctx.createRadialGradient(b.x, b.y, 1, b.x, b.y, b.r);
+            g.addColorStop(0, `rgba(${b.hue}, ${b.a * (isDark ? 1.4 : 1)})`);
+            g.addColorStop(1, `rgba(${b.hue}, 0)`);
+            ctx.fillStyle = g;
+            ctx.beginPath();
+            ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+            ctx.fill();
+          });
+          // Crystalline + soft snowflakes
+          flakes.forEach(f => {
+            f.y += f.vy * (1 + flurryBoost * 1.8);
+            f.x += f.vx + Math.sin(f.y * 0.012) * 0.28;
+            f.rot += f.vrot;
+            if (f.y > canvas.height + 12) { f.y = -12; f.x = Math.random() * canvas.width; }
+            if (f.x > canvas.width + 12) f.x = -12;
+            if (f.x < -12) f.x = canvas.width + 12;
+            const col = isDark ? `rgba(254, 243, 199, ${f.a * 0.72})` : `rgba(255, 255, 255, ${f.a * 0.95})`;
+            if (f.crystal) drawCrystalFlake(ctx, f.x, f.y, f.r, f.rot, col);
+            else {
+              ctx.beginPath();
+              ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+              ctx.fillStyle = col;
+              ctx.fill();
+            }
+          });
+        }
+        snowRaf = requestAnimationFrame(tick);
+      }
+      cancelAnimationFrame(snowRaf);
+      tick();
+    }
+
+    function spawnXmasSparkles(x, y) {
+      if (!state.xmasMode) return;
+      const icons = ['✦', '❄', '✧', '★'];
+      const colors = ['#f59e0b', '#fde68a', '#dc2626', '#10b981'];
+      for (let i = 0; i < 7; i++) {
+        const sp = document.createElement('span');
+        sp.className = 'xmas-spark';
+        sp.textContent = icons[i % icons.length];
+        sp.style.left = `${x}px`;
+        sp.style.top = `${y}px`;
+        sp.style.color = colors[i % colors.length];
+        const ang = (Math.PI * 2 * i) / 7 + (Math.random() - 0.5) * 0.5;
+        const dist = 28 + Math.random() * 34;
+        sp.style.setProperty('--tx', `${(Math.cos(ang) * dist).toFixed(0)}px`);
+        sp.style.setProperty('--ty', `${(Math.sin(ang) * dist - 14).toFixed(0)}px`);
+        document.body.appendChild(sp);
+        setTimeout(() => sp.remove(), 780);
+      }
+    }
+
+    const REINDEER_SLEIGH_SVG = `<svg class="hero-reindeer-art xmas-only" viewBox="0 0 260 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g fill="#fef3c7" stroke="#fde68a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+        <!-- Prancing Reindeer Silhouette -->
+        <path d="M188 54 C194 46 206 44 214 48 L222 36 C225 32 230 33 231 37 L226 44 C232 45 236 47 235 51 L226 52 L220 60 L226 72 M214 58 L208 72 M194 56 L186 70 M190 54 L180 65" fill="none" stroke="#fef3c7" stroke-width="2.6"/>
+        <!-- Reindeer Antlers -->
+        <path d="M225 34 L228 24 M227 29 L233 26 M226 27 L222 23" fill="none" stroke="#fde68a" stroke-width="1.6"/>
+        <!-- Glowing Red Nose -->
+        <circle cx="236" cy="48.5" r="2.6" fill="#ff3b30" stroke="none"/>
+        <!-- Reins -->
+        <path d="M222 44 Q182 54 148 48" fill="none" stroke="#fde68a" stroke-width="1.1" stroke-dasharray="3 2"/>
+        <!-- Sleigh & Gift Sack -->
+        <path d="M84 68 C94 74 136 74 150 64 C156 59 158 53 153 50" fill="none" stroke="#fef3c7" stroke-width="2.6"/>
+        <path d="M96 44 L144 44 L138 64 L100 64 Z" fill="rgba(254,243,199,0.28)" stroke="#fef3c7" stroke-width="2"/>
+        <!-- Stacked Gifts inside Sleigh -->
+        <rect x="104" y="32" width="13" height="12" rx="2" fill="rgba(254,243,199,0.55)"/>
+        <rect x="120" y="35" width="11" height="9" rx="2" fill="rgba(253,230,138,0.65)"/>
+        <!-- Stardust Trail -->
+        <circle cx="62" cy="54" r="2" fill="#fde68a"/><circle cx="44" cy="60" r="1.5" fill="#fff"/><circle cx="28" cy="56" r="1.2" fill="#fde68a"/>
+      </g>
+    </svg>`;
+
+    const CARD_TREE_SVG = `<svg class="card-xmas-art xmas-only" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M32 8 L46 28 H38 L50 44 H39 L53 56 H11 L25 44 H14 L26 28 H18 Z" fill="#059669"/><rect x="28" y="56" width="8" height="6" rx="1" fill="#92400e"/><path d="M32 2 L34 6.5 L39 7 L35.2 10 L36.3 14.5 L32 12 L27.7 14.5 L28.8 10 L25 7 L30 6.5 Z" fill="#f59e0b"/><circle cx="28" cy="34" r="2.2" fill="#ef4444"/><circle cx="37" cy="46" r="2.2" fill="#fbbf24"/><circle cx="24" cy="49" r="2" fill="#ef4444"/></svg>`;
+
+    const CARD_REINDEER_SVG = `<svg class="card-xmas-art xmas-only" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M22 10 C22 18 26 22 28 24 M16 14 L23 17 M42 10 C42 18 38 22 36 24 M48 14 L41 17" stroke="#92400e" stroke-width="2.8" stroke-linecap="round"/><ellipse cx="32" cy="36" rx="13" ry="15" fill="#b45309"/><circle cx="27" cy="33" r="2" fill="#0f172a"/><circle cx="37" cy="33" r="2" fill="#0f172a"/><circle cx="32" cy="40" r="3.6" fill="#dc2626"/><path d="M26 46 Q32 50 38 46" stroke="#fef3c7" stroke-width="2" stroke-linecap="round"/></svg>`;
+
+    const CARD_GIFT_SVG = `<svg class="card-xmas-art xmas-only" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="24" width="44" height="32" rx="6" fill="#dc2626"/><rect x="7" y="18" width="50" height="9" rx="3" fill="#b91c1c"/><rect x="28" y="18" width="8" height="38" fill="#fbbf24"/><rect x="10" y="36" width="44" height="6" fill="#fbbf24"/><path d="M32 18 C24 8 15 12 22 18 M32 18 C40 8 49 12 42 18" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/></svg>`;
+
+    const HOLLY_BOW_SVG = `<svg class="xmas-only inline-block" viewBox="0 0 44 24" width="38" height="21" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M22 14 C14 6 4 9 4 17 C11 19 17 17 22 14 Z" fill="#059669"/><path d="M22 14 C30 6 40 9 40 17 C33 19 27 17 22 14 Z" fill="#047857"/><circle cx="22" cy="14" r="3.2" fill="#dc2626"/><circle cx="18.5" cy="16.5" r="2.5" fill="#ef4444"/><circle cx="25.5" cy="16.5" r="2.5" fill="#ef4444"/></svg>`;
+
+    const SNOWFLAKE_WM_SVG = `<svg class="hero-snowflake-wm xmas-only" viewBox="0 0 120 120" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round"><g transform="translate(60,60)"><path d="M0,-50 V50 M-43,-25 L43,25 M-43,25 L43,-25"/><path d="M-10,-38 L0,-28 L10,-38 M-10,38 L0,28 L10,38 M-36,-10 L-24,-14 L-28,-26 M36,10 L24,14 L28,26 M-36,10 L-24,14 L-28,26 M36,-10 L24,-14 L28,-26"/><circle r="10" fill="rgba(255,255,255,0.2)"/></g></svg>`;
+
+    /* IndexedDB */
+    let dbInst = null, memFiles = [];
+    function openDB() {
+      return new Promise(res => {
+        if (dbInst) return res(dbInst);
+        try {
+          if (!window.indexedDB) return res(null);
+          const req = indexedDB.open('LearningMallV4_DB', 1);
+          req.onupgradeneeded = e => { if (!e.target.result.objectStoreNames.contains('files')) e.target.result.createObjectStore('files', { keyPath: 'id' }); };
+          req.onsuccess = e => { dbInst = e.target.result; res(dbInst); };
+          req.onerror = () => res(null);
+        } catch (e) { res(null); }
+      });
+    }
+    async function getAllFiles() {
+      const db = await openDB();
+      if (!db) return memFiles;
+      return new Promise(res => { try { const r = db.transaction('files','readonly').objectStore('files').getAll(); r.onsuccess = () => res(r.result||[]); r.onerror = () => res(memFiles); } catch (e) { res(memFiles); } });
+    }
+    async function putFile(rec) {
+      const db = await openDB();
+      if (!db) { memFiles = [rec, ...memFiles]; return; }
+      return new Promise(res => { try { const tx = db.transaction('files','readwrite'); tx.objectStore('files').put(rec); tx.oncomplete = () => res(); tx.onerror = () => { memFiles=[rec,...memFiles]; res(); }; } catch (e) { memFiles=[rec,...memFiles]; res(); } });
+    }
+    async function delFile(id) {
+      const db = await openDB();
+      memFiles = memFiles.filter(f => f.id !== id);
+      if (!db) return;
+      return new Promise(res => { try { const tx = db.transaction('files','readwrite'); tx.objectStore('files').delete(id); tx.oncomplete = () => res(); tx.onerror = () => res(); } catch (e) { res(); } });
+    }
+
+    function renderMath(el) { if (el && typeof renderMathInElement === 'function') { try { renderMathInElement(el, { delimiters: [{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}], throwOnError: false }); } catch (e) {} } }
+    function refreshIcons() { if (window.lucide && window.lucide.createIcons) window.lucide.createIcons(); }
+    function escapeHtml(s) { return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+    function formatBytes(b) { if (!b) return '0 B'; const u=['B','KB','MB','GB']; const i=Math.min(Math.floor(Math.log(b)/Math.log(1024)),3); return (b/Math.pow(1024,i)).toFixed(i?1:0)+' '+u[i]; }
+
+    let toastT = null;
+    function showToast(msg, kind='info') {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      const cls = { info: 'bg-slate-900/92 text-white border-slate-700 dark:bg-white/95 dark:text-slate-900', success: 'bg-emerald-700/95 text-white border-emerald-400', warn: 'bg-amber-500/95 text-slate-950 border-amber-300' }[kind] || 'bg-slate-900/92 text-white border-slate-700';
+      el.className = `fixed bottom-6 left-1/2 -translate-x-1/2 z-50 max-w-[90vw] px-5 py-2.5 rounded-full text-xs font-semibold shadow-2xl border backdrop-blur-xl text-center ${cls}`;
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastT);
+      toastT = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
     function getAllSections(ck) {
       if (!COURSES[ck]) return [];
       return COURSES[ck].chapters.flatMap(ch => ch.sections.map(sec => ({ ...sec, chapterCode: ch.code, chapterTitle: ch.title })));
