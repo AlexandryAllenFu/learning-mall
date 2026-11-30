@@ -23,7 +23,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
-  <script defer src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <style>
     *, *::before, *::after { box-sizing: border-box; }
     html, body {
@@ -5204,7 +5204,7 @@
       state.eapTopicIdx = idxA;
       if (incrementRound) {
         state.eapMockRound = (state.eapMockRound || 1) + 1;
-        state.scwTranscript = '';
+        state.scwTranscript = ''; state.scwP1Transcript = ''; state.scwP2Transcript = '';
         state.scwLastReview = null;
       }
       persistState();
@@ -5221,7 +5221,7 @@
       state.eapPart1Idx = 0;
       state.eapTopicIdx = picked[0];
       state.eapMockRound = (state.eapMockRound || 1) + 1;
-      state.scwTranscript = '';
+      state.scwTranscript = ''; state.scwP1Transcript = ''; state.scwP2Transcript = '';
       state.scwLastReview = null;
       persistState();
     }
@@ -5254,17 +5254,26 @@
     if (typeof state.voiceGain !== 'number') state.voiceGain = 1.8;
     if (typeof state.voiceNoiseGate !== 'number') state.voiceNoiseGate = 28; // dB VAD threshold (ignores silence/room hum!)
     if (!state.voiceApiKey) state.voiceApiKey = '';
+    if (typeof state.scwP1Transcript !== 'string') state.scwP1Transcript = state.scwTranscript || '';
+    if (typeof state.scwP2Transcript !== 'string') state.scwP2Transcript = '';
+    if (!Array.isArray(state.scwHistory)) state.scwHistory = [];
+    let scwRecordTarget = 'p1';
 
     function appendLiveTranscript(text) {
       const clean = (text || '').trim();
       if (!clean) return;
-      const cur = (state.scwTranscript || '').trim();
-      state.scwTranscript = (cur ? cur + ' ' : '') + clean;
-      persistState();
-      const ta = document.getElementById('scwTranscriptInput');
-      if (ta) {
-        ta.value = state.scwTranscript;
-        ta.scrollTop = ta.scrollHeight;
+      if (scwRecordTarget === 'p2') {
+        const cur = (state.scwP2Transcript || '').trim();
+        state.scwP2Transcript = (cur ? cur + ' ' : '') + clean;
+        persistState();
+        const ta = document.getElementById('scwP2Input');
+        if (ta) { ta.value = state.scwP2Transcript; ta.scrollTop = ta.scrollHeight; }
+      } else {
+        const cur = (state.scwP1Transcript || '').trim();
+        state.scwP1Transcript = (cur ? cur + ' ' : '') + clean;
+        persistState();
+        const ta = document.getElementById('scwP1Input');
+        if (ta) { ta.value = state.scwP1Transcript; ta.scrollTop = ta.scrollHeight; }
       }
     }
 
@@ -5315,8 +5324,12 @@
         }
       });
       scwMediaStream = stream;
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        throw new Error('当前页面非 HTTPS 环境（如本地直接双击打开），浏览器安全策略禁用了麦克风；请上传到你的 GitHub Pages (HTTPS) 或在 Chrome/Safari HTTPS 页面打开。');
+      }
       const AC = window.AudioContext || window.webkitAudioContext;
       const ctx = new AC();
+      if (ctx.state === 'suspended') { try { await ctx.resume(); } catch (_) {} }
       scwAudioCtx = ctx;
       const src = ctx.createMediaStreamSource(stream);
 
@@ -5408,7 +5421,8 @@
         let transcript = '';
         if (eng === 'groq' || eng === 'openai') {
           const fd = new FormData();
-          fd.append('file', blob, 'live.webm');
+          const ext = (blob.type || '').includes('mp4') ? 'mp4' : (blob.type || '').includes('ogg') ? 'ogg' : 'webm';
+          fd.append('file', blob, 'live.' + ext);
           fd.append('model', eng === 'groq' ? 'whisper-large-v3-turbo' : 'gpt-4o-transcribe');
           fd.append('language', 'en');
           fd.append('temperature', '0');
@@ -5461,23 +5475,32 @@
 
     function startRollingLiveRecorder(boostedStream) {
       // Smart VAD-Gated Rolling Live Streamer: ONLY uploads slices that actually contain human speech above noise gate!
-      const mime = MediaRecorder.isTypeSupported('audio/webm;codecs=opus') ? 'audio/webm;codecs=opus' : 'audio/webm';
+      const candidateMimes = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4;codecs=mp4a.40.2', 'audio/mp4', 'audio/ogg;codecs=opus'];
+      const mime = (typeof MediaRecorder !== 'undefined' && MediaRecorder.isTypeSupported)
+        ? (candidateMimes.find(m => { try { return MediaRecorder.isTypeSupported(m); } catch (_) { return false; } }) || '')
+        : '';
       const launchSlice = () => {
-        if (!scwIsRecording || !boostedStream) return;
+        if (!scwIsRecording || !boostedStream || typeof MediaRecorder === 'undefined') return;
         const chunks = [];
         scwSlicePeakDb = 0;
         scwSpeechFrames = 0;
         let mr;
         try {
-          mr = new MediaRecorder(boostedStream, { mimeType: mime, audioBitsPerSecond: 96000 });
-        } catch (_) { return; }
+          mr = mime ? new MediaRecorder(boostedStream, { mimeType: mime }) : new MediaRecorder(boostedStream);
+        } catch (_) {
+          try { mr = new MediaRecorder(boostedStream); } catch (e2) {
+            scwVoiceNotice = '当前浏览器不支持 MediaRecorder 音频录制，请升级 Safari/Chrome 或切回免 Key 浏览器实时引擎。';
+            stopScwVoice(false);
+            return;
+          }
+        }
         scwMediaRecorder = mr;
         mr.ondataavailable = (e) => { if (e.data && e.data.size > 0) chunks.push(e.data); };
         mr.onstop = () => {
           const gate = Math.max(10, Math.min(60, Number(state.voiceNoiseGate) || 28));
           const hadRealSpeech = (scwSlicePeakDb >= gate && scwSpeechFrames >= 6);
           if (chunks.length && hadRealSpeech) {
-            const blob = new Blob(chunks, { type: mime });
+            const blob = new Blob(chunks, { type: mime || (chunks[0] && chunks[0].type) || 'audio/mp4' });
             transcribeChunkWithCloudModel(blob);
           } else if (scwIsRecording) {
             setLiveStatus('🔇 环境静默（低于 ' + gate + ' dB 降噪门限），已自动拦截防乱识别...');
@@ -5687,205 +5710,125 @@
       }
     }
 
-    function speakExaminerPrompt(text) {
-      if (!('speechSynthesis' in window)) { showToast('当前浏览器不支持语音朗读', 'info'); return; }
-      try {
-        window.speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(text);
-        u.lang = scwVoiceLang || 'en-GB';
-        u.rate = 0.96;
-        window.speechSynthesis.speak(u);
-      } catch (_) {}
-    }
-    let scwTimerSeconds = 120, scwTimerTotal = 120, scwTimerMode = 'part1', scwTimerRunning = false;
+    const ttsBufferCache = new Map();
+    let ttsAudioCtx = null;
+    let activeTtsSource = null;
 
-    function persistState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
-
-    /* Rich Winter Atelier Snowfall + Crystalline 6-Point Flakes + Warm Golden Bokeh */
-    let snowRaf = null, flakes = [], bokehs = [], flurryBoost = 0;
-    function drawCrystalFlake(ctx, x, y, r, rot, color) {
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.rotate(rot);
-      ctx.strokeStyle = color;
-      ctx.lineWidth = 1;
-      for (let i = 0; i < 6; i++) {
-        ctx.beginPath();
-        ctx.moveTo(0, 0);
-        ctx.lineTo(0, -r);
-        ctx.moveTo(0, -r * 0.55);
-        ctx.lineTo(-r * 0.28, -r * 0.8);
-        ctx.moveTo(0, -r * 0.55);
-        ctx.lineTo(r * 0.28, -r * 0.8);
-        ctx.stroke();
-        ctx.rotate(Math.PI / 3);
+    function getUnlockedTtsCtx() {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      if (!ttsAudioCtx || ttsAudioCtx.state === 'closed') ttsAudioCtx = new AC();
+      if (ttsAudioCtx.state === 'suspended') {
+        try { ttsAudioCtx.resume(); } catch (_) {}
       }
-      ctx.restore();
-    }
-    function initSnow() {
-      const canvas = document.getElementById('snowCanvas');
-      if (!canvas) return;
-      const ctx = canvas.getContext('2d');
-      function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
-      resize();
-      window.addEventListener('resize', resize);
-      flakes = Array.from({ length: 58 }, (_, idx) => ({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height,
-        r: idx < 16 ? (4.5 + Math.random() * 4.5) : (1.3 + Math.random() * 2.4),
-        crystal: idx < 16,
-        rot: Math.random() * Math.PI,
-        vrot: (Math.random() - 0.5) * 0.015,
-        vy: 0.35 + Math.random() * 0.85,
-        vx: (Math.random() - 0.5) * 0.4,
-        a: 0.28 + Math.random() * 0.52
-      }));
-      bokehs = Array.from({ length: 12 }, () => ({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height,
-        r: 14 + Math.random() * 24,
-        vy: -0.15 - Math.random() * 0.2,
-        a: 0.06 + Math.random() * 0.09,
-        hue: Math.random() > 0.45 ? '251, 191, 36' : '248, 113, 113'
-      }));
-      function tick() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        if (state.xmasMode) {
-          const isDark = state.theme === 'dark';
-          if (flurryBoost > 0) flurryBoost = Math.max(0, flurryBoost - 0.02);
-          // Warm holiday bokeh lights
-          bokehs.forEach(b => {
-            b.y += b.vy;
-            if (b.y < -40) { b.y = canvas.height + 40; b.x = Math.random() * canvas.width; }
-            const g = ctx.createRadialGradient(b.x, b.y, 1, b.x, b.y, b.r);
-            g.addColorStop(0, `rgba(${b.hue}, ${b.a * (isDark ? 1.4 : 1)})`);
-            g.addColorStop(1, `rgba(${b.hue}, 0)`);
-            ctx.fillStyle = g;
-            ctx.beginPath();
-            ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
-            ctx.fill();
-          });
-          // Crystalline + soft snowflakes
-          flakes.forEach(f => {
-            f.y += f.vy * (1 + flurryBoost * 1.8);
-            f.x += f.vx + Math.sin(f.y * 0.012) * 0.28;
-            f.rot += f.vrot;
-            if (f.y > canvas.height + 12) { f.y = -12; f.x = Math.random() * canvas.width; }
-            if (f.x > canvas.width + 12) f.x = -12;
-            if (f.x < -12) f.x = canvas.width + 12;
-            const col = isDark ? `rgba(254, 243, 199, ${f.a * 0.72})` : `rgba(255, 255, 255, ${f.a * 0.95})`;
-            if (f.crystal) drawCrystalFlake(ctx, f.x, f.y, f.r, f.rot, col);
-            else {
-              ctx.beginPath();
-              ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-              ctx.fillStyle = col;
-              ctx.fill();
-            }
-          });
-        }
-        snowRaf = requestAnimationFrame(tick);
-      }
-      cancelAnimationFrame(snowRaf);
-      tick();
+      return ttsAudioCtx;
     }
 
-    function spawnXmasSparkles(x, y) {
-      if (!state.xmasMode) return;
-      const icons = ['✦', '❄', '✧', '★'];
-      const colors = ['#f59e0b', '#fde68a', '#dc2626', '#10b981'];
-      for (let i = 0; i < 7; i++) {
-        const sp = document.createElement('span');
-        sp.className = 'xmas-spark';
-        sp.textContent = icons[i % icons.length];
-        sp.style.left = `${x}px`;
-        sp.style.top = `${y}px`;
-        sp.style.color = colors[i % colors.length];
-        const ang = (Math.PI * 2 * i) / 7 + (Math.random() - 0.5) * 0.5;
-        const dist = 28 + Math.random() * 34;
-        sp.style.setProperty('--tx', `${(Math.cos(ang) * dist).toFixed(0)}px`);
-        sp.style.setProperty('--ty', `${(Math.sin(ang) * dist - 14).toFixed(0)}px`);
-        document.body.appendChild(sp);
-        setTimeout(() => sp.remove(), 780);
+    function stopActiveTts() {
+      if (activeTtsSource) {
+        try { activeTtsSource.stop(); activeTtsSource.disconnect(); } catch (_) {}
+        activeTtsSource = null;
+      }
+      if ('speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch (_) {}
       }
     }
 
-    const REINDEER_SLEIGH_SVG = `<svg class="hero-reindeer-art xmas-only" viewBox="0 0 260 90" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <g fill="#fef3c7" stroke="#fde68a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
-        <!-- Prancing Reindeer Silhouette -->
-        <path d="M188 54 C194 46 206 44 214 48 L222 36 C225 32 230 33 231 37 L226 44 C232 45 236 47 235 51 L226 52 L220 60 L226 72 M214 58 L208 72 M194 56 L186 70 M190 54 L180 65" fill="none" stroke="#fef3c7" stroke-width="2.6"/>
-        <!-- Reindeer Antlers -->
-        <path d="M225 34 L228 24 M227 29 L233 26 M226 27 L222 23" fill="none" stroke="#fde68a" stroke-width="1.6"/>
-        <!-- Glowing Red Nose -->
-        <circle cx="236" cy="48.5" r="2.6" fill="#ff3b30" stroke="none"/>
-        <!-- Reins -->
-        <path d="M222 44 Q182 54 148 48" fill="none" stroke="#fde68a" stroke-width="1.1" stroke-dasharray="3 2"/>
-        <!-- Sleigh & Gift Sack -->
-        <path d="M84 68 C94 74 136 74 150 64 C156 59 158 53 153 50" fill="none" stroke="#fef3c7" stroke-width="2.6"/>
-        <path d="M96 44 L144 44 L138 64 L100 64 Z" fill="rgba(254,243,199,0.28)" stroke="#fef3c7" stroke-width="2"/>
-        <!-- Stacked Gifts inside Sleigh -->
-        <rect x="104" y="32" width="13" height="12" rx="2" fill="rgba(254,243,199,0.55)"/>
-        <rect x="120" y="35" width="11" height="9" rx="2" fill="rgba(253,230,138,0.65)"/>
-        <!-- Stardust Trail -->
-        <circle cx="62" cy="54" r="2" fill="#fde68a"/><circle cx="44" cy="60" r="1.5" fill="#fff"/><circle cx="28" cy="56" r="1.2" fill="#fde68a"/>
-      </g>
-    </svg>`;
+    function pickBestEnglishVoice(targetLang) {
+      if (!('speechSynthesis' in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      if (!voices.length) return null;
+      const isUK = (targetLang || 'en-GB').toLowerCase().includes('gb');
+      const enVoices = voices.filter(v => v.lang && /^en[-_]/i.test(v.lang));
+      if (!enVoices.length) return null;
+      const preferredNames = isUK
+        ? ['Daniel', 'Arthur', 'Martha', 'Serena', 'Google UK English', 'Libby', 'Ryan', 'Sonia', 'Oliver', 'Kate']
+        : ['Samantha', 'Ava', 'Allison', 'Google US English', 'Aria', 'Jenny', 'Guy', 'Alex', 'Nicky'];
+      for (const name of preferredNames) {
+        const hit = enVoices.find(v => v.name && v.name.toLowerCase().includes(name.toLowerCase()));
+        if (hit) return hit;
+      }
+      const exactLocale = enVoices.find(v => v.lang.toLowerCase().replace('_', '-') === (isUK ? 'en-gb' : 'en-us'));
+      return exactLocale || enVoices[0];
+    }
 
-    const CARD_TREE_SVG = `<svg class="card-xmas-art xmas-only" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M32 8 L46 28 H38 L50 44 H39 L53 56 H11 L25 44 H14 L26 28 H18 Z" fill="#059669"/><rect x="28" y="56" width="8" height="6" rx="1" fill="#92400e"/><path d="M32 2 L34 6.5 L39 7 L35.2 10 L36.3 14.5 L32 12 L27.7 14.5 L28.8 10 L25 7 L30 6.5 Z" fill="#f59e0b"/><circle cx="28" cy="34" r="2.2" fill="#ef4444"/><circle cx="37" cy="46" r="2.2" fill="#fbbf24"/><circle cx="24" cy="49" r="2" fill="#ef4444"/></svg>`;
+    if ('speechSynthesis' in window && window.speechSynthesis.onvoiceschanged !== undefined) {
+      window.speechSynthesis.onvoiceschanged = () => { try { window.speechSynthesis.getVoices(); } catch (_) {} };
+    }
 
-    const CARD_REINDEER_SVG = `<svg class="card-xmas-art xmas-only" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M22 10 C22 18 26 22 28 24 M16 14 L23 17 M42 10 C42 18 38 22 36 24 M48 14 L41 17" stroke="#92400e" stroke-width="2.8" stroke-linecap="round"/><ellipse cx="32" cy="36" rx="13" ry="15" fill="#b45309"/><circle cx="27" cy="33" r="2" fill="#0f172a"/><circle cx="37" cy="33" r="2" fill="#0f172a"/><circle cx="32" cy="40" r="3.6" fill="#dc2626"/><path d="M26 46 Q32 50 38 46" stroke="#fef3c7" stroke-width="2" stroke-linecap="round"/></svg>`;
+    async function speakExaminerPrompt(text) {
+      const clean = (text || '').trim();
+      if (!clean) return;
+      stopActiveTts();
 
-    const CARD_GIFT_SVG = `<svg class="card-xmas-art xmas-only" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="24" width="44" height="32" rx="6" fill="#dc2626"/><rect x="7" y="18" width="50" height="9" rx="3" fill="#b91c1c"/><rect x="28" y="18" width="8" height="38" fill="#fbbf24"/><rect x="10" y="36" width="44" height="6" fill="#fbbf24"/><path d="M32 18 C24 8 15 12 22 18 M32 18 C40 8 49 12 42 18" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/></svg>`;
+      // CRITICAL FOR iOS SAFARI & EXTERNAL BROWSERS:
+      // Unlock AudioContext SYNCHRONOUSLY inside the tap gesture BEFORE any await fetch()!
+      const ctx = getUnlockedTtsCtx();
+      const apiKey = (state.voiceApiKey || '').trim();
 
-    const HOLLY_BOW_SVG = `<svg class="xmas-only inline-block" viewBox="0 0 44 24" width="38" height="21" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M22 14 C14 6 4 9 4 17 C11 19 17 17 22 14 Z" fill="#059669"/><path d="M22 14 C30 6 40 9 40 17 C33 19 27 17 22 14 Z" fill="#047857"/><circle cx="22" cy="14" r="3.2" fill="#dc2626"/><circle cx="18.5" cy="16.5" r="2.5" fill="#ef4444"/><circle cx="25.5" cy="16.5" r="2.5" fill="#ef4444"/></svg>`;
-
-    const SNOWFLAKE_WM_SVG = `<svg class="hero-snowflake-wm xmas-only" viewBox="0 0 120 120" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round"><g transform="translate(60,60)"><path d="M0,-50 V50 M-43,-25 L43,25 M-43,25 L43,-25"/><path d="M-10,-38 L0,-28 L10,-38 M-10,38 L0,28 L10,38 M-36,-10 L-24,-14 L-28,-26 M36,10 L24,14 L28,26 M-36,10 L-24,14 L-28,26 M36,-10 L24,-14 L28,-26"/><circle r="10" fill="rgba(255,255,255,0.2)"/></g></svg>`;
-
-    /* IndexedDB */
-    let dbInst = null, memFiles = [];
-    function openDB() {
-      return new Promise(res => {
-        if (dbInst) return res(dbInst);
+      if (apiKey.startsWith('sk-') && ctx) {
+        // Use razor-sharp studio voices: 'coral' (warm articulate) / 'nova' (crisp academic) with gpt-4o-mini-tts -> tts-1-hd fallback
+        const isUK = (scwVoiceLang === 'en-GB');
+        const voiceName = isUK ? 'coral' : 'nova';
+        const cacheKey = voiceName + '::' + (isUK ? 'uk' : 'us') + '::' + clean;
         try {
-          if (!window.indexedDB) return res(null);
-          const req = indexedDB.open('LearningMallV4_DB', 1);
-          req.onupgradeneeded = e => { if (!e.target.result.objectStoreNames.contains('files')) e.target.result.createObjectStore('files', { keyPath: 'id' }); };
-          req.onsuccess = e => { dbInst = e.target.result; res(dbInst); };
-          req.onerror = () => res(null);
-        } catch (e) { res(null); }
-      });
-    }
-    async function getAllFiles() {
-      const db = await openDB();
-      if (!db) return memFiles;
-      return new Promise(res => { try { const r = db.transaction('files','readonly').objectStore('files').getAll(); r.onsuccess = () => res(r.result||[]); r.onerror = () => res(memFiles); } catch (e) { res(memFiles); } });
-    }
-    async function putFile(rec) {
-      const db = await openDB();
-      if (!db) { memFiles = [rec, ...memFiles]; return; }
-      return new Promise(res => { try { const tx = db.transaction('files','readwrite'); tx.objectStore('files').put(rec); tx.oncomplete = () => res(); tx.onerror = () => { memFiles=[rec,...memFiles]; res(); }; } catch (e) { memFiles=[rec,...memFiles]; res(); } });
-    }
-    async function delFile(id) {
-      const db = await openDB();
-      memFiles = memFiles.filter(f => f.id !== id);
-      if (!db) return;
-      return new Promise(res => { try { const tx = db.transaction('files','readwrite'); tx.objectStore('files').delete(id); tx.oncomplete = () => res(); tx.onerror = () => res(); } catch (e) { res(); } });
-    }
+          let audioBuffer = ttsBufferCache.get(cacheKey);
+          if (!audioBuffer) {
+            showToast('🔊 正在合成 OpenAI HD 标准考官发音...', 'info');
+            let resp = await fetch('https://api.openai.com/v1/audio/speech', {
+              method: 'POST',
+              headers: { 'Authorization': 'Bearer ' + apiKey, 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                model: 'gpt-4o-mini-tts',
+                voice: voiceName,
+                response_format: 'mp3',
+                speed: 0.94,
+                input: clean,
+                instructions: isUK
+                  ? 'Speak in crystal-clear, standard Received Pronunciation British English like a university IELTS/EAP examiner. Enunciate every word clearly at a steady, natural pace.'
+                  : 'Speak in crystal-clear, standard General American English like a university EAP professor. Enunciate every word clearly at a steady, natural pace.'
+              })
+            });
+            if (!resp.ok) {
+              resp = await fetch('https://api.openai.com/v1/audio/speech', {
+                method: 'POST',
+                headers: { 'Authorization': 'Bearer ' + apiKey, 'Content-Type': 'application/json' },
+                body: JSON.stringify({ model: 'tts-1-hd', voice: 'nova', response_format: 'mp3', speed: 0.94, input: clean })
+              });
+            }
+            if (!resp.ok) throw new Error('HTTP ' + resp.status);
+            const arrBuf = await resp.arrayBuffer();
+            audioBuffer = await ctx.decodeAudioData(arrBuf.slice(0));
+            ttsBufferCache.set(cacheKey, audioBuffer);
+          }
+          if (ctx.state === 'suspended') await ctx.resume();
+          const source = ctx.createBufferSource();
+          source.buffer = audioBuffer;
+          source.connect(ctx.destination);
+          activeTtsSource = source;
+          source.start(0);
+          return;
+        } catch (err) {
+          showToast('OpenAI 朗读暂不可用（' + (err.message || '网络/Key受限') + '），已切回系统英文发音', 'info');
+        }
+      }
 
-    function renderMath(el) { if (el && typeof renderMathInElement === 'function') { try { renderMathInElement(el, { delimiters: [{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}], throwOnError: false }); } catch (e) {} } }
-    function refreshIcons() { if (window.lucide && window.lucide.createIcons) window.lucide.createIcons(); }
-    function escapeHtml(s) { return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
-    function formatBytes(b) { if (!b) return '0 B'; const u=['B','KB','MB','GB']; const i=Math.min(Math.floor(Math.log(b)/Math.log(1024)),3); return (b/Math.pow(1024,i)).toFixed(i?1:0)+' '+u[i]; }
-
-    let toastT = null;
-    function showToast(msg, kind='info') {
-      const el = document.getElementById('toast');
-      if (!el) return;
-      const cls = { info: 'bg-slate-900/92 text-white border-slate-700 dark:bg-white/95 dark:text-slate-900', success: 'bg-emerald-700/95 text-white border-emerald-400', warn: 'bg-amber-500/95 text-slate-950 border-amber-300' }[kind] || 'bg-slate-900/92 text-white border-slate-700';
-      el.className = `fixed bottom-6 left-1/2 -translate-x-1/2 z-50 max-w-[90vw] px-5 py-2.5 rounded-full text-xs font-semibold shadow-2xl border backdrop-blur-xl text-center ${cls}`;
-      el.textContent = msg;
-      el.classList.remove('hidden');
-      clearTimeout(toastT);
-      toastT = setTimeout(() => el.classList.add('hidden'), 2600);
+      if (!('speechSynthesis' in window)) {
+        showToast('当前浏览器不支持原生朗读；在 ⚙️ 中填入 OpenAI Key 即可启用 HD 真人考官发音', 'info');
+        return;
+      }
+      try {
+        const u = new SpeechSynthesisUtterance(clean);
+        const targetLang = scwVoiceLang || 'en-GB';
+        u.lang = targetLang;
+        u.rate = 0.90;
+        u.pitch = 1.0;
+        const bestVoice = pickBestEnglishVoice(targetLang);
+        if (bestVoice) u.voice = bestVoice;
+        window.speechSynthesis.speak(u);
+      } catch (_) {
+        showToast('朗读启动失败，请取消手机侧边静音或检查浏览器音量', 'info');
+      }
     }
 
     function getAllSections(ck) {
@@ -5930,37 +5873,149 @@
       return `<svg width="160" height="160" viewBox="0 0 160 160" class="text-slate-500 max-w-full"><defs><linearGradient id="watchArcGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#dc2626" /><stop offset="100%" stop-color="#f59e0b" /></linearGradient></defs>${ticks}<circle cx="80" cy="80" r="${r}" fill="none" stroke="currentColor" stroke-width="9" opacity="0.14" /><circle id="scwRingArc" cx="80" cy="80" r="${r}" fill="none" stroke="url(#watchArcGrad)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" class="ring-arc" /></svg>`;
     }
 
-    function evaluateScw(text, part) {
-      const cleaned = (text || '').trim();
-      const words = cleaned ? cleaned.split(/\s+/).filter(Boolean) : [];
-      const wc = words.length;
-      if (wc < 12) return { band: '0', score: 0, wc, dims: [{n:'任务完成',s:0},{n:'篇幅流利',s:0},{n:'词汇语域',s:0},{n:'语法准确',s:0},{n:'逻辑衔接',s:0},{n:'表达节奏',s:0}], fixes: ['内容过短（少于 12 词），请说出或输入完整英文作答后再打分。'] };
-      const hasStance = /\b(in my view|from my perspective|i strongly believe|i would argue|i think|i prefer|i contend|yes,|no,|it depends)\b/i.test(cleaned);
-      const hasSign = /\b(firstly|secondly|however|therefore|overall|moreover|admittedly|granted)\b/i.test(cleaned);
-      const hasEx = /\b(for example|for instance|such as|specifically|in practice)\b/i.test(cleaned);
-      const hasCounter = /\b(admittedly|granted|although|while|critics|however|yet)\b/i.test(cleaned);
-      const fixes = [];
-      if (/\bbecause\b[^.?!]{1,50}\bso\b/i.test(cleaned)) fixes.push('语法纠错：because 与 so 不可连用，删去其一。');
-      if (/\b(although|though)\b[^.?!]{1,50}\bbut\b/i.test(cleaned)) fixes.push('语法纠错：although/though 与 but 不可连用。');
-      if (/\bdiscuss\s+about\b/i.test(cleaned)) fixes.push('语法纠错：discuss 为及物动词，去掉 about。');
-      if (/\bvery\s+(good|important)\b/i.test(cleaned)) fixes.push('C1 词汇升档：把 very good / very important 换为 compelling / pivotal / indispensable。');
-      if (!hasEx) fixes.push('结构补强：补充具体例证（For instance, ...）。');
-      if (part === 'part1' && !hasCounter) fixes.push('冲刺 C1 关键：加入让步反驳句（Admittedly, ... However, ...）。');
-      const target = part === 'part1' ? 165 : 55;
-      const sLen = wc >= target ? 90 : wc >= target * 0.7 ? 76 : 60;
-      const sTask = Math.min(95, 62 + (hasStance?10:0) + (hasEx?13:0) + (hasCounter?10:0));
-      const sStruct = Math.min(95, 60 + (hasSign?18:0) + (hasCounter?12:0) + (hasStance?5:0));
-      const sVocab = Math.min(94, 72 + (fixes.some(f=>f.includes('升档')) ? -8 : 12));
-      const sGram = Math.min(94, 84 - fixes.filter(f=>f.includes('语法')).length * 10);
-      const sDel = Math.round((sLen + sStruct) / 2);
-      const avg = Math.round((sLen+sTask+sStruct+sVocab+sGram+sDel)/6);
-      const band = avg >= 86 ? 'C1' : avg >= 78 ? 'B2+' : avg >= 70 ? 'B2' : avg >= 62 ? 'B1+' : 'B1';
-      return { band, score: avg, wc, dims: [{n:'任务完成',s:sTask},{n:'篇幅流利',s:sLen},{n:'词汇语域',s:sVocab},{n:'语法准确',s:sGram},{n:'逻辑衔接',s:sStruct},{n:'表达节奏',s:sDel}], fixes: fixes.length ? fixes : ['结构完整、无常见硬伤！建议对照上方 C1 示范词块再打磨语速节奏。'] };
-    }
+    function evaluateScw(p1Text, p2Text, topicName, p1Prompt) {
+      const t1 = (p1Text || '').trim();
+      const t2 = (p2Text || '').trim();
+      const combined = (t1 + ' ' + t2).trim();
+      const w1 = t1 ? t1.split(/\s+/).filter(Boolean).length : 0;
+      const w2 = t2 ? t2.split(/\s+/).filter(Boolean).length : 0;
+      const wc = w1 + w2;
 
-    /* =========================================================================
-       3. TRUE POINTER-DRAGGABLE LIQUID GLASS SLIDER ENGINE (DRAG + SNAP + CLICK)
-       ========================================================================= */
+      if (wc < 15) {
+        return {
+          band: '0', score: 0, wc, w1, w2,
+          dims: [
+            { n: '任务与结构', s: 0, basis: '作答过短（不足 15 词）', fix: '请至少完成 Part 1（目标 180–250 词）或 Part 2 回答后再评分。' },
+            { n: '逻辑衔接', s: 0, basis: '未检测到完整段落衔接', fix: '使用 Firstly / Furthermore / Admittedly... however / Therefore 组织结构。' },
+            { n: '词汇语域', s: 0, basis: '有效样本不足', fix: '引入 3–5 个学术高阶词块。' },
+            { n: '语法复杂度', s: 0, basis: '有效样本不足', fix: '加入定语从句、让步状语从句与条件句。' },
+            { n: '论证深度', s: 0, basis: '缺少例证与反方辩证', fix: '补充具体校园/社会案例并回应反对观点。' },
+            { n: '篇幅与节奏', s: 0, basis: `Part 1: ${w1}词 / Part 2: ${w2}词`, fix: 'Part 1 控制在 1.5–2 分钟（~200 词），Part 2 每题 40–60 词。' }
+          ],
+          vocabUpgrades: [],
+          fixes: ['内容过短（不足 15 词），请录音或输入完整英文作答后再点击评分。'],
+          drills: [{ title: '基础结构补全练习', task: '先用 4 句话搭出 Part 1 骨架：1句立场 + 1句理由一 + 1句反方让步 + 1句总结。', ref: 'From my perspective, ... Firstly, ... Admittedly, critics argue that ...; however, ... Therefore, ...' }]
+        };
+      }
+
+      const hasStance = /\b(in my view|from my perspective|i strongly believe|i would argue|i think|i prefer|i contend|yes,|no,|it depends|on balance|personally)\b/i.test(combined);
+      const signMatches = combined.match(/\b(firstly|secondly|furthermore|moreover|however|therefore|consequently|nevertheless|overall|in addition|on the other hand|admittedly|granted)\b/gi) || [];
+      const hasEx = /\b(for example|for instance|such as|specifically|in practice|a case in point|take .* as an example)\b/i.test(combined);
+      const hasCounter = /\b(admittedly|granted|although|while|even though|critics|opponents|some people argue|however|nevertheless|yet)\b/i.test(combined);
+      const hasComplex = /\b(which|whereas|unless|provided that|whether|not only|rather than|despite|in order to)\b/gi;
+      const complexCount = (combined.match(hasComplex) || []).length;
+      const sents = combined.split(/[.!?]+/).map(s => s.trim()).filter(Boolean);
+      const avgSentLen = sents.length ? Math.round(wc / sents.length) : wc;
+
+      const fixes = [];
+      if (/\bbecause\b[^.?!]{1,60}\bso\b/i.test(combined)) fixes.push('语法纠错（连词重复）：英文中 because 与 so 不可同时使用，请删去其一。');
+      if (/\b(although|though)\b[^.?!]{1,60}\bbut\b/i.test(combined)) fixes.push('语法纠错（连词重复）：although / though 与 but 不可连用，去掉 but。');
+      if (/\bdiscuss\s+about\b/i.test(combined)) fixes.push('语法纠错（及物动词）：discuss 后面不加 about，直接写 discuss this issue。');
+      if (/\bthere\s+(have|has)\b/i.test(combined)) fixes.push('语法纠错（中式存在句）：避免 there have/has，改为 there is / there are。');
+      if (/\bmore\s+better\b/i.test(combined)) fixes.push('语法纠错（双重比较级）：删去 more，改为 much better 或 far superior。');
+      if (/\bdespite\s+of\b/i.test(combined)) fixes.push('语法纠错（介词搭配）：despite 不加 of（用 despite + 名词 或 in spite of）。');
+      if (/\bin\s+my\s+opinion,?\s+i\s+think\b/i.test(combined)) fixes.push('表达冗余：In my opinion 和 I think 语义重复，二选一或升级为 From my perspective。');
+      if (/\bvery\s+like\b/i.test(combined)) fixes.push('语法纠错：very 不能直接修饰动词 like，改为 really appreciate / strongly favor。');
+
+      const vocabDict = [
+        { rx: /\bvery\s+important\b/i, raw: 'very important', c1: 'indispensable / pivotal / paramount' },
+        { rx: /\bvery\s+good\b/i, raw: 'very good', c1: 'compelling / advantageous / exemplary' },
+        { rx: /\bvery\s+bad\b/i, raw: 'very bad', c1: 'detrimental / counterproductive / adverse' },
+        { rx: /\ba\s+lot\s+of\b/i, raw: 'a lot of', c1: 'a substantial number of / considerable' },
+        { rx: /\bmore\s+and\s+more\b/i, raw: 'more and more', c1: 'an increasing number of / increasingly' },
+        { rx: /\bi\s+think\b/i, raw: 'I think', c1: 'From my perspective / I would contend that' },
+        { rx: /\bbig\s+(problem|impact|change|role)\b/i, raw: 'big problem/impact', c1: 'profound impact / pressing challenge / transformative shift' },
+        { rx: /\bpeople\b/i, raw: 'people (泛指过多)', c1: 'individuals / citizens / undergraduates / stakeholders' }
+      ];
+      const vocabUpgrades = vocabDict.filter(v => v.rx.test(combined));
+
+      const sTask = Math.min(95, 56 + (hasStance ? 12 : 0) + (hasEx ? 12 : 0) + (hasCounter ? 10 : 0) + (w1 >= 80 && w2 >= 50 ? 5 : 0));
+      const sCoh = Math.min(95, 58 + Math.min(24, signMatches.length * 6) + (hasCounter ? 10 : 0));
+      const sLex = Math.min(95, Math.max(52, 82 - vocabUpgrades.length * 5 + Math.min(12, complexCount * 3)));
+      const sGram = Math.min(95, Math.max(50, 76 + Math.min(14, complexCount * 4) - fixes.length * 7));
+      const sDepth = Math.min(95, 55 + (hasEx ? 18 : 0) + (hasCounter ? 18 : 0) + (avgSentLen >= 13 ? 4 : 0));
+      const p1PaceOk = w1 >= 150 && w1 <= 300;
+      const p2PaceOk = w2 >= 80;
+      const sPace = Math.min(95, (w1 >= 150 ? 48 : Math.round((w1 / 150) * 45)) + (w2 >= 80 ? 44 : Math.round((w2 / 80) * 42)));
+
+      const dims = [
+        {
+          n: '任务与结构', s: sTask,
+          basis: `立场${hasStance ? '明确' : '偏模糊'}；Part 1(${w1}词) + Part 2(${w2}词)${w1>0 && w2>0 ? '双段均有作答' : '仅完成单段'}。`,
+          fix: !hasStance ? '开篇第一句必须亮明立场（From my perspective...）。' : (w2 === 0 ? '补充 Part 2 追问回答，练习即兴 4 分钟互动。' : '保持四段式（立场→理由+例证→让步反驳→总结）。')
+        },
+        {
+          n: '逻辑衔接', s: sCoh,
+          basis: `检测到 ${signMatches.length} 个显性逻辑连接词（${signMatches.slice(0, 4).join(', ') || '无'}）。`,
+          fix: signMatches.length < 3 ? '每段开头补 1 个高阶路标词（Firstly / Admittedly / Consequently / On balance）。' : '衔接清晰，注意避免连续重复使用同一个连接词（如反复用 also / and）。'
+        },
+        {
+          n: '词汇语域', s: sLex,
+          basis: vocabUpgrades.length ? `发现 ${vocabUpgrades.length} 处偏口语低阶表达（如 ${vocabUpgrades.slice(0,3).map(v=>v.raw).join('、')}）。` : '学术语域干净，未触发高频低阶口语词。',
+          fix: vocabUpgrades.length ? `优先替换：${vocabUpgrades.slice(0,2).map(v=>v.raw + ' → ' + v.c1.split('/')[0].trim()).join('；')}。` : '可继续融入本话题专属 C1 搭配词块冲击高分。'
+        },
+        {
+          n: '语法复杂度', s: sGram,
+          basis: `检测到 ${complexCount} 处复合从句/高级结构，平均句长 ${avgSentLen} 词，语法警报 ${fixes.length} 处。`,
+          fix: fixes.length ? '先清零上方列出的中式语法错误，再保持长短句交替。' : (complexCount < 2 ? '至少加入 1 句让步从句（While...）和 1 句非限制性定语从句（..., which...）。' : '句式丰富度良好，开口时注意动词时态与主谓一致。')
+        },
+        {
+          n: '论证深度', s: sDepth,
+          basis: `具体例证：${hasEx ? '有 ✓' : '缺失 ✗'}；正反让步辩证：${hasCounter ? '有 ✓' : '缺失 ✗'}。`,
+          fix: !hasCounter ? 'C1 档位硬指标：必须加一句“Admittedly, critics argue that...; however, ...”体现批判性思维！' : (!hasEx ? '补一个具体校园/社会案例（For instance, in university settings...）。' : '论证层次完整，可进一步交代长期影响（long-term implications）。')
+        },
+        {
+          n: '篇幅与节奏', s: sPace,
+          basis: `Part 1 共 ${w1} 词（建议 180–260 词），Part 2 共 ${w2} 词（建议 140–240 词）。`,
+          fix: !p1PaceOk ? (w1 < 150 ? 'Part 1 偏短，容易在 1 分半前卡壳，请把每个理由多展开 2 句解释。' : 'Part 1 略长，注意在 2 分钟倒计时前留 15 秒收尾。') : (!p2PaceOk ? 'Part 2 回答偏简短，每道追问尽量按“直接观点 + 1个原因 + 1个简短例子”说满 40–60 词。' : '整体语速与字数控制非常贴合 BS390B 考场时间。')
+        }
+      ];
+
+      if (!hasEx) fixes.push('论证补强：缺少具体案例支撑，请用 "For instance, ..." 或 "A concrete example is ..." 落到现实场景。');
+      if (!hasCounter) fixes.push('C1 核心修改方向：当前论证偏单边，务必加入“先让步、再转折”结构（Admittedly...; however, ...）。');
+      if (w1 > 0 && w1 < 150) fixes.push(`Part 1 扩充方向：当前仅 ${w1} 词，距 2 分钟理想篇幅（~200 词）还差约 ${180 - w1} 词，建议增加第二个独立分论点。`);
+      if (w2 === 0) fixes.push('Part 2 待补全：你目前只练了 Part 1，建议立刻在 Part 2 栏针对上方 4 道考官追问做即兴作答并再次复盘。');
+
+      const drills = [];
+      if (vocabUpgrades.length) {
+        const v0 = vocabUpgrades[0];
+        drills.push({
+          title: '习题 1 · 学术词汇升档改写',
+          task: `把你刚才作答中用到的 "${v0.raw}" 升级为 C1 表达（${v0.c1}），并大声重说该句一遍。`,
+          ref: `升级示范：将 "${v0.raw}" 替换为 "${v0.c1.split('/')[0].trim()}"，注意搭配准确与自然重音。`
+        });
+      } else {
+        drills.push({
+          title: '习题 1 · 话题高阶词块嵌入',
+          task: `围绕当前话题【${topicName || 'EAP'}】，挑 2 个 C1 词块造 1 句因果复合句并融入你的 Part 1 理由段。`,
+          ref: '句型模板：Not only does [A] enhance [C1词块1], but it also mitigates [C1词块2] in the long run.'
+        });
+      }
+
+      if (!hasCounter) {
+        drills.push({
+          title: '习题 2 · C1 让步反驳段落补全（冲分必练）',
+          task: `针对本题 "${(p1Prompt || '').slice(0, 85)}..."，写出并口述一段 35–45 词的“让步 + 反驳”段落。`,
+          ref: '模板：Admittedly, critics contend that [反方最合理担忧]. However, this limitation can be effectively addressed by [你的解决方案/反驳], making the overall benefits far more compelling.'
+        });
+      } else {
+        drills.push({
+          title: '习题 2 · 从句升级与长短句节奏打磨',
+          task: '从你刚才的答案中挑出两句简短的简单句，用非限制性定语从句（..., which ...）或条件状语（Provided that ...）合成为一句 C1 高阶句。',
+          ref: '示范：Students often rely on short-form videos, which gradually erodes their capacity for sustained academic reading.'
+        });
+      }
+
+      drills.push({
+        title: '习题 3 · Part 2 即兴追问 30 秒扩展训练',
+        task: '从上方 Part 2 的 4 道追问中任选 1 题，不写草稿直接按“Direct Answer（1句）→ Why（1句）→ Real-world Example（1句）”开口录入 Part 2 答题栏。',
+        ref: '开场缓冲词：That is a nuanced question. Broadly speaking, I would argue that... Specifically, ...'
+      });
+
+      const score = Math.round((sTask * 0.22 + sCoh * 0.16 + sLex * 0.18 + sGram * 0.16 + sDepth * 0.16 + sPace * 0.12));
+      const band = score >= 88 ? 'C1' : score >= 80 ? 'B2+' : score >= 72 ? 'B2' : score >= 63 ? 'B1+' : 'B1';
+      return { band, score, wc, w1, w2, dims, vocabUpgrades, fixes, drills };
+    }
     function positionGlassLens(trackEl, lensEl, activeBtn) {
       if (!trackEl || !lensEl || !activeBtn || !activeBtn.offsetWidth) return;
       lensEl.style.width = `${activeBtn.offsetWidth}px`;
@@ -6640,7 +6695,7 @@
                     </div>
                     ${shownP2.map((q, i) => `
                       <details class="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/40 overflow-hidden">
-                        <summary class="cursor-pointer px-4 py-2.5 text-xs sm:text-sm font-semibold select-none break-words"><strong class="text-rose-600 dark:text-rose-400 mr-1.5">Q${i+1}.</strong>${escapeHtml(q.q)}</summary>
+                        <summary class="cursor-pointer px-4 py-2.5 text-xs sm:text-sm font-semibold select-none break-words flex items-center justify-between gap-2"><span><strong class="text-rose-600 dark:text-rose-400 mr-1.5">Q${i+1}.</strong>${escapeHtml(q.q)}</span><button type="button" data-speak-p2="${i}" title="朗读本题" class="shrink-0 px-2.5 py-1 rounded-full text-[11px] font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-rose-600 dark:text-rose-300 m-ripple">🔊</button></summary>
                         <div class="px-4 pb-3 pt-2 border-t border-slate-200/70 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-1.5 text-xs sm:text-sm">
                           <div class="text-xs text-amber-700 dark:text-amber-300"><strong>思路：</strong>${escapeHtml(q.analysis)}</div>
                           <div class="leading-relaxed break-words">${escapeHtml(q.modelAnswer)}</div>
@@ -6652,42 +6707,41 @@
 
                 <div class="m3-card p-5 sm:p-6 space-y-4">
                   <div class="flex flex-wrap items-center justify-between gap-2">
-                    <h2 class="text-base font-extrabold flex items-center gap-2"><i data-lucide="sparkles" class="w-4 h-4 text-amber-500"></i>口语打分、纠错与复盘</h2>
-                    <div data-draggable-slider="evalPart" class="glass-slider-track">
-                      <div class="glass-lens"></div>
-                      <button data-drag-val="part1" data-glass-active="${state.scwPracticePart==='part1'}" class="glass-seg-btn px-3 py-1 rounded-full text-xs font-bold ${state.scwPracticePart==='part1'?'text-rose-600':'text-slate-500'}">Part 1</button>
-                      <button data-drag-val="part2" data-glass-active="${state.scwPracticePart==='part2'}" class="glass-seg-btn px-3 py-1 rounded-full text-xs font-bold ${state.scwPracticePart==='part2'?'text-rose-600':'text-slate-500'}">Part 2</button>
-                    </div>
+                    <h2 class="text-base font-extrabold flex items-center gap-2"><i data-lucide="sparkles" class="w-4 h-4 text-amber-500"></i>Part 1 & Part 2 分栏作答、精细诊断与练习记忆</h2>
+                    <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-amber-100 dark:bg-amber-900/50 text-amber-900 dark:text-amber-200">已存 ${(state.scwHistory || []).length} 次复盘记忆</span>
                   </div>
-                  <!-- Pro Dual-Engine 10dB High-Sensitivity Voice Studio -->
+
                   <div class="p-3.5 rounded-2xl ${scwIsRecording ? 'bg-rose-50 dark:bg-rose-950/45 border-rose-400 dark:border-rose-700' : 'bg-slate-50/90 dark:bg-slate-950/50 border-slate-200/80 dark:border-slate-800'} border space-y-2.5 transition-colors">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                       <div class="flex flex-wrap items-center gap-2">
-                        <button id="scwVoiceBtn" type="button" ${scwTranscribing ? 'disabled' : ''} class="px-4 py-2 rounded-full text-xs font-extrabold m-ripple flex items-center gap-1.5 shadow-sm ${scwIsRecording ? 'bg-rose-600 text-white animate-pulse' : 'bg-slate-900 dark:bg-white text-white dark:text-slate-900'}">
-                          <span>${scwTranscribing ? '⏳ Pro 大模型精准转写中...' : scwIsRecording ? '⏹️ 停止实时转写' : '🎤 开启实时流式转写'}</span>
+                        <button id="scwVoiceP1Btn" type="button" ${scwTranscribing ? 'disabled' : ''} class="px-3.5 py-2 rounded-full text-xs font-extrabold m-ripple flex items-center gap-1 shadow-sm ${scwIsRecording && scwRecordTarget==='p1' ? 'bg-rose-600 text-white animate-pulse' : 'bg-slate-900 dark:bg-white text-white dark:text-slate-900'}">
+                          <span>${scwIsRecording && scwRecordTarget==='p1' ? '⏹️ 停止录入 Part 1' : '🎤 语音录入 Part 1'}</span>
+                        </button>
+                        <button id="scwVoiceP2Btn" type="button" ${scwTranscribing ? 'disabled' : ''} class="px-3.5 py-2 rounded-full text-xs font-extrabold m-ripple flex items-center gap-1 shadow-sm ${scwIsRecording && scwRecordTarget==='p2' ? 'bg-blue-600 text-white animate-pulse' : 'bg-blue-600/90 text-white'}">
+                          <span>${scwIsRecording && scwRecordTarget==='p2' ? '⏹️ 停止录入 Part 2' : '🎤 语音录入 Part 2'}</span>
                         </button>
                         <select id="scwVoiceEngineSel" class="px-2.5 py-1.5 rounded-full text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
-                          <option value="browser" ${state.voiceEngine==='browser'?'selected':''}>⚡ 浏览器增强引擎（免 Key 实时）</option>
-                          <option value="groq" ${state.voiceEngine==='groq'?'selected':''}>🏆 Groq Whisper-Large-v3-Turbo（每3秒实时滚动）</option>
-                          <option value="openai" ${state.voiceEngine==='openai'?'selected':''}>🏆 OpenAI GPT-4o-Transcribe（真·实时逐字流式）</option>
-                          <option value="gemini" ${state.voiceEngine==='gemini'?'selected':''}>🏆 Gemini 2.5 Flash 音频模型（每3秒实时滚动）</option>
+                          <option value="browser" ${state.voiceEngine==='browser'?'selected':''}>⚡ 浏览器实时（免 Key）</option>
+                          <option value="openai" ${state.voiceEngine==='openai'?'selected':''}>🏆 OpenAI GPT-4o-Transcribe</option>
+                          <option value="groq" ${state.voiceEngine==='groq'?'selected':''}>🏆 Groq Whisper-Large-v3</option>
+                          <option value="gemini" ${state.voiceEngine==='gemini'?'selected':''}>🏆 Gemini 2.5 Flash</option>
                         </select>
                         <select id="scwVoiceLangSel" class="px-2.5 py-1.5 rounded-full text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
                           <option value="en-GB" ${scwVoiceLang==='en-GB'?'selected':''}>🇬🇧 英音</option>
                           <option value="en-US" ${scwVoiceLang==='en-US'?'selected':''}>🇺🇸 美音</option>
                         </select>
                       </div>
-                      <button id="scwVoiceCfgBtn" type="button" class="px-3 py-1.5 rounded-full text-[11px] font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 m-ripple">⚙️ 10dB 增益 / 模型 Key</button>
+                      <button id="scwVoiceCfgBtn" type="button" class="px-3 py-1.5 rounded-full text-[11px] font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 m-ripple">⚙️ 降噪门限 / Key</button>
                     </div>
 
                     <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
                       <span id="scwLiveInterim" class="font-semibold ${scwIsRecording ? 'text-rose-700 dark:text-rose-300' : 'text-slate-500'}">
-                        ${scwTranscribing ? '⏳ 正在上传高保真音频至云端大模型精准识别...' : scwIsRecording ? (scwInterimText ? '🎙️ 实时听写：' + escapeHtml(scwInterimText) : '🎙️ 10dB 高灵敏收音中（动态压缩放大轻声人声）...') : '已启用 Web Audio 轻声增益（' + (Number(state.voiceGain)||2.2).toFixed(1) + 'x）· 选 Pro 引擎可达 ~99% 学术词精准度'}
+                        ${scwIsRecording ? (scwInterimText ? escapeHtml(scwInterimText) : '🎙️ 正在实时写入 ' + (scwRecordTarget==='p2'?'Part 2':'Part 1') + ' 答题栏...') : '点击上方按钮直接语音写入 Part 1 或 Part 2 独立答题栏（降噪门限 ' + (Number(state.voiceNoiseGate)||28) + ' dB）'}
                       </span>
                       <div class="flex items-center gap-2 shrink-0">
                         <span id="scwDbReadout" class="font-mono font-bold text-slate-600 dark:text-slate-300">${scwCurrentDb} dB</span>
                         <div class="w-20 h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
-                          <div id="scwDbBar" class="h-full bg-gradient-to-r from-emerald-500 via-amber-500 to-rose-500 transition-all duration-75" style="width:${Math.min(100, Math.round((scwCurrentDb/75)*100))}%"></div>
+                          <div id="scwDbBar" class="h-full bg-slate-400/60 transition-all duration-75" style="width:${Math.min(100, Math.round((scwCurrentDb/75)*100))}%"></div>
                         </div>
                       </div>
                     </div>
@@ -6701,7 +6755,7 @@
                               <span id="scwGateVal" class="text-emerald-600 font-extrabold">${Number(state.voiceNoiseGate)||28} dB</span>
                             </label>
                             <input id="scwGateSlider" type="range" min="10" max="55" step="2" value="${Number(state.voiceNoiseGate)||28}" class="w-full accent-emerald-600" />
-                            <div class="text-[10px] text-slate-500">已开启 100Hz–3800Hz 人声带通滤波；环境嘈杂可调高到 34–42 dB，安静轻声可调低至 10–18 dB。</div>
+                            <div class="text-[10px] text-slate-500">已开启 100Hz–3800Hz 人声带通滤波；嘈杂调高到 34–42 dB，安静轻声可调至 12–18 dB。</div>
                           </div>
                           <div class="space-y-1">
                             <label class="font-bold text-slate-700 dark:text-slate-200 flex justify-between">
@@ -6713,35 +6767,139 @@
                         </div>
                         <div class="space-y-1">
                           <label class="font-bold text-slate-700 dark:text-slate-200">🔑 Pro 语音大模型 API Key（仅存本机浏览器）</label>
-                          <input id="scwApiKeyInput" type="password" value="${escapeHtml(state.voiceApiKey || '')}" placeholder="填入 Groq / OpenAI / Gemini API Key..." class="w-full px-3 py-1.5 rounded-xl text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700" />
-                          <div class="text-[10px] text-slate-500">自动附带当前 EAP 话题高阶词作为上下文提示，显著提高专业词汇识别率。</div>
+                          <input id="scwApiKeyInput" type="password" value="${escapeHtml(state.voiceApiKey || '')}" placeholder="填入 sk-proj-... 同步解锁 HD 真人考官朗读与实时转写" class="w-full px-3 py-1.5 rounded-xl text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700" />
+                          <div class="text-[10px] text-slate-500">填入 OpenAI Key 后，朗读按钮 🔊 也会自动升级为 OpenAI HD 真人考官发音。</div>
                         </div>
                       </div>
                     ` : ''}
                   </div>
                   ${scwVoiceNotice ? `<div class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-300/80 dark:border-amber-800 text-xs text-amber-900 dark:text-amber-200 leading-relaxed">⚠️ ${escapeHtml(scwVoiceNotice)}</div>` : ''}
 
-                  <textarea id="scwTranscriptInput" rows="4" placeholder="点击上方「🎤 开启实时语音输入」直接开口说英文，或手动输入/粘贴你的作答..." class="w-full p-4 rounded-2xl text-sm bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-amber-500">${escapeHtml(state.scwTranscript)}</textarea>
-                  <div class="flex items-center justify-between">
-                    <button id="scwEvaluateBtn" type="button" class="px-5 py-2.5 rounded-full text-xs font-bold bg-gradient-to-r from-red-600 to-amber-500 text-white shadow-md m-ripple">立即打分 & 纠错复盘</button>
-                    <button id="scwClearTranscriptBtn" type="button" class="text-xs text-slate-400 hover:text-rose-500">清空</button>
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                    <div class="space-y-1.5">
+                      <div class="flex items-center justify-between">
+                        <label class="text-xs font-extrabold text-rose-700 dark:text-rose-300">📘 Part 1 答题栏（2 分钟主题陈述）</label>
+                        <span class="text-[11px] font-bold text-slate-500">${(state.scwP1Transcript||'').trim() ? (state.scwP1Transcript||'').trim().split(/\s+/).length : 0} 词</span>
+                      </div>
+                      <textarea id="scwP1Input" rows="5" placeholder="点击「🎤 语音录入 Part 1」开口陈述，或在此输入你的 Part 1 回答（建议 180–250 词）..." class="w-full p-3.5 rounded-2xl text-sm bg-rose-50/35 dark:bg-slate-950 border border-rose-200/80 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-rose-500">${escapeHtml(state.scwP1Transcript || '')}</textarea>
+                    </div>
+                    <div class="space-y-1.5">
+                      <div class="flex items-center justify-between">
+                        <label class="text-xs font-extrabold text-blue-700 dark:text-blue-300">📙 Part 2 答题栏（4 分钟 4 道追问作答）</label>
+                        <span class="text-[11px] font-bold text-slate-500">${(state.scwP2Transcript||'').trim() ? (state.scwP2Transcript||'').trim().split(/\s+/).length : 0} 词</span>
+                      </div>
+                      <textarea id="scwP2Input" rows="5" placeholder="点击「🎤 语音录入 Part 2」回答 4 道追问，或在此输入你的 Part 2 回答（建议 140–240 词）..." class="w-full p-3.5 rounded-2xl text-sm bg-blue-50/35 dark:bg-slate-950 border border-blue-200/80 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500">${escapeHtml(state.scwP2Transcript || '')}</textarea>
+                    </div>
                   </div>
+
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <button id="scwEvaluateBtn" type="button" class="px-5 py-2.5 rounded-full text-xs font-extrabold bg-gradient-to-r from-red-600 to-amber-500 text-white shadow-md m-ripple">✨ 精细评分、生成修改习题 & 存入练习记忆</button>
+                    <button id="scwClearTranscriptBtn" type="button" class="text-xs font-semibold text-slate-400 hover:text-rose-500">清空两栏</button>
+                  </div>
+
                   ${rev ? `
                     <div class="pt-4 border-t border-slate-100 dark:border-slate-800 space-y-4">
                       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-gradient-to-r from-rose-50 to-amber-50 dark:from-rose-950/40 dark:to-amber-950/30 border border-rose-200/80 dark:border-rose-900">
                         <div>
-                          <div class="text-xs font-bold text-rose-700 dark:text-rose-300">预估 SCW1 档位</div>
-                          <div class="flex items-baseline gap-2 mt-0.5"><span class="text-3xl font-extrabold text-rose-600 dark:text-amber-300">${rev.band}</span><span class="text-xs font-semibold text-slate-500">${rev.score} 分 · ${rev.wc} 词</span></div>
-                        </div>
-                        <div class="grid grid-cols-3 gap-2">
-                          ${rev.dims.map(d => `<div class="text-center px-2 py-1.5 rounded-xl bg-white/85 dark:bg-slate-900/85 border border-slate-200/60 dark:border-slate-800"><div class="text-[10px] text-slate-500 truncate">${d.n}</div><div class="text-xs font-extrabold">${d.s}</div></div>`).join('')}
+                          <div class="text-xs font-bold text-rose-700 dark:text-rose-300">本轮综合预估档位（已自动写入练习记忆）</div>
+                          <div class="flex items-baseline gap-2.5 mt-0.5">
+                            <span class="text-3xl font-extrabold text-rose-600 dark:text-amber-300">${rev.band}</span>
+                            <span class="text-xs font-bold text-slate-600 dark:text-slate-300">${rev.score} 分 · Part 1 (${rev.w1||0} 词) + Part 2 (${rev.w2||0} 词)</span>
+                          </div>
                         </div>
                       </div>
-                      <ul class="space-y-1.5 text-xs text-slate-700 dark:text-slate-300 bg-slate-50 dark:bg-slate-950/60 p-4 rounded-2xl border border-slate-200/70 dark:border-slate-800">
-                        ${rev.fixes.map(f => `<li class="flex items-start gap-2"><span class="text-amber-600 font-bold shrink-0">→</span><span>${escapeHtml(f)}</span></li>`).join('')}
-                      </ul>
+
+                      <div class="space-y-2">
+                        <div class="text-xs font-extrabold text-slate-700 dark:text-slate-200">📊 六维官方细化诊断与修改方向</div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                          ${rev.dims.map(d => `
+                            <div class="p-3.5 rounded-2xl bg-slate-50/90 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800 space-y-1 text-xs">
+                              <div class="flex items-center justify-between">
+                                <span class="font-extrabold text-slate-800 dark:text-slate-100">${escapeHtml(d.n)}</span>
+                                <span class="px-2 py-0.5 rounded-full font-extrabold ${d.s>=85?'bg-emerald-100 text-emerald-700':d.s>=72?'bg-amber-100 text-amber-800':'bg-rose-100 text-rose-700'}">${d.s} 分</span>
+                              </div>
+                              ${d.basis ? `<div class="text-slate-600 dark:text-slate-300"><strong>现状：</strong>${escapeHtml(d.basis)}</div>` : ''}
+                              ${d.fix ? `<div class="text-rose-700 dark:text-rose-300"><strong>修改方向：</strong>${escapeHtml(d.fix)}</div>` : ''}
+                            </div>
+                          `).join('')}
+                        </div>
+                      </div>
+
+                      ${rev.vocabUpgrades && rev.vocabUpgrades.length ? `
+                        <div class="p-4 rounded-2xl bg-indigo-50/60 dark:bg-indigo-950/25 border border-indigo-200/80 dark:border-indigo-900/60 space-y-2 text-xs">
+                          <div class="font-extrabold text-indigo-900 dark:text-indigo-200">💎 检测到偏口语词汇 → C1 学术升级替换</div>
+                          <div class="flex flex-wrap gap-2">
+                            ${rev.vocabUpgrades.map(v => `<span class="px-2.5 py-1 rounded-xl bg-white dark:bg-slate-900 border border-indigo-200 dark:border-indigo-800"><span class="line-through text-rose-600">${escapeHtml(v.raw)}</span> → <strong class="text-emerald-700 dark:text-emerald-300">${escapeHtml(v.c1)}</strong></span>`).join('')}
+                          </div>
+                        </div>
+                      ` : ''}
+
+                      ${rev.fixes && rev.fixes.length ? `
+                        <div class="space-y-1.5">
+                          <div class="text-xs font-extrabold text-rose-700 dark:text-rose-300">🛠️ 重点纠错与提分建议</div>
+                          <ul class="space-y-1.5 text-xs text-slate-700 dark:text-slate-300 bg-rose-50/45 dark:bg-rose-950/20 p-4 rounded-2xl border border-rose-200/70 dark:border-rose-900/50">
+                            ${rev.fixes.map(f => `<li class="flex items-start gap-2"><span class="text-rose-600 font-bold shrink-0">→</span><span>${escapeHtml(f)}</span></li>`).join('')}
+                          </ul>
+                        </div>
+                      ` : ''}
+
+                      ${rev.drills && rev.drills.length ? `
+                        <div class="space-y-2">
+                          <div class="text-xs font-extrabold text-emerald-800 dark:text-emerald-300">✍️ 针对你本轮薄弱项生成的专属修改习题（共 ${rev.drills.length} 题）</div>
+                          <div class="space-y-2">
+                            ${rev.drills.map(dr => `
+                              <div class="p-3.5 rounded-2xl bg-emerald-50/55 dark:bg-emerald-950/25 border border-emerald-200/80 dark:border-emerald-900/60 space-y-1 text-xs">
+                                <div class="font-extrabold text-emerald-900 dark:text-emerald-200">${escapeHtml(dr.title)}</div>
+                                <div class="text-slate-800 dark:text-slate-100 leading-relaxed">${escapeHtml(dr.task)}</div>
+                                <div class="text-emerald-800 dark:text-emerald-300/90 pt-1 border-t border-emerald-200/50 dark:border-emerald-900/40"><strong>参考模板：</strong>${escapeHtml(dr.ref)}</div>
+                              </div>
+                            `).join('')}
+                          </div>
+                        </div>
+                      ` : ''}
                     </div>
                   ` : ''}
+                </div>
+
+                <div class="m3-card p-5 sm:p-6 space-y-3.5">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h2 class="text-base font-extrabold">📚 历次练习记忆与复盘库（共 ${(state.scwHistory || []).length} 次）</h2>
+                    ${(state.scwHistory || []).length ? `<button id="scwClearHistoryBtn" type="button" class="text-xs font-semibold text-slate-400 hover:text-rose-500">清空记忆库</button>` : ''}
+                  </div>
+                  ${(state.scwHistory || []).length ? `
+                    <div class="space-y-2.5">
+                      ${state.scwHistory.map((h, hi) => `
+                        <details class="rounded-2xl border border-slate-200/85 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/45 overflow-hidden">
+                          <summary class="cursor-pointer px-4 py-3 flex flex-wrap items-center justify-between gap-2 select-none text-xs sm:text-sm">
+                            <div class="flex flex-wrap items-center gap-2 min-w-0">
+                              <span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-rose-600 text-white">${escapeHtml(h.band)} · ${h.score}分</span>
+                              <span class="font-extrabold text-slate-800 dark:text-slate-100">${escapeHtml(h.topic)}</span>
+                              <span class="text-[11px] text-slate-500">${escapeHtml(h.time)}</span>
+                            </div>
+                            <span class="text-[11px] font-semibold text-slate-500">P1: ${h.w1||0}词 · P2: ${h.w2||0}词</span>
+                          </summary>
+                          <div class="px-4 pb-4 pt-3 border-t border-slate-200/70 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3 text-xs">
+                            <div class="text-slate-500"><strong>原题：</strong>${escapeHtml(h.p1Prompt || '')}</div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                              <div class="p-3 rounded-xl bg-rose-50/50 dark:bg-rose-950/20 border border-rose-200/70 dark:border-rose-900/50 space-y-1">
+                                <div class="font-extrabold text-rose-700 dark:text-rose-300">📘 Part 1 我的作答（${h.w1||0} 词）</div>
+                                <div class="leading-relaxed whitespace-pre-wrap text-slate-700 dark:text-slate-200">${escapeHtml(h.p1Answer || '（未作答）')}</div>
+                              </div>
+                              <div class="p-3 rounded-xl bg-blue-50/50 dark:bg-blue-950/20 border border-blue-200/70 dark:border-blue-900/50 space-y-1">
+                                <div class="font-extrabold text-blue-700 dark:text-blue-300">📙 Part 2 我的作答（${h.w2||0} 词）</div>
+                                <div class="leading-relaxed whitespace-pre-wrap text-slate-700 dark:text-slate-200">${escapeHtml(h.p2Answer || '（未作答）')}</div>
+                              </div>
+                            </div>
+                            ${h.fixes && h.fixes.length ? `<div class="p-3 rounded-xl bg-amber-50/60 dark:bg-amber-950/20 border border-amber-200/70 text-slate-700 dark:text-slate-200"><strong>当时修改方向：</strong>${escapeHtml(h.fixes.slice(0,3).join('；'))}</div>` : ''}
+                            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                              <button type="button" data-restore-history="${hi}" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-blue-600 text-white m-ripple">↩️ 载回答题栏二次重写</button>
+                              <button type="button" data-del-history="${hi}" class="text-xs text-slate-400 hover:text-rose-600">删除此条记忆</button>
+                            </div>
+                          </div>
+                        </details>
+                      `).join('')}
+                    </div>
+                  ` : `<div class="text-xs text-slate-500 p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/50 border border-dashed border-slate-300 dark:border-slate-700">暂无历史练习记忆。完成上方 Part 1 / Part 2 作答并点击「精细评分 & 存入练习记忆」后，每一次练习的原文、评分、修改方向与针对习题都会永久保存在这里供随时复盘。</div>`}
                 </div>
               </div>
             </div>
@@ -7165,8 +7323,15 @@
       });
       if (rsBtn) rsBtn.addEventListener('click', () => { clearInterval(scwTimerInterval); scwTimerRunning = false; scwTimerSeconds = scwTimerTotal; renderApp(); });
 
-      const vBtn = document.getElementById('scwVoiceBtn'), vLang = document.getElementById('scwVoiceLangSel'), spkBtn = document.getElementById('scwSpeakPromptBtn');
-      if (vBtn) vBtn.addEventListener('click', toggleScwVoice);
+      const vBtnP1 = document.getElementById('scwVoiceP1Btn'), vBtnP2 = document.getElementById('scwVoiceP2Btn'), vLang = document.getElementById('scwVoiceLangSel'), spkBtn = document.getElementById('scwSpeakPromptBtn');
+      if (vBtnP1) vBtnP1.addEventListener('click', () => {
+        if (scwIsRecording && scwRecordTarget === 'p1') { toggleScwVoice(); }
+        else { if (scwIsRecording) stopScwVoice(true); scwRecordTarget = 'p1'; toggleScwVoice(); }
+      });
+      if (vBtnP2) vBtnP2.addEventListener('click', () => {
+        if (scwIsRecording && scwRecordTarget === 'p2') { toggleScwVoice(); }
+        else { if (scwIsRecording) stopScwVoice(true); scwRecordTarget = 'p2'; toggleScwVoice(); }
+      });
       if (vLang) vLang.addEventListener('change', () => { scwVoiceLang = vLang.value; if (scwIsRecording) { stopScwVoice(true); toggleScwVoice(); } });
       const vEng = document.getElementById('scwVoiceEngineSel'), vCfg = document.getElementById('scwVoiceCfgBtn'), vGain = document.getElementById('scwGainSlider'), vKey = document.getElementById('scwApiKeyInput');
       if (vEng) vEng.addEventListener('change', () => { state.voiceEngine = vEng.value; if (vEng.value !== 'browser' && !(state.voiceApiKey||'').trim()) scwShowVoiceCfg = true; persistState(); renderApp(); });
@@ -7181,10 +7346,72 @@
         const p1 = (opt && tObj.part1.find(p => p.uid === opt.p1Uid)) || tObj.part1[0];
         if (p1) speakExaminerPrompt(p1.prompt);
       });
-      const evBtn = document.getElementById('scwEvaluateBtn'), clrT = document.getElementById('scwClearTranscriptBtn'), tInp = document.getElementById('scwTranscriptInput');
-      if (tInp) tInp.addEventListener('input', () => { state.scwTranscript = tInp.value; persistState(); });
-      if (evBtn) evBtn.addEventListener('click', () => { state.scwTranscript = document.getElementById('scwTranscriptInput')?.value || ''; state.scwLastReview = evaluateScw(state.scwTranscript, state.scwPracticePart); persistState(); showToast(`预估档位：${state.scwLastReview.band}`, 'success'); renderApp(); });
-      if (clrT) clrT.addEventListener('click', () => { state.scwTranscript = ''; state.scwLastReview = null; persistState(); renderApp(); });
+      document.querySelectorAll('[data-speak-p2]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          const opt = (state.eapOptionPair || [])[state.eapPart1Idx === 1 ? 1 : 0];
+          const tObj = opt ? (SCW1_TOPICS[opt.topicIdx] || SCW1_TOPICS[0]) : SCW1_TOPICS[0];
+          const p2Arr = opt && opt.p2Uids ? opt.p2Uids.map(uid => tObj.part2.find(q => q.uid === uid)).filter(Boolean) : tObj.part2.slice(0, 4);
+          const item = p2Arr[Number(btn.dataset.speakP2)];
+          if (item) speakExaminerPrompt(item.q);
+        });
+      });
+      const evBtn = document.getElementById('scwEvaluateBtn'), clrT = document.getElementById('scwClearTranscriptBtn');
+      const p1Inp = document.getElementById('scwP1Input'), p2Inp = document.getElementById('scwP2Input');
+      if (p1Inp) p1Inp.addEventListener('input', () => { state.scwP1Transcript = p1Inp.value; persistState(); });
+      if (p2Inp) p2Inp.addEventListener('input', () => { state.scwP2Transcript = p2Inp.value; persistState(); });
+      if (evBtn) evBtn.addEventListener('click', () => {
+        state.scwP1Transcript = document.getElementById('scwP1Input')?.value || '';
+        state.scwP2Transcript = document.getElementById('scwP2Input')?.value || '';
+        const opt = (state.eapOptionPair || [])[state.eapPart1Idx === 1 ? 1 : 0];
+        const tObj = opt ? (SCW1_TOPICS[opt.topicIdx] || SCW1_TOPICS[0]) : SCW1_TOPICS[0];
+        const p1Obj = (opt && tObj.part1.find(p => p.uid === opt.p1Uid)) || tObj.part1[0];
+        const rev = evaluateScw(state.scwP1Transcript, state.scwP2Transcript, tObj.topic, p1Obj.prompt);
+        state.scwLastReview = rev;
+        if (rev.wc >= 15) {
+          const now = new Date();
+          const ts = `${now.getMonth()+1}/${now.getDate()} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+          if (!Array.isArray(state.scwHistory)) state.scwHistory = [];
+          state.scwHistory.unshift({
+            id: Date.now(),
+            time: ts,
+            topic: tObj.topic,
+            p1Prompt: p1Obj.prompt,
+            p1Answer: state.scwP1Transcript,
+            p2Answer: state.scwP2Transcript,
+            band: rev.band,
+            score: rev.score,
+            w1: rev.w1,
+            w2: rev.w2,
+            fixes: rev.fixes,
+            drills: rev.drills
+          });
+          if (state.scwHistory.length > 50) state.scwHistory = state.scwHistory.slice(0, 50);
+          showToast(`已评为 ${rev.band}（${rev.score}分）并存入练习记忆库`, 'success');
+        } else {
+          showToast('内容不足 15 词，请补全作答后再评分', 'info');
+        }
+        persistState();
+        renderApp();
+      });
+      if (clrT) clrT.addEventListener('click', () => { state.scwP1Transcript = ''; state.scwP2Transcript = ''; state.scwTranscript = ''; state.scwLastReview = null; persistState(); renderApp(); });
+      document.querySelectorAll('[data-restore-history]').forEach(btn => btn.addEventListener('click', () => {
+        const item = (state.scwHistory || [])[Number(btn.dataset.restoreHistory)];
+        if (!item) return;
+        state.scwP1Transcript = item.p1Answer || '';
+        state.scwP2Transcript = item.p2Answer || '';
+        persistState();
+        showToast('已载回答题栏，可继续修改冲刺高分', 'success');
+        renderApp();
+      }));
+      document.querySelectorAll('[data-del-history]').forEach(btn => btn.addEventListener('click', () => {
+        state.scwHistory.splice(Number(btn.dataset.delHistory), 1);
+        persistState();
+        renderApp();
+      }));
+      const clrHistBtn = document.getElementById('scwClearHistoryBtn');
+      if (clrHistBtn) clrHistBtn.addEventListener('click', () => { state.scwHistory = []; persistState(); renderApp(); });
 
       const eInp = document.getElementById('eapEssayInput');
       if (eInp) eInp.addEventListener('input', () => {
