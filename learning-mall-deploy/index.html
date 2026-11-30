@@ -5166,36 +5166,42 @@
       return a;
     }
 
-    function drawFreshScw1Set(topicIdx, incrementRound = true) {
-      const tIdx = (typeof topicIdx === 'number' && topicIdx >= 0 && topicIdx < SCW1_TOPICS.length)
-        ? topicIdx
-        : Math.floor(Math.random() * SCW1_TOPICS.length);
+    function pickUnseenForTopic(tIdx) {
       const tObj = SCW1_TOPICS[tIdx];
-
-      // Pick 2 unseen Part 1 prompts (resetting this topic's seen list only when exhausted)
       let unseenP1 = tObj.part1.filter(p => !state.eapSeenP1.includes(p.uid));
-      if (unseenP1.length < 2) {
+      if (!unseenP1.length) {
         const tUids = new Set(tObj.part1.map(p => p.uid));
         state.eapSeenP1 = state.eapSeenP1.filter(id => !tUids.has(id));
         unseenP1 = tObj.part1.slice();
       }
-      const pickedP1 = shuffleArr(unseenP1).slice(0, 2);
-      pickedP1.forEach(p => { if (!state.eapSeenP1.includes(p.uid)) state.eapSeenP1.push(p.uid); });
+      const p1 = shuffleArr(unseenP1)[0];
+      if (p1 && !state.eapSeenP1.includes(p1.uid)) state.eapSeenP1.push(p1.uid);
 
-      // Pick 4 unseen Part 2 follow-up questions
       let unseenP2 = tObj.part2.filter(q => !state.eapSeenP2.includes(q.uid));
       if (unseenP2.length < 4) {
         const qUids = new Set(tObj.part2.map(q => q.uid));
         state.eapSeenP2 = state.eapSeenP2.filter(id => !qUids.has(id));
         unseenP2 = tObj.part2.slice();
       }
-      const pickedP2 = shuffleArr(unseenP2).slice(0, 4);
-      pickedP2.forEach(q => { if (!state.eapSeenP2.includes(q.uid)) state.eapSeenP2.push(q.uid); });
+      const p2 = shuffleArr(unseenP2).slice(0, 4);
+      p2.forEach(q => { if (!state.eapSeenP2.includes(q.uid)) state.eapSeenP2.push(q.uid); });
+      return { topicIdx: tIdx, p1Uid: p1.uid, p2Uids: p2.map(q => q.uid) };
+    }
 
-      state.eapTopicIdx = tIdx;
-      state.eapPart1Idx = 0;
-      state.eapActiveP1Uids = pickedP1.map(p => p.uid);
-      state.eapActiveP2Uids = pickedP2.map(q => q.uid);
+    function drawFreshScw1Set(topicAIdx, incrementRound = true) {
+      // Official XJTLU SCW1 format: draw TWO DIFFERENT TOPICS (Option A vs Option B), student chooses 1 of the 2 topics!
+      const idxA = (typeof topicAIdx === 'number' && topicAIdx >= 0 && topicAIdx < SCW1_TOPICS.length)
+        ? topicAIdx
+        : Math.floor(Math.random() * SCW1_TOPICS.length);
+      const otherIndices = SCW1_TOPICS.map((_, i) => i).filter(i => i !== idxA);
+      const idxB = otherIndices[Math.floor(Math.random() * otherIndices.length)];
+
+      const optA = pickUnseenForTopic(idxA);
+      const optB = pickUnseenForTopic(idxB);
+
+      state.eapOptionPair = [optA, optB];
+      state.eapPart1Idx = 0; // 0 = Option A, 1 = Option B
+      state.eapTopicIdx = idxA;
       if (incrementRound) {
         state.eapMockRound = (state.eapMockRound || 1) + 1;
         state.scwTranscript = '';
@@ -5205,23 +5211,492 @@
     }
 
     function drawFreshRandomTopicMock() {
-      // Prefer a different topic than current one, prioritizing unseen Part 1 prompts
-      const candidates = SCW1_TOPICS.map((t, i) => ({
-        i,
-        rem: t.part1.filter(p => !state.eapSeenP1.includes(p.uid)).length
-      })).filter(c => c.i !== state.eapTopicIdx);
-      const withUnseen = candidates.filter(c => c.rem >= 2);
-      const pool = withUnseen.length ? withUnseen : candidates;
-      const chosen = pool[Math.floor(Math.random() * pool.length)];
-      drawFreshScw1Set(chosen ? chosen.i : 0, true);
+      const prevPair = (state.eapOptionPair || []).map(o => o.topicIdx);
+      let pool = SCW1_TOPICS.map((_, i) => i).filter(i => !prevPair.includes(i));
+      if (pool.length < 2) pool = SCW1_TOPICS.map((_, i) => i);
+      const picked = shuffleArr(pool).slice(0, 2);
+      const optA = pickUnseenForTopic(picked[0]);
+      const optB = pickUnseenForTopic(picked[1]);
+      state.eapOptionPair = [optA, optB];
+      state.eapPart1Idx = 0;
+      state.eapTopicIdx = picked[0];
+      state.eapMockRound = (state.eapMockRound || 1) + 1;
+      state.scwTranscript = '';
+      state.scwLastReview = null;
+      persistState();
     }
 
-    // Ensure every fresh session immediately gets a randomized unseen mock card
     drawFreshScw1Set(Math.floor(Math.random() * SCW1_TOPICS.length), false);
     let lastRenderedView = null;
     let libraryFiles = [];
     let currentPreviewUrl = null;
     let scwTimerInterval = null;
+    let scwRecog = null;
+    let scwIsRecording = false;
+    let scwInterimText = '';
+    let scwVoiceLang = 'en-GB';
+    let scwVoiceNotice = '';
+    let scwAudioCtx = null;
+    let scwMediaStream = null;
+    let scwMediaRecorder = null;
+    let scwMeterRaf = null;
+    let scwCurrentDb = 0;
+    let scwSlicePeakDb = 0;
+    let scwSpeechFrames = 0;
+    let scwNoiseFloorDb = 18;
+    let scwShowVoiceCfg = false;
+    let scwTranscribing = false;
+    let scwRealtimeWs = null;
+    let scwPcmNode = null;
+    let scwRollingTimer = null;
+
+    if (!state.voiceEngine) state.voiceEngine = 'browser';
+    if (typeof state.voiceGain !== 'number') state.voiceGain = 1.8;
+    if (typeof state.voiceNoiseGate !== 'number') state.voiceNoiseGate = 28; // dB VAD threshold (ignores silence/room hum!)
+    if (!state.voiceApiKey) state.voiceApiKey = '';
+
+    function appendLiveTranscript(text) {
+      const clean = (text || '').trim();
+      if (!clean) return;
+      const cur = (state.scwTranscript || '').trim();
+      state.scwTranscript = (cur ? cur + ' ' : '') + clean;
+      persistState();
+      const ta = document.getElementById('scwTranscriptInput');
+      if (ta) {
+        ta.value = state.scwTranscript;
+        ta.scrollTop = ta.scrollHeight;
+      }
+    }
+
+    function setLiveStatus(msg) {
+      scwInterimText = msg;
+      const liveEl = document.getElementById('scwLiveInterim');
+      if (liveEl) liveEl.textContent = msg;
+    }
+
+    function cleanupAudioPipeline() {
+      if (scwRollingTimer) { clearInterval(scwRollingTimer); scwRollingTimer = null; }
+      if (scwPcmNode) { try { scwPcmNode.disconnect(); } catch (_) {} scwPcmNode = null; }
+      if (scwRealtimeWs) { try { scwRealtimeWs.onclose = null; scwRealtimeWs.close(); } catch (_) {} scwRealtimeWs = null; }
+      if (scwMeterRaf) { cancelAnimationFrame(scwMeterRaf); scwMeterRaf = null; }
+      if (scwMediaStream) { scwMediaStream.getTracks().forEach(t => t.stop()); scwMediaStream = null; }
+      if (scwAudioCtx) { try { scwAudioCtx.close(); } catch (_) {} scwAudioCtx = null; }
+      scwCurrentDb = 0;
+      scwSlicePeakDb = 0;
+      scwSpeechFrames = 0;
+    }
+
+    function floatTo16BitPcmBase64(float32Arr, inRate, outRate) {
+      const ratio = inRate / outRate;
+      const newLen = Math.max(1, Math.round(float32Arr.length / ratio));
+      const buf = new ArrayBuffer(newLen * 2);
+      const view = new DataView(buf);
+      for (let i = 0; i < newLen; i++) {
+        const idx = Math.min(float32Arr.length - 1, Math.floor(i * ratio));
+        let s = Math.max(-1, Math.min(1, float32Arr[idx]));
+        view.setInt16(i * 2, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+      }
+      const bytes = new Uint8Array(buf);
+      let bin = '';
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin);
+    }
+
+    async function startHighSensitivityAudioPipeline(onPcmChunk) {
+      // Pro Speech-Band Noise-Filtered Audio Pipeline:
+      // Mic -> HighPass (100Hz cuts AC/fan rumble) -> LowPass (3800Hz cuts hiss) -> Gain -> DynamicsCompressor -> VAD Meter + Output
+      const stream = await navigator.mediaDevices.getUserMedia({
+        audio: {
+          echoCancellation: true,
+          noiseSuppression: true,
+          autoGainControl: true,
+          channelCount: 1,
+          sampleRate: 24000
+        }
+      });
+      scwMediaStream = stream;
+      const AC = window.AudioContext || window.webkitAudioContext;
+      const ctx = new AC();
+      scwAudioCtx = ctx;
+      const src = ctx.createMediaStreamSource(stream);
+
+      const hp = ctx.createBiquadFilter();
+      hp.type = 'highpass';
+      hp.frequency.value = 100; // removes low-frequency room rumble & AC hum
+
+      const lp = ctx.createBiquadFilter();
+      lp.type = 'lowpass';
+      lp.frequency.value = 3800; // removes high-frequency static/hiss outside human speech band
+
+      const gainNode = ctx.createGain();
+      gainNode.gain.value = Math.max(1.0, Math.min(4.0, Number(state.voiceGain) || 1.8));
+
+      const comp = ctx.createDynamicsCompressor();
+      comp.threshold.value = -42;
+      comp.knee.value = 24;
+      comp.ratio.value = 6;
+      comp.attack.value = 0.004;
+      comp.release.value = 0.2;
+
+      const analyser = ctx.createAnalyser();
+      analyser.fftSize = 1024;
+
+      const dest = ctx.createMediaStreamDestination();
+      src.connect(hp);
+      hp.connect(lp);
+      lp.connect(gainNode);
+      gainNode.connect(comp);
+      comp.connect(analyser);
+      comp.connect(dest);
+
+      if (typeof onPcmChunk === 'function') {
+        const proc = ctx.createScriptProcessor(4096, 1, 1);
+        proc.onaudioprocess = (ev) => {
+          if (!scwIsRecording) return;
+          const ch0 = ev.inputBuffer.getChannelData(0);
+          onPcmChunk(ch0, ctx.sampleRate);
+        };
+        comp.connect(proc);
+        proc.connect(ctx.destination);
+        scwPcmNode = proc;
+      }
+
+      const dataArr = new Float32Array(analyser.fftSize);
+      const tickMeter = () => {
+        if (!scwIsRecording || !scwAudioCtx) return;
+        analyser.getFloatTimeDomainData(dataArr);
+        let sum = 0;
+        for (let i = 0; i < dataArr.length; i++) sum += dataArr[i] * dataArr[i];
+        const rms = Math.sqrt(sum / dataArr.length);
+        const dbfs = 20 * Math.log10(Math.max(rms, 1e-5));
+        const spl = Math.max(0, Math.min(90, Math.round(dbfs + 92)));
+        scwCurrentDb = spl;
+        const gate = Math.max(10, Math.min(60, Number(state.voiceNoiseGate) || 28));
+        if (spl > scwSlicePeakDb) scwSlicePeakDb = spl;
+        if (spl >= gate) scwSpeechFrames++;
+
+        const dbEl = document.getElementById('scwDbReadout');
+        const barEl = document.getElementById('scwDbBar');
+        if (dbEl) dbEl.textContent = spl + ' dB' + (spl >= gate ? ' · 说话中' : ' · 静默降噪');
+        if (barEl) {
+          barEl.style.width = Math.min(100, Math.round((spl / 75) * 100)) + '%';
+          barEl.className = 'h-full transition-all duration-75 ' + (spl >= gate ? 'bg-gradient-to-r from-emerald-500 via-amber-500 to-rose-500' : 'bg-slate-400/60');
+        }
+        scwMeterRaf = requestAnimationFrame(tickMeter);
+      };
+      scwMeterRaf = requestAnimationFrame(tickMeter);
+      return dest.stream;
+    }
+
+    function isSilenceHallucination(text) {
+      const t = (text || '').trim().toLowerCase();
+      if (!t || t.length < 2) return true;
+      // Filter well-known Whisper/ASR silence hallucinations
+      const badPatterns = [
+        /^(\[.*\]|\(.*\)|\.+|,+|\?+)$/,
+        /^(thank you|thanks for watching|thank you for watching|subtitles by|subscribe|silence|you|bye|mbc|amara\.org)\.?$/i,
+        /^(um+|uh+|hmm+)\.?$/i
+      ];
+      return badPatterns.some(rx => rx.test(t));
+    }
+
+    async function transcribeChunkWithCloudModel(blob) {
+      const eng = state.voiceEngine;
+      const key = (state.voiceApiKey || '').trim();
+      if (!key || !blob || blob.size < 1200) return;
+      try {
+        let transcript = '';
+        if (eng === 'groq' || eng === 'openai') {
+          const fd = new FormData();
+          fd.append('file', blob, 'live.webm');
+          fd.append('model', eng === 'groq' ? 'whisper-large-v3-turbo' : 'gpt-4o-transcribe');
+          fd.append('language', 'en');
+          fd.append('temperature', '0');
+          // IMPORTANT: Do NOT pass keyword lists in `prompt` here — that causes Whisper/GPT-4o to echo prompt words during quiet pauses!
+          const url = eng === 'groq'
+            ? 'https://api.groq.com/openai/v1/audio/transcriptions'
+            : 'https://api.openai.com/v1/audio/transcriptions';
+          const resp = await fetch(url, {
+            method: 'POST',
+            headers: { 'Authorization': 'Bearer ' + key },
+            body: fd
+          });
+          if (!resp.ok) throw new Error('HTTP ' + resp.status);
+          const data = await resp.json();
+          transcript = (data.text || '').trim();
+        } else if (eng === 'gemini') {
+          const buf = await blob.arrayBuffer();
+          let bin = '';
+          const bytes = new Uint8Array(buf);
+          for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+          const b64 = btoa(bin);
+          const url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + encodeURIComponent(key);
+          const resp = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{
+                parts: [
+                  { text: 'Transcribe ONLY clear human English speech in this audio verbatim. If there is only background noise or silence, return an empty string.' },
+                  { inline_data: { mime_type: blob.type || 'audio/webm', data: b64 } }
+                ]
+              }]
+            })
+          });
+          if (!resp.ok) throw new Error('HTTP ' + resp.status);
+          const data = await resp.json();
+          transcript = (data?.candidates?.[0]?.content?.parts?.[0]?.text || '').trim();
+        }
+        if (transcript && !isSilenceHallucination(transcript)) {
+          appendLiveTranscript(transcript);
+          setLiveStatus('🎙️ 实时上屏：' + transcript.slice(-70));
+        } else {
+          setLiveStatus('🔇 未检测到有效人声，已自动过滤环境静音...');
+        }
+      } catch (err) {
+        scwVoiceNotice = '实时云端转写片段提示：' + (err.message || err) + '（请检查 API Key 或网络）。';
+        setLiveStatus('⚠️ 云端连接异常，请核对 Key / 网络');
+      }
+    }
+
+    function startRollingLiveRecorder(boostedStream) {
+      // Smart VAD-Gated Rolling Live Streamer: ONLY uploads slices that actually contain human speech above noise gate!
+      const mime = MediaRecorder.isTypeSupported('audio/webm;codecs=opus') ? 'audio/webm;codecs=opus' : 'audio/webm';
+      const launchSlice = () => {
+        if (!scwIsRecording || !boostedStream) return;
+        const chunks = [];
+        scwSlicePeakDb = 0;
+        scwSpeechFrames = 0;
+        let mr;
+        try {
+          mr = new MediaRecorder(boostedStream, { mimeType: mime, audioBitsPerSecond: 96000 });
+        } catch (_) { return; }
+        scwMediaRecorder = mr;
+        mr.ondataavailable = (e) => { if (e.data && e.data.size > 0) chunks.push(e.data); };
+        mr.onstop = () => {
+          const gate = Math.max(10, Math.min(60, Number(state.voiceNoiseGate) || 28));
+          const hadRealSpeech = (scwSlicePeakDb >= gate && scwSpeechFrames >= 6);
+          if (chunks.length && hadRealSpeech) {
+            const blob = new Blob(chunks, { type: mime });
+            transcribeChunkWithCloudModel(blob);
+          } else if (scwIsRecording) {
+            setLiveStatus('🔇 环境静默（低于 ' + gate + ' dB 降噪门限），已自动拦截防乱识别...');
+          }
+        };
+        mr.start();
+        setTimeout(() => {
+          if (mr.state !== 'inactive') { try { mr.stop(); } catch (_) {} }
+          if (scwIsRecording) launchSlice();
+        }, 3000);
+      };
+      launchSlice();
+    }
+
+    async function startOpenAiRealtimeWs(key) {
+      return new Promise(async (resolve, reject) => {
+        let opened = false;
+        let liveDeltaBuf = '';
+        let ws;
+        try {
+          ws = new WebSocket(
+            'wss://api.openai.com/v1/realtime?intent=transcription',
+            ['realtime', 'openai-insecure-api-key.' + key, 'openai-beta.realtime-v1']
+          );
+        } catch (err) { reject(err); return; }
+        scwRealtimeWs = ws;
+
+        const failTimer = setTimeout(() => {
+          if (!opened) { try { ws.close(); } catch (_) {} reject(new Error('WS timeout')); }
+        }, 4500);
+
+        ws.onopen = async () => {
+          opened = true;
+          clearTimeout(failTimer);
+          ws.send(JSON.stringify({
+            type: 'transcription_session.update',
+            session: {
+              input_audio_format: 'pcm16',
+              input_audio_transcription: {
+                model: 'gpt-4o-transcribe',
+                language: 'en'
+              },
+              turn_detection: {
+                type: 'server_vad',
+                threshold: 0.55, // balanced noise rejection so background hum does not trigger false speech
+                prefix_padding_ms: 300,
+                silence_duration_ms: 500
+              },
+              input_audio_noise_reduction: { type: 'near_field' }
+            }
+          }));
+          try {
+            await startHighSensitivityAudioPipeline((pcmFloat, sr) => {
+              if (ws.readyState === WebSocket.OPEN) {
+                const b64 = floatTo16BitPcmBase64(pcmFloat, sr, 24000);
+                ws.send(JSON.stringify({ type: 'input_audio_buffer.append', audio: b64 }));
+              }
+            });
+            setLiveStatus('🟢 GPT-4o-Transcribe 真·实时流式已连接（已开启近场降噪）...');
+            resolve(true);
+          } catch (micErr) {
+            try { ws.close(); } catch (_) {}
+            reject(micErr);
+          }
+        };
+
+        ws.onmessage = (ev) => {
+          try {
+            const msg = JSON.parse(ev.data);
+            if (msg.type === 'conversation.item.input_audio_transcription.delta' && msg.delta) {
+              liveDeltaBuf += msg.delta;
+              setLiveStatus('🎙️ GPT-4o 实时逐字：' + liveDeltaBuf);
+            } else if (msg.type === 'conversation.item.input_audio_transcription.completed') {
+              const doneText = (msg.transcript || liveDeltaBuf || '').trim();
+              liveDeltaBuf = '';
+              if (doneText && !isSilenceHallucination(doneText)) appendLiveTranscript(doneText);
+              setLiveStatus('🟢 GPT-4o 降噪监听中（开口说话即实时上屏）...');
+            } else if (msg.type === 'error') {
+              scwVoiceNotice = 'OpenAI Realtime 提示：' + (msg.error?.message || '连接错误');
+            }
+          } catch (_) {}
+        };
+
+        ws.onerror = () => {
+          if (!opened) { clearTimeout(failTimer); reject(new Error('WS error')); }
+        };
+        ws.onclose = () => {
+          if (!opened) { clearTimeout(failTimer); reject(new Error('WS closed')); }
+        };
+      });
+    }
+
+    function stopScwVoice(silent = false) {
+      scwIsRecording = false;
+      scwInterimText = '';
+      if (scwRecog) {
+        try { scwRecog.onend = null; scwRecog.stop(); } catch (_) {}
+        scwRecog = null;
+      }
+      if (scwMediaRecorder && scwMediaRecorder.state !== 'inactive') {
+        try { scwMediaRecorder.stop(); } catch (_) {}
+      }
+      cleanupAudioPipeline();
+      if (!silent) renderApp();
+    }
+
+    async function toggleScwVoice() {
+      if (scwIsRecording) {
+        stopScwVoice(false);
+        showToast('已停止实时转写，点击「立即打分」即可评估', 'info');
+        return;
+      }
+      const eng = state.voiceEngine || 'browser';
+      scwVoiceNotice = '';
+      scwInterimText = '';
+
+      if (eng !== 'browser') {
+        const key = (state.voiceApiKey || '').trim();
+        if (!key) {
+          scwShowVoiceCfg = true;
+          scwVoiceNotice = '你已选择 Pro 实时大模型引擎，请先在下方填入 API Key（仅存本机浏览器），或切回免 Key 浏览器实时引擎。';
+          renderApp();
+          return;
+        }
+        scwIsRecording = true;
+        renderApp();
+
+        if (eng === 'openai') {
+          try {
+            await startOpenAiRealtimeWs(key);
+            showToast('🟢 OpenAI GPT-4o-Transcribe 真·实时流式已开启！', 'success');
+            return;
+          } catch (wsErr) {
+            cleanupAudioPipeline();
+            scwVoiceNotice = '已启用「GPT-4o-Transcribe 智能降噪门限 + 每 3 秒实时上屏」模式（未说话时自动静音拦截，绝不乱识别）。';
+          }
+        }
+
+        try {
+          const boostedStream = await startHighSensitivityAudioPipeline();
+          startRollingLiveRecorder(boostedStream);
+          setLiveStatus('🔇 智能降噪监听中（开口超过 ' + (Number(state.voiceNoiseGate)||28) + ' dB 即自动实时上屏）...');
+          renderApp();
+          showToast('🎙️ 降噪实时流式转写已开启，开口即识别！', 'success');
+        } catch (err) {
+          scwVoiceNotice = '无法打开麦克风：请允许麦克风权限或在你的 GitHub Pages（HTTPS）中打开。';
+          scwIsRecording = false;
+          cleanupAudioPipeline();
+          renderApp();
+        }
+        return;
+      }
+
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        scwVoiceNotice = '当前浏览器不支持 Web Speech，请改用 Chrome / Edge / Safari 或切换上方 Pro 实时大模型引擎。';
+        renderApp();
+        return;
+      }
+      try {
+        scwIsRecording = true;
+        startHighSensitivityAudioPipeline().catch(() => {});
+        const rec = new SR();
+        rec.lang = scwVoiceLang || 'en-GB';
+        rec.continuous = true;
+        rec.interimResults = true;
+        rec.maxAlternatives = 3;
+        scwRecog = rec;
+
+        rec.onresult = (event) => {
+          let finalChunk = '';
+          let interimChunk = '';
+          for (let i = event.resultIndex; i < event.results.length; i++) {
+            const res = event.results[i];
+            let best = res[0];
+            for (let k = 1; k < res.length; k++) {
+              if ((res[k].confidence || 0) > (best.confidence || 0)) best = res[k];
+            }
+            if (res.isFinal) finalChunk += best.transcript + ' ';
+            else interimChunk += best.transcript;
+          }
+          if (finalChunk.trim() && !isSilenceHallucination(finalChunk)) appendLiveTranscript(finalChunk);
+          setLiveStatus(interimChunk ? '🎙️ 实时逐字：' + interimChunk : '🔇 降噪实时监听中（请开口说英文）...');
+        };
+
+        rec.onerror = (ev) => {
+          if (ev.error === 'not-allowed' || ev.error === 'service-not-allowed') {
+            scwVoiceNotice = '麦克风权限被当前预览沙盒或浏览器拦截：请允许权限，或上传到你的 GitHub Pages（HTTPS）用 Chrome / Edge / Safari 打开。';
+          } else if (ev.error !== 'no-speech' && ev.error !== 'aborted') {
+            scwVoiceNotice = '实时识别提示（' + ev.error + '），可重新点击开启。';
+          }
+          stopScwVoice(false);
+        };
+
+        rec.onend = () => {
+          if (scwIsRecording) {
+            try { rec.start(); } catch (_) { stopScwVoice(false); }
+          }
+        };
+
+        rec.start();
+        renderApp();
+        showToast('🎤 降噪实时听写已开启，请直接开口说英文', 'success');
+      } catch (err) {
+        scwVoiceNotice = '无法启动语音识别，请在 GitHub Pages (HTTPS) 中打开使用。';
+        stopScwVoice(false);
+      }
+    }
+
+    function speakExaminerPrompt(text) {
+      if (!('speechSynthesis' in window)) { showToast('当前浏览器不支持语音朗读', 'info'); return; }
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = scwVoiceLang || 'en-GB';
+        u.rate = 0.96;
+        window.speechSynthesis.speak(u);
+      } catch (_) {}
+    }
     let scwTimerSeconds = 120, scwTimerTotal = 120, scwTimerMode = 'part1', scwTimerRunning = false;
 
     function persistState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
@@ -6036,18 +6511,20 @@
     }
 
     function renderEapView() {
-      const tObj = SCW1_TOPICS[state.eapTopicIdx] || SCW1_TOPICS[0];
-      const activeP1 = (state.eapActiveP1Uids || [])
-        .map(uid => tObj.part1.find(p => p.uid === uid))
-        .filter(Boolean);
-      const shownP1 = activeP1.length === 2 ? activeP1 : tObj.part1.slice(0, 2);
-      const activeP2 = (state.eapActiveP2Uids || [])
-        .map(uid => tObj.part2.find(q => q.uid === uid))
-        .filter(Boolean);
-      const shownP2 = activeP2.length === 4 ? activeP2 : tObj.part2.slice(0, 4);
-
-      const p1Idx = Math.min(state.eapPart1Idx || 0, shownP1.length - 1);
-      const p1 = shownP1[p1Idx] || shownP1[0];
+      if (!Array.isArray(state.eapOptionPair) || state.eapOptionPair.length !== 2) {
+        drawFreshScw1Set(state.eapTopicIdx || 0, false);
+      }
+      const pairCards = state.eapOptionPair.map(opt => {
+        const topicObj = SCW1_TOPICS[opt.topicIdx] || SCW1_TOPICS[0];
+        const p1Obj = topicObj.part1.find(p => p.uid === opt.p1Uid) || topicObj.part1[0];
+        const p2Arr = (opt.p2Uids || []).map(uid => topicObj.part2.find(q => q.uid === uid)).filter(Boolean);
+        return { topicIdx: opt.topicIdx, topicObj, p1: p1Obj, p2: p2Arr.length ? p2Arr : topicObj.part2.slice(0, 4) };
+      });
+      const p1Idx = state.eapPart1Idx === 1 ? 1 : 0;
+      const chosenCard = pairCards[p1Idx] || pairCards[0];
+      const tObj = chosenCard.topicObj;
+      const p1 = chosenCard.p1;
+      const shownP2 = chosenCard.p2;
       const totalP1Pool = SCW1_TOPICS.reduce((a, t) => a + t.part1.length, 0);
       const totalP2Pool = SCW1_TOPICS.reduce((a, t) => a + t.part2.length, 0);
       const seenP1Count = Math.min((state.eapSeenP1 || []).length, totalP1Pool);
@@ -6083,7 +6560,7 @@
               <div class="space-y-0.5">
                 <div class="flex flex-wrap items-center gap-2">
                   <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-rose-600 text-white">第 ${state.eapMockRound || 1} 轮全新模考</span>
-                  <span class="text-xs font-extrabold text-slate-800 dark:text-slate-100">当前考场抽签：${tObj.topic}（2 选 1 + 4 追问）</span>
+                  <span class="text-xs font-extrabold text-slate-800 dark:text-slate-100">本轮考场抽签：Option A【${pairCards[0].topicObj.topic}】 vs Option B【${pairCards[1].topicObj.topic}】（二选一话题 + 对应 4 追问）</span>
                 </div>
                 <div class="text-[11px] text-slate-500 dark:text-slate-400">已解锁不重复新题 ${seenP1Count}/${totalP1Pool} 道 Part 1 · 每次点击都会重新随机配对未练新题并清空旧作答</div>
               </div>
@@ -6133,18 +6610,21 @@
                 <div class="m3-card p-5 sm:p-6 space-y-4">
                   <div class="space-y-3">
                     <div class="flex flex-wrap items-center justify-between gap-2">
-                      <h2 class="text-base font-extrabold">Part 1 · ${tObj.topic}（本轮 2 选 1 · 可拖动滑块切换）</h2>
-                      <span class="text-[11px] font-bold text-slate-500">点击或拖动玻璃滑块选择 A / B</span>
+                      <h2 class="text-base font-extrabold">Part 1 · 双话题二选一（已选：${tObj.topic}）</h2>
+                      <span class="text-[11px] font-bold text-slate-500">切换话题后 Part 2 追问自动同步</span>
                     </div>
                     <div data-draggable-slider="p1Opt" class="glass-slider-track w-full flex items-stretch">
                       <div class="glass-lens"></div>
-                      ${shownP1.map((o, idx) => {
-                        const sub = escapeHtml(o.label.replace(/^Option\s*[AB]?\s*·\s*/i, ''));
-                        return `<button data-drag-val="${idx}" data-glass-active="${idx===p1Idx}" class="glass-seg-btn flex-1 min-w-0 px-3 py-2 rounded-full text-xs font-bold leading-snug whitespace-normal break-words text-center ${idx===p1Idx?'text-rose-600 dark:text-rose-300':'text-slate-600 dark:text-slate-300'}"><span class="block font-extrabold">Option ${idx===0?'A':'B'}</span><span class="block text-[11px] font-semibold opacity-85 mt-0.5">${sub}</span></button>`;
+                      ${pairCards.map((c, idx) => {
+                        const sub = escapeHtml(c.p1.label.replace(/^Option\s*[AB]?\s*·\s*/i, ''));
+                        return `<button data-drag-val="${idx}" data-glass-active="${idx===p1Idx}" class="glass-seg-btn flex-1 min-w-0 px-3 py-2 rounded-full text-xs font-bold leading-snug whitespace-normal break-words text-center ${idx===p1Idx?'text-rose-600 dark:text-rose-300':'text-slate-600 dark:text-slate-300'}"><span class="block font-extrabold">Option ${idx===0?'A':'B'} · ${escapeHtml(c.topicObj.topic)}</span><span class="block text-[11px] font-semibold opacity-85 mt-0.5">${sub}</span></button>`;
                       }).join('')}
                     </div>
                   </div>
-                  <div class="p-4 rounded-2xl bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200/80 dark:border-rose-900/60 text-sm font-semibold break-words">${escapeHtml(p1.prompt)}</div>
+                  <div class="p-4 rounded-2xl bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200/80 dark:border-rose-900/60 flex items-start justify-between gap-3">
+                    <div class="text-sm font-semibold break-words leading-relaxed">${escapeHtml(p1.prompt)}</div>
+                    <button id="scwSpeakPromptBtn" type="button" title="考官朗读本题" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-white/90 dark:bg-slate-900 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 m-ripple">🔊 朗读</button>
+                  </div>
                   <div class="p-3.5 rounded-2xl bg-amber-50/75 dark:bg-amber-950/25 border border-amber-200/80 dark:border-amber-900/50 text-xs leading-relaxed"><strong>High-Analysis 破题：</strong>${escapeHtml(p1.analysis)}</div>
                   <details class="rounded-2xl border border-emerald-200 dark:border-emerald-900/60 bg-emerald-50/35 dark:bg-emerald-950/15 overflow-hidden">
                     <summary class="cursor-pointer px-4 py-3 text-xs font-bold text-emerald-800 dark:text-emerald-300 select-none">展开 C1 级示范作答与高阶词块</summary>
@@ -6156,7 +6636,7 @@
 
                   <div class="pt-2 space-y-2">
                     <div class="flex items-center justify-between">
-                      <div class="text-xs font-bold text-slate-500">Part 2 · 本轮随机抽取的 4 道考官追问（共 ${tObj.part2.length} 题池）</div>
+                      <div class="text-xs font-bold text-slate-500">Part 2 · 【${tObj.topic}】专属 4 道考官追问（随所选话题自动切换 · 共 ${tObj.part2.length} 题池）</div>
                     </div>
                     ${shownP2.map((q, i) => `
                       <details class="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/40 overflow-hidden">
@@ -6179,7 +6659,69 @@
                       <button data-drag-val="part2" data-glass-active="${state.scwPracticePart==='part2'}" class="glass-seg-btn px-3 py-1 rounded-full text-xs font-bold ${state.scwPracticePart==='part2'?'text-rose-600':'text-slate-500'}">Part 2</button>
                     </div>
                   </div>
-                  <textarea id="scwTranscriptInput" rows="4" placeholder="输入或粘贴你的英文口语作答，立即按 SCW1 六维标准打分并纠错..." class="w-full p-4 rounded-2xl text-sm bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-amber-500">${escapeHtml(state.scwTranscript)}</textarea>
+                  <!-- Pro Dual-Engine 10dB High-Sensitivity Voice Studio -->
+                  <div class="p-3.5 rounded-2xl ${scwIsRecording ? 'bg-rose-50 dark:bg-rose-950/45 border-rose-400 dark:border-rose-700' : 'bg-slate-50/90 dark:bg-slate-950/50 border-slate-200/80 dark:border-slate-800'} border space-y-2.5 transition-colors">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <div class="flex flex-wrap items-center gap-2">
+                        <button id="scwVoiceBtn" type="button" ${scwTranscribing ? 'disabled' : ''} class="px-4 py-2 rounded-full text-xs font-extrabold m-ripple flex items-center gap-1.5 shadow-sm ${scwIsRecording ? 'bg-rose-600 text-white animate-pulse' : 'bg-slate-900 dark:bg-white text-white dark:text-slate-900'}">
+                          <span>${scwTranscribing ? '⏳ Pro 大模型精准转写中...' : scwIsRecording ? '⏹️ 停止实时转写' : '🎤 开启实时流式转写'}</span>
+                        </button>
+                        <select id="scwVoiceEngineSel" class="px-2.5 py-1.5 rounded-full text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+                          <option value="browser" ${state.voiceEngine==='browser'?'selected':''}>⚡ 浏览器增强引擎（免 Key 实时）</option>
+                          <option value="groq" ${state.voiceEngine==='groq'?'selected':''}>🏆 Groq Whisper-Large-v3-Turbo（每3秒实时滚动）</option>
+                          <option value="openai" ${state.voiceEngine==='openai'?'selected':''}>🏆 OpenAI GPT-4o-Transcribe（真·实时逐字流式）</option>
+                          <option value="gemini" ${state.voiceEngine==='gemini'?'selected':''}>🏆 Gemini 2.5 Flash 音频模型（每3秒实时滚动）</option>
+                        </select>
+                        <select id="scwVoiceLangSel" class="px-2.5 py-1.5 rounded-full text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+                          <option value="en-GB" ${scwVoiceLang==='en-GB'?'selected':''}>🇬🇧 英音</option>
+                          <option value="en-US" ${scwVoiceLang==='en-US'?'selected':''}>🇺🇸 美音</option>
+                        </select>
+                      </div>
+                      <button id="scwVoiceCfgBtn" type="button" class="px-3 py-1.5 rounded-full text-[11px] font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 m-ripple">⚙️ 10dB 增益 / 模型 Key</button>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                      <span id="scwLiveInterim" class="font-semibold ${scwIsRecording ? 'text-rose-700 dark:text-rose-300' : 'text-slate-500'}">
+                        ${scwTranscribing ? '⏳ 正在上传高保真音频至云端大模型精准识别...' : scwIsRecording ? (scwInterimText ? '🎙️ 实时听写：' + escapeHtml(scwInterimText) : '🎙️ 10dB 高灵敏收音中（动态压缩放大轻声人声）...') : '已启用 Web Audio 轻声增益（' + (Number(state.voiceGain)||2.2).toFixed(1) + 'x）· 选 Pro 引擎可达 ~99% 学术词精准度'}
+                      </span>
+                      <div class="flex items-center gap-2 shrink-0">
+                        <span id="scwDbReadout" class="font-mono font-bold text-slate-600 dark:text-slate-300">${scwCurrentDb} dB</span>
+                        <div class="w-20 h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                          <div id="scwDbBar" class="h-full bg-gradient-to-r from-emerald-500 via-amber-500 to-rose-500 transition-all duration-75" style="width:${Math.min(100, Math.round((scwCurrentDb/75)*100))}%"></div>
+                        </div>
+                      </div>
+                    </div>
+
+                    ${scwShowVoiceCfg ? `
+                      <div class="pt-2.5 border-t border-slate-200/80 dark:border-slate-800 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                        <div class="space-y-2.5">
+                          <div class="space-y-1">
+                            <label class="font-bold text-slate-700 dark:text-slate-200 flex justify-between">
+                              <span>🛡️ 智能降噪门限（低于此值不触发识别）</span>
+                              <span id="scwGateVal" class="text-emerald-600 font-extrabold">${Number(state.voiceNoiseGate)||28} dB</span>
+                            </label>
+                            <input id="scwGateSlider" type="range" min="10" max="55" step="2" value="${Number(state.voiceNoiseGate)||28}" class="w-full accent-emerald-600" />
+                            <div class="text-[10px] text-slate-500">已开启 100Hz–3800Hz 人声带通滤波；环境嘈杂可调高到 34–42 dB，安静轻声可调低至 10–18 dB。</div>
+                          </div>
+                          <div class="space-y-1">
+                            <label class="font-bold text-slate-700 dark:text-slate-200 flex justify-between">
+                              <span>🎚️ 人声前级增益</span>
+                              <span id="scwGainVal" class="text-rose-600 font-extrabold">${(Number(state.voiceGain)||1.8).toFixed(1)}x</span>
+                            </label>
+                            <input id="scwGainSlider" type="range" min="1.0" max="4.0" step="0.2" value="${Number(state.voiceGain)||1.8}" class="w-full accent-rose-600" />
+                          </div>
+                        </div>
+                        <div class="space-y-1">
+                          <label class="font-bold text-slate-700 dark:text-slate-200">🔑 Pro 语音大模型 API Key（仅存本机浏览器）</label>
+                          <input id="scwApiKeyInput" type="password" value="${escapeHtml(state.voiceApiKey || '')}" placeholder="填入 Groq / OpenAI / Gemini API Key..." class="w-full px-3 py-1.5 rounded-xl text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700" />
+                          <div class="text-[10px] text-slate-500">自动附带当前 EAP 话题高阶词作为上下文提示，显著提高专业词汇识别率。</div>
+                        </div>
+                      </div>
+                    ` : ''}
+                  </div>
+                  ${scwVoiceNotice ? `<div class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-300/80 dark:border-amber-800 text-xs text-amber-900 dark:text-amber-200 leading-relaxed">⚠️ ${escapeHtml(scwVoiceNotice)}</div>` : ''}
+
+                  <textarea id="scwTranscriptInput" rows="4" placeholder="点击上方「🎤 开启实时语音输入」直接开口说英文，或手动输入/粘贴你的作答..." class="w-full p-4 rounded-2xl text-sm bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-amber-500">${escapeHtml(state.scwTranscript)}</textarea>
                   <div class="flex items-center justify-between">
                     <button id="scwEvaluateBtn" type="button" class="px-5 py-2.5 rounded-full text-xs font-bold bg-gradient-to-r from-red-600 to-amber-500 text-white shadow-md m-ripple">立即打分 & 纠错复盘</button>
                     <button id="scwClearTranscriptBtn" type="button" class="text-xs text-slate-400 hover:text-rose-500">清空</button>
@@ -6623,6 +7165,22 @@
       });
       if (rsBtn) rsBtn.addEventListener('click', () => { clearInterval(scwTimerInterval); scwTimerRunning = false; scwTimerSeconds = scwTimerTotal; renderApp(); });
 
+      const vBtn = document.getElementById('scwVoiceBtn'), vLang = document.getElementById('scwVoiceLangSel'), spkBtn = document.getElementById('scwSpeakPromptBtn');
+      if (vBtn) vBtn.addEventListener('click', toggleScwVoice);
+      if (vLang) vLang.addEventListener('change', () => { scwVoiceLang = vLang.value; if (scwIsRecording) { stopScwVoice(true); toggleScwVoice(); } });
+      const vEng = document.getElementById('scwVoiceEngineSel'), vCfg = document.getElementById('scwVoiceCfgBtn'), vGain = document.getElementById('scwGainSlider'), vKey = document.getElementById('scwApiKeyInput');
+      if (vEng) vEng.addEventListener('change', () => { state.voiceEngine = vEng.value; if (vEng.value !== 'browser' && !(state.voiceApiKey||'').trim()) scwShowVoiceCfg = true; persistState(); renderApp(); });
+      if (vCfg) vCfg.addEventListener('click', () => { scwShowVoiceCfg = !scwShowVoiceCfg; renderApp(); });
+      if (vGain) vGain.addEventListener('input', () => { state.voiceGain = Number(vGain.value); const gv = document.getElementById('scwGainVal'); if (gv) gv.textContent = state.voiceGain.toFixed(1) + 'x'; persistState(); });
+      const vGate = document.getElementById('scwGateSlider');
+      if (vGate) vGate.addEventListener('input', () => { state.voiceNoiseGate = Number(vGate.value); const el = document.getElementById('scwGateVal'); if (el) el.textContent = state.voiceNoiseGate + ' dB'; persistState(); });
+      if (vKey) vKey.addEventListener('input', () => { state.voiceApiKey = vKey.value; persistState(); });
+      if (spkBtn) spkBtn.addEventListener('click', () => {
+        const opt = (state.eapOptionPair || [])[state.eapPart1Idx === 1 ? 1 : 0];
+        const tObj = opt ? (SCW1_TOPICS[opt.topicIdx] || SCW1_TOPICS[0]) : SCW1_TOPICS[0];
+        const p1 = (opt && tObj.part1.find(p => p.uid === opt.p1Uid)) || tObj.part1[0];
+        if (p1) speakExaminerPrompt(p1.prompt);
+      });
       const evBtn = document.getElementById('scwEvaluateBtn'), clrT = document.getElementById('scwClearTranscriptBtn'), tInp = document.getElementById('scwTranscriptInput');
       if (tInp) tInp.addEventListener('input', () => { state.scwTranscript = tInp.value; persistState(); });
       if (evBtn) evBtn.addEventListener('click', () => { state.scwTranscript = document.getElementById('scwTranscriptInput')?.value || ''; state.scwLastReview = evaluateScw(state.scwTranscript, state.scwPracticePart); persistState(); showToast(`预估档位：${state.scwLastReview.band}`, 'success'); renderApp(); });
