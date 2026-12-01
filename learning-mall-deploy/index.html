@@ -645,9 +645,252 @@
       }
     }
 
+  
+    /* =====================================================================
+       INDEPENDENT THEME 3: F1: THE MOVIE (APXGP · RACE TELEMETRY MODE)
+       Multi-stop Carbon × Racing Red × APXGP Championship Gold × Telemetry Cyan
+       ===================================================================== */
+    body.f1-theme {
+      --bg-canvas: #07080d;
+      --surface-1: #10131c;
+      --accent: #e10600;
+      --accent-2: #f5b82e;
+      --accent-glow: rgba(225, 6, 0, 0.42);
+      --border-subtle: rgba(245, 184, 46, 0.2);
+      color: #f8fafc !important;
+      background:
+        radial-gradient(ellipse 80% 50% at 15% 0%, rgba(225, 6, 0, 0.22), transparent 55%),
+        radial-gradient(ellipse 70% 45% at 88% 8%, rgba(245, 184, 46, 0.18), transparent 55%),
+        radial-gradient(ellipse 65% 40% at 50% 100%, rgba(0, 210, 190, 0.12), transparent 60%),
+        repeating-linear-gradient(135deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 2px, transparent 2px, transparent 8px),
+        linear-gradient(145deg, #06070b 0%, #0d1018 42%, #140d11 74%, #08090f 100%) !important;
+      background-attachment: fixed !important;
+    }
+
+    /* Hide Christmas visuals completely in F1 Mode; keep them 100% intact for Xmas Mode */
+    body.f1-theme #snowCanvas,
+    body.f1-theme .fairy-lights-bar,
+    body.f1-theme #xmasCornerBadge,
+    body.f1-theme #snowmanBtn,
+    body.f1-theme .xmas-only {
+      display: none !important;
+    }
+
+    /* Animated Top DRS Racing Gradient Strip */
+    @keyframes f1DrsSweep {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+    .f1-top-strip {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      z-index: 60;
+      background: linear-gradient(90deg, #e10600, #ff6b00, #f5b82e, #00d2be, #e10600);
+      background-size: 200% 100%;
+      animation: f1DrsSweep 2.6s linear infinite;
+      box-shadow: 0 0 14px rgba(225, 6, 0, 0.65);
+      pointer-events: none;
+    }
+    body.f1-theme .f1-top-strip { display: block; }
+
+    /* Aurora Orbs -> Night-Race Floodlight Glow */
+    body.f1-theme .orb-1 {
+      background: radial-gradient(circle, rgba(225, 6, 0, 0.52), transparent 68%) !important;
+      opacity: 0.34 !important;
+    }
+    body.f1-theme .orb-2 {
+      background: radial-gradient(circle, rgba(245, 184, 46, 0.44), transparent 68%) !important;
+      opacity: 0.28 !important;
+    }
+    body.f1-theme .orb-3 {
+      background: radial-gradient(circle, rgba(0, 210, 190, 0.32), transparent 70%) !important;
+      opacity: 0.22 !important;
+    }
+
+    /* Navbar & Dynamic Island -> Carbon Pit-Wall Glass */
+    body.f1-theme header,
+    body.f1-theme .glass-nav {
+      background: linear-gradient(90deg, rgba(11, 13, 20, 0.88) 0%, rgba(20, 14, 18, 0.88) 52%, rgba(12, 14, 21, 0.9) 100%) !important;
+      border-color: rgba(245, 184, 46, 0.22) !important;
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(245, 184, 46, 0.18) !important;
+    }
+    body.f1-theme #dynamicIsland {
+      background: linear-gradient(90deg, #161822 0%, #2a0d12 55%, #1a1510 100%) !important;
+      border: 1px solid rgba(245, 184, 46, 0.45) !important;
+      box-shadow: 0 0 18px -4px rgba(225, 6, 0, 0.55) !important;
+    }
+
+    /* Aggressive Multi-Stop Racing Hero Gradients with Diagonal Carbon Stripes */
+    body.f1-theme .hero-m26 {
+      background:
+        repeating-linear-gradient(-55deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 6px, transparent 6px, transparent 16px),
+        linear-gradient(122deg, #0b0d14 0%, #2a0a10 34%, #c8102e 70%, #f5b82e 100%) !important;
+      border: 1px solid rgba(245, 184, 46, 0.42) !important;
+      box-shadow: 0 22px 48px -14px rgba(225, 6, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+    }
+    body.f1-theme .hero-m28 {
+      background:
+        repeating-linear-gradient(-55deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 6px, transparent 6px, transparent 16px),
+        linear-gradient(122deg, #0a0c15 0%, #230f33 36%, #9333ea 70%, #f5b82e 100%) !important;
+      border: 1px solid rgba(245, 184, 46, 0.38) !important;
+    }
+    body.f1-theme .hero-eap {
+      background:
+        repeating-linear-gradient(-55deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 6px, transparent 6px, transparent 16px),
+        linear-gradient(122deg, #0b090e 0%, #4a0814 34%, #e10600 72%, #ff7a00 100%) !important;
+      border: 1px solid rgba(255, 122, 0, 0.42) !important;
+    }
+    body.f1-theme .hero-prac {
+      background:
+        repeating-linear-gradient(-55deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 6px, transparent 6px, transparent 16px),
+        linear-gradient(122deg, #070e12 0%, #064e3b 36%, #00b8a9 72%, #f5b82e 100%) !important;
+      border: 1px solid rgba(0, 210, 190, 0.42) !important;
+    }
+    body.f1-theme .hero-lib {
+      background:
+        repeating-linear-gradient(-55deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 6px, transparent 6px, transparent 16px),
+        linear-gradient(122deg, #0c0b0e 0%, #291c0d 38%, #b45309 74%, #f5b82e 100%) !important;
+      border: 1px solid rgba(245, 184, 46, 0.45) !important;
+    }
+
+    /* High-Contrast Carbon-Glass Cards & Telemetry Surfaces */
+    body.f1-theme .glass-card,
+    body.f1-theme .m3-card {
+      background: linear-gradient(155deg, rgba(18, 21, 31, 0.92) 0%, rgba(11, 13, 20, 0.95) 100%) !important;
+      border: 1px solid rgba(245, 184, 46, 0.18) !important;
+      box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+      color: #f1f5f9 !important;
+    }
+    body.f1-theme .xmas-inner-box,
+    body.f1-theme .glass-card .bg-slate-50\/70,
+    body.f1-theme .glass-card .bg-white\/85,
+    body.f1-theme .glass-card .bg-white\/80,
+    body.f1-theme .glass-card .bg-white {
+      background: linear-gradient(145deg, rgba(24, 28, 41, 0.9) 0%, rgba(15, 18, 27, 0.94) 100%) !important;
+      border-color: rgba(148, 163, 184, 0.18) !important;
+      color: #f1f5f9 !important;
+    }
+    body.f1-theme .xmas-inner-box:hover {
+      border-color: rgba(245, 184, 46, 0.48) !important;
+      box-shadow: 0 10px 28px -10px rgba(225, 6, 0, 0.28) !important;
+    }
+
+    /* Ensure crisp readable typography on dark carbon surfaces */
+    body.f1-theme .text-slate-900,
+    body.f1-theme .text-slate-800 { color: #f8fafc !important; }
+    body.f1-theme .text-slate-700,
+    body.f1-theme .text-slate-600 { color: #cbd5e1 !important; }
+    body.f1-theme .text-slate-500 { color: #94a3b8 !important; }
+    body.f1-theme .bg-slate-100,
+    body.f1-theme .bg-slate-100\/90,
+    body.f1-theme .bg-slate-50 { background-color: rgba(30, 35, 50, 0.85) !important; color: #e2e8f0 !important; }
+    body.f1-theme .border-slate-200,
+    body.f1-theme .border-slate-200\/80,
+    body.f1-theme .border-slate-100 { border-color: rgba(148, 163, 184, 0.18) !important; }
+    body.f1-theme input,
+    body.f1-theme textarea,
+    body.f1-theme select {
+      background-color: rgba(15, 18, 28, 0.95) !important;
+      color: #f8fafc !important;
+      border-color: rgba(245, 184, 46, 0.25) !important;
+    }
+
+    /* Aggressive F1 Liquid Glass Sliders (Carbon Track + Molten Red-Gold Lens) */
+    body.f1-theme .glass-slider-track {
+      background: rgba(7, 9, 14, 0.78) !important;
+      border: 1px solid rgba(245, 184, 46, 0.24) !important;
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.72) !important;
+    }
+    body.f1-theme .glass-lens {
+      background: linear-gradient(135deg, rgba(225, 6, 0, 0.94) 0%, rgba(245, 130, 11, 0.92) 60%, rgba(245, 184, 46, 0.95) 100%) !important;
+      border: 1px solid rgba(254, 240, 138, 0.75) !important;
+      box-shadow: 0 6px 20px -4px rgba(225, 6, 0, 0.65), inset 0 1px 1px rgba(255, 255, 255, 0.45) !important;
+    }
+    body.f1-theme .glass-seg-btn[data-glass-active="true"] {
+      color: #ffffff !important;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.45);
+    }
+    body.f1-theme .glass-seg-btn[data-glass-active="false"] {
+      color: #cbd5e1 !important;
+    }
+
+    /* F1 Pit-Wall Floating Telemetry HUD (Bottom-Left, Exclusive to F1 Mode) */
+    .f1-pit-hud {
+      display: none;
+      position: fixed;
+      bottom: 16px;
+      left: 16px;
+      z-index: 46;
+      background: linear-gradient(135deg, rgba(12, 14, 22, 0.94) 0%, rgba(30, 12, 16, 0.94) 55%, rgba(22, 18, 12, 0.94) 100%);
+      border: 1px solid rgba(245, 184, 46, 0.45);
+      box-shadow: 0 16px 38px -8px rgba(0, 0, 0, 0.75), 0 0 22px -6px rgba(225, 6, 0, 0.5);
+      backdrop-filter: blur(20px) saturate(200%);
+      -webkit-backdrop-filter: blur(20px) saturate(200%);
+    }
+    body.f1-theme .f1-pit-hud { display: flex; }
+
+    .f1-light-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 9999px;
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.22);
+      transition: all 140ms ease;
+    }
+    .f1-light-dot.is-red {
+      background: #ff1e00;
+      border-color: #fca5a5;
+      box-shadow: 0 0 10px #ff1e00, 0 0 18px rgba(255,30,0,0.75);
+    }
+    .f1-light-dot.is-green {
+      background: #00e676;
+      border-color: #a7f3d0;
+      box-shadow: 0 0 10px #00e676, 0 0 18px rgba(0,230,118,0.75);
+    }
+
+    /* Keep white CTA buttons crisp inside F1 Hero */
+    body.f1-theme .hero-festive-shell button.bg-white {
+      background: linear-gradient(135deg, #ffffff 0%, #fef3c7 100%) !important;
+      color: #090b10 !important;
+      box-shadow: 0 8px 24px -6px rgba(245, 184, 46, 0.55) !important;
+    }
+
   </style>
 </head>
 <body data-page="dashboard" class="xmas text-slate-900 dark:text-slate-100 font-sans antialiased min-h-screen transition-colors duration-300">
+  <!-- F1: The Movie Top DRS Racing Strip (Exclusive to F1 Theme) -->
+  <div class="f1-top-strip" aria-hidden="true"></div>
+
+  <!-- F1: The Movie Pit-Wall Qualifying Sprint HUD (Exclusive to F1 Theme) -->
+  <div id="f1PitHud" class="f1-pit-hud rounded-2xl px-3.5 py-2.5 items-center gap-3 text-white select-none">
+    <div class="flex flex-col gap-1">
+      <div class="flex items-center gap-1.5">
+        <span class="text-[10px] font-black tracking-widest uppercase bg-gradient-to-r from-red-500 via-amber-400 to-amber-300 bg-clip-text text-transparent">APXGP #7</span>
+        <span id="f1HudStatus" class="text-[10px] font-extrabold text-amber-300/90">PIT LANE</span>
+      </div>
+      <div id="f1LightsRow" class="flex items-center gap-1">
+        <span class="f1-light-dot" data-f1-light="0"></span>
+        <span class="f1-light-dot" data-f1-light="1"></span>
+        <span class="f1-light-dot" data-f1-light="2"></span>
+        <span class="f1-light-dot" data-f1-light="3"></span>
+        <span class="f1-light-dot" data-f1-light="4"></span>
+      </div>
+    </div>
+    <div class="h-7 w-px bg-amber-400/25"></div>
+    <div class="min-w-[68px]">
+      <div class="text-[9px] font-bold uppercase tracking-wider text-slate-400">25m 冲刺圈 · <span id="f1LapCount">L0</span></div>
+      <div id="f1SprintTime" class="text-base font-black tabular-nums tracking-tight text-white leading-tight">25:00</div>
+    </div>
+    <div class="flex items-center gap-1.5">
+      <button id="f1LaunchBtn" type="button" class="px-3 py-1.5 rounded-full text-[11px] font-black bg-gradient-to-r from-red-600 via-orange-500 to-amber-400 text-slate-950 shadow-md hover:scale-105 transition-transform m-ripple">⚡ 发车</button>
+      <button id="f1ResetLapBtn" type="button" title="重置本圈" class="w-7 h-7 rounded-full bg-white/10 border border-white/15 text-xs font-bold hover:bg-white/20 flex items-center justify-center">↺</button>
+    </div>
+  </div>
+
 
   <!-- Ambient Aurora & Gentle Christmas Snowfall Canvas -->
   <div class="aurora-layer" aria-hidden="true">
@@ -778,6 +1021,9 @@
         <button id="xmasToggleBtn" type="button" class="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-bold border transition m-ripple" title="切换圣诞限定版 / 经典版">
           <span id="xmasToggleLabel">🎄 圣诞限定</span>
         </button>
+        <button id="f1ToggleBtn" type="button" class="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-extrabold border transition m-ripple" title="切换 Apple F1: The Movie 极速竞赛主题（独立主题）">
+          <span id="f1ToggleLabel">🏎️ F1 极速</span>
+        </button>
         <button id="exportBackupBtn" type="button" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs font-semibold bg-white/80 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700 m-ripple">
           <i data-lucide="download" class="w-3.5 h-3.5"></i>
           <span class="hidden md:inline">备份</span>
@@ -841,7 +1087,7 @@
           <div>
             <label class="block text-xs font-semibold mb-1.5">科目</label>
             <select id="ddlCourseInput" class="w-full px-3 py-2.5 rounded-2xl text-sm border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950">
-              <option value="MTH026">MTH026</option><option value="MTH028">MTH028</option><option value="EAP045">EAP045</option><option value="FIN001">FIN001</option><option value="CCT001">CCT001</option><option value="CCT011">CCT011</option><option value="CCT011">CCT011</option>
+              <option value="MTH026">MTH026</option><option value="MTH028">MTH028</option><option value="EAP045">EAP045</option><option value="FIN001">FIN001</option><option value="MTH066">MTH066</option><option value="CCT007">CCT007</option><option value="CCT001">CCT001</option><option value="CCT011">CCT011</option><option value="Turnitin">Turnitin</option><option value="CCT011">CCT011</option>
             </select>
           </div>
         </div>
@@ -867,6 +1113,39 @@
     let activeDdlFilter = 'all';
     const PRESET_DEADLINES = [
   {
+    "id": "risk-mth066-peer1",
+    "category": "upcoming",
+    "course": "MTH066",
+    "title": "Peer Assessment No.1（逾期未交 · 占 11.67%）",
+    "date": "2026-10-18 23:59",
+    "iso": "2026-10-18T23:59:00+08:00",
+    "venue": "Core 线上",
+    "weight": "占 11.67% · 迟交不收",
+    "rules": "已逾期 43 天、不能修改、迟交不收（不交计 0 分）。Peer Assessment No.2 已按时提交无碍。"
+  },
+  {
+    "id": "risk-mth028-wa45",
+    "category": "upcoming",
+    "course": "MTH028",
+    "title": "Weekly Assignment 4 & 5（异常 0/10 风险）",
+    "date": "2026-11-01 23:59",
+    "iso": "2026-11-01T23:59:00+08:00",
+    "venue": "Core 线上",
+    "weight": "反馈: Incorrect assignment",
+    "rules": "虽显示 Done 但均判 0/10（反馈写交错作业）；其余 7 次为 10/10/9/10/8/10/10，当前总分 77/99，建议核实能否申诉补救。"
+  },
+  {
+    "id": "risk-cct001-q2",
+    "category": "upcoming",
+    "course": "CCT001",
+    "title": "“2班”小测（16:22–18:00 窗口已过）",
+    "date": "2026-11-30 18:00",
+    "iso": "2026-11-30T18:00:00+08:00",
+    "venue": "Core 线上",
+    "weight": "已过窗口 · To do",
+    "rules": "11月30日 16:22–18:00 时间窗口已过但仍挂 To do，请确认是否已补测或联系任课老师。"
+  },
+  {
     "id": "exam-scw1",
     "category": "exam",
     "course": "EAP045",
@@ -874,9 +1153,120 @@
     "date": "2026-11-30 12:30",
     "iso": "2026-11-30T12:30:00+08:00",
     "durationMin": 30,
-    "venue": "BS390B（SIP 校区，非 FB/LS）",
+    "venue": "BS390B",
     "weight": "占 15%",
-    "rules": "Haoran.Fu（学号 2687916）· 12:15 前到门口，带学生证，晚于 12:30 直接 0 分。"
+    "rules": "Haoran.Fu（学号 2687916）· 11月30日 12:30 场次。"
+  },
+  {
+    "id": "up-mth026-pq5",
+    "category": "upcoming",
+    "course": "MTH026",
+    "title": "Practice Quiz 5",
+    "date": "2026-12-04 20:30",
+    "iso": "2026-12-04T20:30:00+08:00",
+    "venue": "MTH026 考试页",
+    "weight": "最急 · 考前小测",
+    "rules": "12月4日 20:30 截止（Quiz 4 为 42.86，本次请先过一遍 Ch5 & §7.1–7.2 精讲再做）。"
+  },
+  {
+    "id": "up-mth026-a11",
+    "category": "upcoming",
+    "course": "MTH026",
+    "title": "Assignment 11",
+    "date": "2026-12-04 22:00",
+    "iso": "2026-12-04T22:00:00+08:00",
+    "venue": "Core 线上",
+    "weight": "保持全满分",
+    "rules": "Assignment 1–10 全部 100 满分（平时作业 94.25/100），12月4日 22:00 截止。"
+  },
+  {
+    "id": "up-mth028-wa10",
+    "category": "upcoming",
+    "course": "MTH028",
+    "title": "Weekly Assignment 10（习题册 p.45–47）",
+    "date": "2026-12-04 23:30",
+    "iso": "2026-12-04T23:30:00+08:00",
+    "venue": "Core 线上",
+    "weight": "单 PDF < 10MB",
+    "rules": "习题册 45–47 页，合成一个 PDF 且小于 10MB；提交前务必核对文件名避免再交错。"
+  },
+  {
+    "id": "up-mth028-rev",
+    "category": "upcoming",
+    "course": "MTH028",
+    "title": "MTH028 线下期末复习课（样卷已出）",
+    "date": "2026-12-05 14:00",
+    "iso": "2026-12-05T14:00:00+08:00",
+    "durationMin": 120,
+    "venue": "FS106（14:00–16:00）",
+    "weight": "线下复习课",
+    "rules": "期末样卷已于 11月26日发布，建议提前做完样卷带疑问去 FS106 听讲。"
+  },
+  {
+    "id": "up-turnitin-nov",
+    "category": "upcoming",
+    "course": "Turnitin",
+    "title": "Turnitin Check 11 月检查",
+    "date": "2026-12-05 23:59",
+    "iso": "2026-12-05T23:59:00+08:00",
+    "venue": "Core 线上",
+    "weight": "最急 · 12/05 截止",
+    "rules": "12月5日 23:59 截止；详情页尚未点开，请提前登录 Core 确认提交要求。"
+  },
+  {
+    "id": "up-mth028-pq5",
+    "category": "upcoming",
+    "course": "MTH028",
+    "title": "Practice Quiz 5",
+    "date": "2026-12-11 21:00",
+    "iso": "2026-12-11T21:00:00+08:00",
+    "venue": "MTH028 考试页",
+    "weight": "考前小测",
+    "rules": "12月11日 21:00 截止。"
+  },
+  {
+    "id": "up-mth028-wa11",
+    "category": "upcoming",
+    "course": "MTH028",
+    "title": "Weekly Assignment 11",
+    "date": "2026-12-11 23:30",
+    "iso": "2026-12-11T23:30:00+08:00",
+    "venue": "Core 线上",
+    "weight": "周作业",
+    "rules": "12月11日 23:30 截止，上传前再次检查文件内容与 PDF 大小。"
+  },
+  {
+    "id": "up-mth066-poster",
+    "category": "upcoming",
+    "course": "MTH066",
+    "title": "小组海报终稿截止",
+    "date": "2026-12-12 00:00",
+    "iso": "2026-12-12T00:00:00+08:00",
+    "venue": "Core 线上",
+    "weight": "相当于 12/11 深夜",
+    "rules": "12月12日 00:00 准时关闭，务必在 12月11日晚上完成终稿提交。"
+  },
+  {
+    "id": "up-mth026-a12",
+    "category": "upcoming",
+    "course": "MTH026",
+    "title": "Assignment 12",
+    "date": "2026-12-12 22:00",
+    "iso": "2026-12-12T22:00:00+08:00",
+    "venue": "Core 线上",
+    "weight": "最后周作业",
+    "rules": "12月12日 22:00 截止。"
+  },
+  {
+    "id": "up-mq-math",
+    "category": "upcoming",
+    "course": "MQ 评教",
+    "title": "数理学院版 Module Questionnaire",
+    "date": "2026-12-13 23:59",
+    "iso": "2026-12-13T23:59:00+08:00",
+    "venue": "MQ 系统",
+    "weight": "未交 · 各 24 题",
+    "rules": "MTH026、MTH028、MTH066 各 24 道题（目前均 0/5）；大学版 9 门课已于 11月24日 21:28 提交完成。"
   },
   {
     "id": "ddl-fin001",
@@ -885,9 +1275,9 @@
     "title": "FIN001 小组报告截止",
     "date": "2026-12-14 23:59",
     "iso": "2026-12-14T23:59:00+08:00",
-    "venue": "线上提交",
-    "weight": "占 70%",
-    "rules": "与 MTH026 期末考同一天截止，务必提前至少 3 天定稿。"
+    "venue": "Core 线上",
+    "weight": "占 70% · 与微积分同日",
+    "rules": "与 12/14 14:00 MTH026 期末考同一天截止，务必提前至少 3 天定稿。"
   },
   {
     "id": "exam-mth026",
@@ -897,9 +1287,9 @@
     "date": "2026-12-14 14:00",
     "iso": "2026-12-14T14:00:00+08:00",
     "durationMin": 120,
-    "venue": "EB138（13:30 入场，2h 纸考）",
-    "weight": "占 65%",
-    "rules": "Part A 20 单选 60 分 + Part B 3 大题 40 分（无过程 0 分）。范围：W1–W12（Ch1–Ch5, Ch7 §7.1–7.2）。"
+    "venue": "EB138（13:30 入场 · 2h）",
+    "weight": "占 65% · 考前24h出座位",
+    "rules": "提前 30 分钟入场，2 小时纸考。Part A 20 单选 60 分 + Part B 3 大题 40 分（无过程 0 分）。"
   },
   {
     "id": "exam-mth028",
@@ -909,9 +1299,9 @@
     "date": "2026-12-15 14:00",
     "iso": "2026-12-15T14:00:00+08:00",
     "durationMin": 120,
-    "venue": "EE101（13:30 入场，2h 闭卷）",
-    "weight": "占 65%",
-    "rules": "12 判断(24) + 8 单选(24) + 5 全对填空(20) + 3 大题(32)。仅限 Casio fx82es 系列，全英文作答，勿用红笔。不考 §2.4/Ch4/§3.3。"
+    "venue": "EE101（13:30 入场 · 2h）",
+    "weight": "占 65% · 考前24h出座位",
+    "rules": "提前 30 分钟入场，2 小时闭卷。仅限 Casio fx82es 系列，全英文作答，勿用红笔。"
   },
   {
     "id": "exam-eap-final",
@@ -921,9 +1311,9 @@
     "date": "2026-12-29 10:00",
     "iso": "2026-12-29T10:00:00+08:00",
     "durationMin": 120,
-    "venue": "CBG13W（9:30 入场，2h）",
-    "weight": "占 10%",
-    "rules": "阅读 40m(20题) + 听力 20m(18题只放一遍) + 写作 60m(~300词含2–5引用)。必带 2B 铅笔。"
+    "venue": "CBG13W（09:30 入场 · 2h）",
+    "weight": "占 10% · 考前24h出座位",
+    "rules": "提前 30 分钟入场，阅读 40m + 听力 20m（只放一遍）+ 写作 60m（~300词），必带 2B 铅笔。"
   },
   {
     "id": "exam-cct001",
@@ -933,9 +1323,9 @@
     "date": "2027-01-05 10:00",
     "iso": "2027-01-05T10:00:00+08:00",
     "durationMin": 120,
-    "venue": "DBG19 南校区（2h）",
-    "weight": "期末",
-    "rules": "考前 24 小时查座位号，提前确认南校区路线。"
+    "venue": "DBG19 南校区（09:30 入场 · 2h）",
+    "weight": "期末 · 考前24h出座位",
+    "rules": "提前 30 分钟入场，考前 24 小时查座位号，注意提前规划南校区交通。"
   },
   {
     "id": "exam-cct011",
@@ -945,9 +1335,42 @@
     "date": "2027-01-06 10:00",
     "iso": "2027-01-06T10:00:00+08:00",
     "durationMin": 120,
-    "venue": "EB138（2h）",
-    "weight": "期末",
-    "rules": "考前 24 小时查座位号。"
+    "venue": "EB138（09:30 入场 · 2h）",
+    "weight": "期末 · 考前24h出座位",
+    "rules": "提前 30 分钟入场，考前 24 小时查座位号。"
+  },
+  {
+    "id": "up-next-reg",
+    "category": "upcoming",
+    "course": "选课",
+    "title": "下学期选课窗口（1月15–18日）",
+    "date": "2027-01-15 09:00",
+    "iso": "2027-01-15T09:00:00+08:00",
+    "venue": "eBridge 选课系统",
+    "weight": "2027/01/15–18",
+    "rules": "提前规划下学期选课方案与课表冲突。"
+  },
+  {
+    "id": "un-fin001-fb",
+    "category": "unscheduled",
+    "course": "FIN001",
+    "title": "每周反馈问卷 W4–W13",
+    "date": "未写截止时间",
+    "iso": "",
+    "venue": "Core 线上",
+    "weight": "To do · 无截止",
+    "rules": "W4–W13 每周反馈问卷仍挂着 To do，Core 上未写具体截止时间。"
+  },
+  {
+    "id": "un-mth026-fb",
+    "category": "unscheduled",
+    "course": "MTH026",
+    "title": "学生反馈问卷（状态与日期待确认）",
+    "date": "待核实日期",
+    "iso": "",
+    "venue": "Core 线上",
+    "weight": "待核实",
+    "rules": "MTH026 学生反馈问卷的开放状态与截止日期尚未确认，登录 Core 时顺手核对。"
   }
 ];
 
@@ -4226,19 +4649,126 @@
       });
     }
 
+    let f1SprintSecs = 25 * 60;
+    let f1SprintRunning = false;
+    let f1SprintInterval = null;
+    let f1Launching = false;
+
+    function syncF1Hud() {
+      const tEl = document.getElementById('f1SprintTime');
+      const stEl = document.getElementById('f1HudStatus');
+      const btn = document.getElementById('f1LaunchBtn');
+      const lapEl = document.getElementById('f1LapCount');
+      if (tEl) {
+        const m = String(Math.floor(Math.max(0, f1SprintSecs) / 60)).padStart(2, '0');
+        const s = String(Math.max(0, f1SprintSecs) % 60).padStart(2, '0');
+        tEl.textContent = `${m}:${s}`;
+      }
+      if (lapEl) lapEl.textContent = `L${state.f1Laps || 0}`;
+      if (stEl && !f1Launching) {
+        stEl.textContent = f1SprintRunning ? '🟢 DRS ACTIVE' : (f1SprintSecs < 25 * 60 ? '🟡 SAFETY CAR' : 'PIT LANE');
+        stEl.className = `text-[10px] font-extrabold ${f1SprintRunning ? 'text-emerald-400' : 'text-amber-300/90'}`;
+      }
+      if (btn && !f1Launching) {
+        btn.textContent = f1SprintRunning ? '⏸ 进站暂停' : (f1SprintSecs < 25 * 60 ? '▶ 继续冲刺' : '⚡ 发车');
+      }
+      if (!f1Launching) {
+        document.querySelectorAll('[data-f1-light]').forEach(dot => {
+          dot.classList.remove('is-red');
+          dot.classList.toggle('is-green', f1SprintRunning);
+        });
+      }
+    }
+
+    function toggleF1Sprint() {
+      if (f1Launching) return;
+      if (f1SprintRunning) {
+        clearInterval(f1SprintInterval);
+        f1SprintRunning = false;
+        syncF1Hud();
+        return;
+      }
+      const startRun = () => {
+        f1SprintRunning = true;
+        syncF1Hud();
+        clearInterval(f1SprintInterval);
+        f1SprintInterval = setInterval(() => {
+          f1SprintSecs -= 1;
+          if (f1SprintSecs <= 0) {
+            clearInterval(f1SprintInterval);
+            f1SprintRunning = false;
+            f1SprintSecs = 25 * 60;
+            state.f1Laps = (state.f1Laps || 0) + 1;
+            persistState();
+            playSoftBeep(1040, 0.22);
+            showToast(`🏁 冲线！完成第 ${state.f1Laps} 个 25 分钟极速冲刺圈！`, 'success');
+            renderApp();
+          }
+          syncF1Hud();
+        }, 1000);
+      };
+      // Fresh start -> 5-Red-Lights-Out launch sequence (1.25s!)
+      if (f1SprintSecs === 25 * 60) {
+        f1Launching = true;
+        const stEl = document.getElementById('f1HudStatus');
+        const btn = document.getElementById('f1LaunchBtn');
+        if (stEl) { stEl.textContent = '🔴 LIGHTS SEQUENCE'; stEl.className = 'text-[10px] font-extrabold text-red-400'; }
+        if (btn) btn.textContent = '准备发车...';
+        const dots = Array.from(document.querySelectorAll('[data-f1-light]'));
+        dots.forEach(d => { d.classList.remove('is-red', 'is-green'); });
+        dots.forEach((d, idx) => {
+          setTimeout(() => { d.classList.add('is-red'); playSoftBeep(520 + idx * 55, 0.06); }, idx * 200);
+        });
+        setTimeout(() => {
+          f1Launching = false;
+          dots.forEach(d => { d.classList.remove('is-red'); d.classList.add('is-green'); });
+          playSoftBeep(1046, 0.16);
+          showToast('🟢 LIGHTS OUT AND AWAY WE GO! 25 分钟极速冲刺开始', 'info');
+          startRun();
+        }, 1200);
+      } else {
+        startRun();
+      }
+    }
+
+    function resetF1Sprint() {
+      clearInterval(f1SprintInterval);
+      f1Launching = false;
+      f1SprintRunning = false;
+      f1SprintSecs = 25 * 60;
+      syncF1Hud();
+    }
+
     function syncXmasUI() {
-      document.body.classList.toggle('xmas', state.xmasMode);
+      const isF1 = !!state.f1Mode;
+      const isXmas = !isF1 && !!state.xmasMode;
+      document.body.classList.toggle('f1-theme', isF1);
+      document.body.classList.toggle('xmas', isXmas);
+
       const btn = document.getElementById('xmasToggleBtn');
       const lbl = document.getElementById('xmasToggleLabel');
       if (btn && lbl) {
-        if (state.xmasMode) {
+        if (isXmas) {
           btn.className = 'inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-bold border transition m-ripple bg-gradient-to-r from-red-700 via-red-600 to-amber-600 text-white border-amber-300/60 shadow-sm';
           lbl.textContent = '🎄 圣诞限定';
         } else {
           btn.className = 'inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-semibold border transition m-ripple bg-white/80 dark:bg-slate-800/80 border-slate-200 dark:border-slate-700';
-          lbl.textContent = '✨ 经典主题';
+          lbl.textContent = isF1 ? '🎄 圣诞' : '✨ 经典主题';
         }
       }
+
+      const f1Btn = document.getElementById('f1ToggleBtn');
+      const f1Lbl = document.getElementById('f1ToggleLabel');
+      if (f1Btn && f1Lbl) {
+        if (isF1) {
+          f1Btn.className = 'inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-black border transition m-ripple bg-gradient-to-r from-red-600 via-orange-500 to-amber-400 text-slate-950 border-amber-200/80 shadow-md';
+          f1Lbl.textContent = '🏎️ F1 极速中';
+        } else {
+          f1Btn.className = 'inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-extrabold border transition m-ripple bg-slate-900 text-amber-300 border-amber-400/50 hover:opacity-95';
+          f1Lbl.textContent = '🏎️ F1 极速';
+        }
+      }
+      syncF1Hud();
     }
 
     /* =========================================================================
@@ -4320,6 +4850,43 @@
               </div>
             </div>
           </section>
+          ${state.f1Mode ? `
+            <section class="rounded-[24px] p-4 sm:p-5 border border-amber-400/35 shadow-xl relative overflow-hidden" style="background: linear-gradient(125deg, rgba(14,16,24,0.96) 0%, rgba(38,10,16,0.94) 50%, rgba(28,20,10,0.96) 100%);">
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black tracking-widest uppercase bg-gradient-to-r from-red-600 to-amber-400 text-slate-950">F1® THE MOVIE · APXGP TELEMETRY</span>
+                  <span class="text-xs font-extrabold text-amber-200">分秒必争 · 排位赛极速推进模式</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="text-[11px] font-extrabold text-emerald-300 tabular-nums">🏁 已完成冲刺圈: ${state.f1Laps || 0} LAPS</span>
+                  <button type="button" data-jump-sec="${todayM26[0] ? 'mth026:' + todayM26[0].id : ''}" data-nav-go="${todayM26[0] ? '' : 'practice'}" class="px-3 py-1 rounded-full text-[11px] font-black bg-gradient-to-r from-emerald-400 to-cyan-400 text-slate-950 shadow-sm hover:scale-105 transition-transform">⚡ DRS 一键直达今日任务 →</button>
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <div class="p-3 rounded-xl bg-black/45 border border-white/10 space-y-1.5">
+                  <div class="flex items-center justify-between text-[11px] font-extrabold">
+                    <span class="text-slate-300">SECTOR 1 · MTH026</span>
+                    <span class="${m26Pct >= 80 ? 'text-purple-400' : 'text-amber-300'} tabular-nums">${m26Pct}% ${m26Pct >= 80 ? '🟣 PURPLE' : '⚡ PUSH'}</span>
+                  </div>
+                  <div class="h-1.5 rounded-full bg-white/10 overflow-hidden"><div class="h-full rounded-full bg-gradient-to-r from-red-600 via-orange-500 to-amber-400" style="width:${Math.max(4, m26Pct)}%"></div></div>
+                </div>
+                <div class="p-3 rounded-xl bg-black/45 border border-white/10 space-y-1.5">
+                  <div class="flex items-center justify-between text-[11px] font-extrabold">
+                    <span class="text-slate-300">SECTOR 2 · MTH028</span>
+                    <span class="${m28Pct >= 80 ? 'text-purple-400' : 'text-cyan-300'} tabular-nums">${m28Pct}% ${m28Pct >= 80 ? '🟣 PURPLE' : '⚡ PUSH'}</span>
+                  </div>
+                  <div class="h-1.5 rounded-full bg-white/10 overflow-hidden"><div class="h-full rounded-full bg-gradient-to-r from-purple-500 via-fuchsia-500 to-amber-400" style="width:${Math.max(4, m28Pct)}%"></div></div>
+                </div>
+                <div class="p-3 rounded-xl bg-black/45 border border-white/10 space-y-1.5">
+                  <div class="flex items-center justify-between text-[11px] font-extrabold">
+                    <span class="text-slate-300">SECTOR 3 · 今日 3 冲刺块</span>
+                    <span class="${scienceBlocks.filter(b=>state.completedTasks[b.id]).length === 3 ? 'text-emerald-400' : 'text-rose-400'} tabular-nums">${scienceBlocks.filter(b=>state.completedTasks[b.id]).length} / 3 ${scienceBlocks.filter(b=>state.completedTasks[b.id]).length === 3 ? '🏆 POLE' : '🔥 ACTIVE'}</span>
+                  </div>
+                  <div class="h-1.5 rounded-full bg-white/10 overflow-hidden"><div class="h-full rounded-full bg-gradient-to-r from-emerald-400 via-cyan-400 to-amber-300" style="width:${Math.max(5, Math.round((scienceBlocks.filter(b=>state.completedTasks[b.id]).length/3)*100))}%"></div></div>
+                </div>
+              </div>
+            </section>
+          ` : ''}
           
 
 
@@ -4541,6 +5108,43 @@
                 
               `;
             })()}
+          </section>
+
+          <!-- Haoran.Fu Grades Snapshot, Weekly Schedule & Pending Verification -->
+          <section class="glass-card rounded-[26px] p-5 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="text-base font-extrabold flex items-center gap-1.5"><span>📊</span><span>成绩追踪、周课表 & 待核实备忘</span></h2>
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Haoran.Fu · 2687916</span>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-3 text-xs">
+              <div class="xmas-inner-box p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/40 space-y-2">
+                <div class="font-extrabold text-slate-900 dark:text-white flex items-center gap-1.5"><span>🎯</span><span>成绩与批改状态</span></div>
+                <ul class="space-y-1.5 text-slate-600 dark:text-slate-300 leading-relaxed">
+                  <li><strong>MTH026</strong>：期中 eBridge & Exam Page 均为 <strong>56.00</strong>（Core 主成绩册写 67.10，口径不一致待核）；作业 1–10 全满分 100（平时 <strong>94.25/100</strong>）；Quiz 4 为 <strong>42.86</strong>。</li>
+                  <li><strong>MTH028</strong>：期中 eBridge <strong>60.00</strong>（Core 未显示）；周作业 <strong>77/99</strong>（WA4/5 交错判 0/10，其余 8–10 分）；样卷 11/26 已出，复习课 <strong>12/05 14:00 FS106</strong>。</li>
+                  <li><strong>批改/评教</strong>：CCT007 微视频（10/26 交）<em>In marking</em>；FIN001 海报（11/26 交）<em>Not marked</em>；大学版 MQ 已于 11/24 交完（9 门全评），数理学院版 12/13 截止待交。</li>
+                </ul>
+              </div>
+              <div class="xmas-inner-box p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/40 space-y-2">
+                <div class="font-extrabold text-slate-900 dark:text-white flex items-center gap-1.5"><span>🗓️</span><span>每周固定课表速查</span></div>
+                <ul class="space-y-1.5 text-slate-600 dark:text-slate-300 leading-relaxed">
+                  <li><strong>周一</strong>：EAP045、CCT001、晚上 FIN001 辅导</li>
+                  <li><strong>周二</strong>：CCT007、EAP045、MTH066、FIN001</li>
+                  <li><strong>周三</strong>：MTH028</li>
+                  <li><strong>周五</strong>：MTH026、CCT011、高尔夫、EAP045</li>
+                  <li><strong>周日</strong>：两节 EAP045 辅导</li>
+                </ul>
+              </div>
+              <div class="xmas-inner-box p-4 rounded-2xl border border-amber-200/80 dark:border-amber-900/60 bg-amber-50/50 dark:bg-amber-950/20 space-y-2">
+                <div class="font-extrabold text-amber-900 dark:text-amber-200 flex items-center gap-1.5"><span>🔍</span><span>待进一步核实备忘</span></div>
+                <ul class="space-y-1.5 text-amber-900/85 dark:text-amber-200/85 leading-relaxed">
+                  <li>① <strong>MTH026</strong> 学生反馈问卷状态与截止日期待确认；</li>
+                  <li>② <strong>Turnitin</strong> 11 月检查详情页待点开核对要求；</li>
+                  <li>③ <strong>EAP045</strong> Lecturer Page / Weekly Folders、<strong>CCT007</strong> 张老师分页面、<strong>CCT008</strong>、Career Centre 未逐一点开（时间线、日历与成绩总览未见待办）；</li>
+                  <li>④ Core 时间线 12/14 后及 2027 年 1 月日历暂无待办；下学期选课 <strong>2027/01/15–18</strong>。</li>
+                </ul>
+              </div>
+            </div>
           </section>
         </div>
       `;
@@ -6413,12 +7017,30 @@
     }
 
     document.getElementById('xmasToggleBtn').addEventListener('click', () => {
-      state.xmasMode = !state.xmasMode;
-      persistState();
+      if (state.f1Mode) {
+        state.f1Mode = false;
+        state.xmasMode = true;
+      } else {
+        state.xmasMode = !state.xmasMode;
+      }
       syncXmasUI();
-      showToast(state.xmasMode ? '🎄 已切换至圣诞限定版（雪花与金红松绿）' : '✨ 已切换至经典 Apple × Google 主题', 'info');
+      persistState();
       renderApp();
     });
+    const f1TBtn = document.getElementById('f1ToggleBtn');
+    if (f1TBtn) f1TBtn.addEventListener('click', () => {
+      state.f1Mode = !state.f1Mode;
+      if (state.f1Mode) {
+        showToast('🏎️ 已切换 Apple F1: The Movie 极速竞赛主题 · 分秒必争！', 'info');
+      }
+      syncXmasUI();
+      persistState();
+      renderApp();
+    });
+    const f1LBtn = document.getElementById('f1LaunchBtn');
+    if (f1LBtn) f1LBtn.addEventListener('click', toggleF1Sprint);
+    const f1RBtn = document.getElementById('f1ResetLapBtn');
+    if (f1RBtn) f1RBtn.addEventListener('click', resetF1Sprint);
     document.getElementById('mobileMenuBtn').addEventListener('click', () => document.getElementById('mobileNav').classList.toggle('hidden'));
     document.getElementById('themeToggleBtn').addEventListener('click', () => {
       state.theme = state.theme === 'dark' ? 'light' : 'dark'; persistState();
