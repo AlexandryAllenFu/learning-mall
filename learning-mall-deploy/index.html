@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Serif+SC:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -859,6 +860,379 @@
       box-shadow: 0 8px 24px -6px rgba(245, 184, 46, 0.55) !important;
     }
 
+  
+    /* =====================================================================
+       F1 THEME CONTRAST HARDENING (ZERO WHITE-ON-WHITE ANYWHERE)
+       + STRICT CHRISTMAS DECORATION ISOLATION
+       ===================================================================== */
+    body:not(.xmas) #xmasSnowmanBtn, body:not(.xmas) .xmas-decor-only {
+      display: none !important;
+    }
+
+    /* Override ALL light pastel & white cards/boxes/modals in F1 Mode to dark carbon */
+    body.f1-theme .bg-white,
+    body.f1-theme .bg-white\/80,
+    body.f1-theme .bg-white\/85,
+    body.f1-theme .bg-white\/90,
+    body.f1-theme .bg-slate-50,
+    body.f1-theme .bg-slate-50\/60,
+    body.f1-theme .bg-slate-50\/70,
+    body.f1-theme .bg-slate-50\/80,
+    body.f1-theme .bg-slate-100,
+    body.f1-theme .bg-slate-100\/90,
+    body.f1-theme .bg-slate-200\/75,
+    body.f1-theme .bg-slate-200\/80,
+    body.f1-theme #previewModal > div,
+    body.f1-theme #ddlModal > div,
+    body.f1-theme #previewBody {
+      background: linear-gradient(150deg, rgba(20, 24, 36, 0.96) 0%, rgba(12, 15, 23, 0.98) 100%) !important;
+      color: #f1f5f9 !important;
+      border-color: rgba(245, 184, 46, 0.2) !important;
+    }
+
+    /* Dark tinted equivalents for pastel status cards (rose / amber / emerald / blue / indigo) */
+    body.f1-theme .bg-rose-50,
+    body.f1-theme .bg-rose-50\/45,
+    body.f1-theme .bg-rose-50\/50,
+    body.f1-theme .bg-rose-50\/60,
+    body.f1-theme .from-rose-50 {
+      background: linear-gradient(135deg, rgba(76, 12, 24, 0.72) 0%, rgba(28, 14, 22, 0.92) 100%) !important;
+      border-color: rgba(244, 63, 94, 0.42) !important;
+      color: #ffe4e6 !important;
+    }
+    body.f1-theme .bg-amber-50,
+    body.f1-theme .bg-amber-50\/40,
+    body.f1-theme .bg-amber-50\/50,
+    body.f1-theme .bg-amber-50\/70 {
+      background: linear-gradient(135deg, rgba(66, 38, 10, 0.72) 0%, rgba(24, 18, 14, 0.92) 100%) !important;
+      border-color: rgba(245, 184, 46, 0.42) !important;
+      color: #fef3c7 !important;
+    }
+    body.f1-theme .bg-emerald-50,
+    body.f1-theme .bg-emerald-50\/40,
+    body.f1-theme .bg-emerald-50\/50,
+    body.f1-theme .bg-emerald-50\/60,
+    body.f1-theme .bg-emerald-50\/70,
+    body.f1-theme .from-emerald-50\/90 {
+      background: linear-gradient(135deg, rgba(8, 56, 46, 0.72) 0%, rgba(12, 22, 26, 0.92) 100%) !important;
+      border-color: rgba(16, 185, 129, 0.42) !important;
+      color: #d1fae5 !important;
+    }
+    body.f1-theme .bg-blue-50,
+    body.f1-theme .bg-blue-50\/50,
+    body.f1-theme .bg-indigo-50\/50,
+    body.f1-theme .from-blue-50 {
+      background: linear-gradient(135deg, rgba(16, 34, 68, 0.75) 0%, rgba(14, 18, 32, 0.94) 100%) !important;
+      border-color: rgba(56, 189, 248, 0.35) !important;
+      color: #e0f2fe !important;
+    }
+    body.f1-theme .bg-violet-50\/50 {
+      background: linear-gradient(135deg, rgba(48, 20, 74, 0.72) 0%, rgba(16, 14, 28, 0.94) 100%) !important;
+      border-color: rgba(168, 85, 247, 0.38) !important;
+      color: #f3e8ff !important;
+    }
+
+    /* Pastel badges -> luminous dark-mode badges */
+    body.f1-theme .bg-blue-100,
+    body.f1-theme .bg-blue-100\/90 { background-color: rgba(30, 64, 175, 0.45) !important; color: #93c5fd !important; }
+    body.f1-theme .bg-violet-100 { background-color: rgba(107, 33, 168, 0.45) !important; color: #d8b4fe !important; }
+    body.f1-theme .bg-emerald-100,
+    body.f1-theme .bg-emerald-100\/80,
+    body.f1-theme .bg-emerald-100\/90 { background-color: rgba(6, 95, 70, 0.5) !important; color: #6ee7b7 !important; }
+    body.f1-theme .bg-rose-100 { background-color: rgba(159, 18, 57, 0.5) !important; color: #fda4af !important; }
+    body.f1-theme .bg-amber-100,
+    body.f1-theme .bg-amber-100\/90 { background-color: rgba(146, 64, 14, 0.52) !important; color: #fde68a !important; }
+
+    /* Brighten dark colored text utilities on dark carbon backgrounds */
+    body.f1-theme .text-amber-900,
+    body.f1-theme .text-amber-900\/85,
+    body.f1-theme .text-amber-800,
+    body.f1-theme .text-amber-700 { color: #fde68a !important; }
+    body.f1-theme .text-rose-700,
+    body.f1-theme .text-rose-600 { color: #fb7185 !important; }
+    body.f1-theme .text-emerald-800,
+    body.f1-theme .text-emerald-700,
+    body.f1-theme .text-emerald-600 { color: #34d399 !important; }
+    body.f1-theme .text-blue-700,
+    body.f1-theme .text-blue-600 { color: #60a5fa !important; }
+
+    /* Explicitly protect intentionally BRIGHT buttons/pills so they ALWAYS have crisp dark text! */
+    body.f1-theme button.bg-white,
+    body.f1-theme a.bg-white,
+    body.f1-theme .bg-amber-400,
+    body.f1-theme .bg-amber-500,
+    body.f1-theme .bg-emerald-400,
+    body.f1-theme button.text-slate-950,
+    body.f1-theme .hero-festive-shell button.bg-white,
+    body.f1-theme .hero-festive-shell a.bg-white {
+      background: linear-gradient(135deg, #fef9c3 0%, #f5b82e 100%) !important;
+      color: #090b10 !important;
+      border-color: rgba(254, 240, 138, 0.9) !important;
+    }
+    body.f1-theme button.bg-slate-900,
+    body.f1-theme a.bg-slate-900 {
+      background: linear-gradient(135deg, #e10600 0%, #f59e0b 100%) !important;
+      color: #ffffff !important;
+      border-color: rgba(254, 215, 170, 0.5) !important;
+    }
+
+    /* Checkered Flag Micro-Accent for F1 Cinema Card */
+    .f1-checkered-bar {
+      height: 6px;
+      background-image:
+        linear-gradient(45deg, rgba(255,255,255,0.22) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(255,255,255,0.22) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(255,255,255,0.22) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(255,255,255,0.22) 75%);
+      background-size: 12px 12px;
+      background-position: 0 0, 0 6px, 6px -6px, -6px 0;
+    }
+
+  
+    /* =====================================================================
+       HAUTE HORLOGERIE SKELETON TOURBILLON CHRONOMETER (ALL THEMES)
+       ===================================================================== */
+    .horology-bar {
+      position: relative;
+      border-radius: 24px;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(255,255,255,0.92) 0%, rgba(248,250,252,0.88) 100%);
+      border: 1px solid rgba(148,163,184,0.28);
+      box-shadow: 0 12px 32px -12px rgba(15,23,42,0.12), inset 0 1px 0 rgba(255,255,255,0.85);
+      backdrop-filter: blur(20px);
+    }
+    .dark .horology-bar {
+      background: linear-gradient(135deg, rgba(15,23,42,0.92) 0%, rgba(17,24,39,0.88) 100%);
+      border-color: rgba(148,163,184,0.18);
+      box-shadow: 0 14px 36px -14px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.06);
+    }
+    body.xmas .horology-bar {
+      background: linear-gradient(135deg, rgba(255,251,245,0.95) 0%, rgba(254,243,232,0.92) 100%);
+      border: 1px solid rgba(180,130,68,0.34);
+      box-shadow: 0 14px 34px -14px rgba(120,53,15,0.16), inset 0 1px 0 rgba(255,255,255,0.9);
+    }
+    .dark body.xmas .horology-bar, html.dark body.xmas .horology-bar {
+      background: linear-gradient(135deg, rgba(20,16,14,0.94) 0%, rgba(28,18,16,0.92) 100%);
+      border-color: rgba(212,175,55,0.34);
+    }
+    body.f1-theme .horology-bar {
+      background:
+        radial-gradient(ellipse 60% 100% at 0% 50%, rgba(212,175,55,0.10), transparent 65%),
+        radial-gradient(ellipse 50% 100% at 100% 50%, rgba(200,16,46,0.09), transparent 65%),
+        linear-gradient(135deg, #0b0d12 0%, #12151e 52%, #0c0e14 100%) !important;
+      border: 1px solid rgba(212,175,55,0.28) !important;
+      box-shadow: 0 18px 42px -16px rgba(0,0,0,0.85), inset 0 1px 0 rgba(212,175,55,0.18) !important;
+    }
+    .horology-ms-digit {
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+    .horology-tz-select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      padding-right: 28px !important;
+    }
+
+    /* =====================================================================
+       REFINED LUXURY F1 CARBON & CHAMPAGNE-GOLD THEME OVERRIDE
+       (Replaces loud neon red-orange hero & childish badges with IWC x Apple Pro)
+       ===================================================================== */
+    body.f1-theme .hero-festive-shell {
+      background:
+        radial-gradient(ellipse 68% 90% at 88% 12%, rgba(200,16,46,0.24), transparent 62%),
+        radial-gradient(ellipse 55% 80% at 12% 100%, rgba(212,175,55,0.14), transparent 60%),
+        linear-gradient(135deg, #0b0d12 0%, #151218 48%, #0f1117 100%) !important;
+      border: 1px solid rgba(212,175,55,0.28) !important;
+      box-shadow: 0 24px 56px -20px rgba(0,0,0,0.85), inset 0 1px 0 rgba(212,175,55,0.22) !important;
+    }
+    body.f1-theme .hero-festive-shell::after {
+      content: "";
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 3px;
+      background: linear-gradient(180deg, #c8102e 0%, #d4af37 55%, rgba(212,175,55,0.1) 100%);
+    }
+    body.f1-theme .hero-festive-shell button.bg-white {
+      background: linear-gradient(135deg, #f8fafc 0%, #e7d8b1 100%) !important;
+      color: #090b10 !important;
+      border: 1px solid rgba(212,175,55,0.5) !important;
+      box-shadow: 0 10px 26px -10px rgba(212,175,55,0.45) !important;
+    }
+    /* Luxury Pit-Wall Command Deck */
+    .f1-pitwall-deck {
+      display: none;
+      background:
+        radial-gradient(ellipse 55% 80% at 100% 0%, rgba(212,175,55,0.08), transparent 60%),
+        linear-gradient(145deg, #0a0c11 0%, #11141c 55%, #0c0e14 100%);
+      border: 1px solid rgba(212,175,55,0.26);
+      box-shadow: 0 24px 54px -20px rgba(0,0,0,0.88), inset 0 1px 0 rgba(255,255,255,0.05);
+    }
+    body.f1-theme .f1-pitwall-deck { display: block !important; }
+    .f1-action-tile {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      transition: all 0.2s ease;
+    }
+    .f1-action-tile:hover {
+      background: rgba(212,175,55,0.09);
+      border-color: rgba(212,175,55,0.42);
+      transform: translateY(-1px);
+    }
+
+    /* =====================================================================
+       PERSISTENT PIT-WALL SPOTIFY STUDIO DJ CONSOLE (ALL THEMES ACCESSIBLE)
+       ===================================================================== */
+    #pitwallDjLauncher {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 62;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 15px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(12,14,20,0.95) 0%, rgba(22,25,35,0.95) 100%);
+      border: 1px solid rgba(212,175,55,0.42);
+      color: #f8fafc;
+      box-shadow: 0 16px 38px -10px rgba(0,0,0,0.65), inset 0 1px 0 rgba(255,255,255,0.12);
+      backdrop-filter: blur(16px);
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    body.xmas #pitwallDjLauncher { bottom: 72px; }
+    body.xmas #pitwallDjDock { bottom: 124px; }
+    #pitwallDjLauncher:hover {
+      transform: translateY(-2px);
+      border-color: rgba(212,175,55,0.85);
+    }
+    .dj-eq-bar {
+      width: 2.5px;
+      border-radius: 2px;
+      background: linear-gradient(180deg, #d4af37, #c8102e);
+      animation: djEqPulse 1.1s ease-in-out infinite alternate;
+    }
+    .dj-eq-bar:nth-child(2) { animation-delay: 0.25s; }
+    .dj-eq-bar:nth-child(3) { animation-delay: 0.55s; }
+    .dj-eq-bar:nth-child(4) { animation-delay: 0.15s; }
+    @keyframes djEqPulse {
+      0% { height: 4px; opacity: 0.55; }
+      100% { height: 14px; opacity: 1; }
+    }
+    /* Inline persistent Spotify DJ Studio Console (flows above main workspace) */
+    .dj-deck-btn {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.09);
+      color: #cbd5e1;
+      transition: all 0.18s ease;
+    }
+    .dj-deck-btn:hover {
+      border-color: rgba(212,175,55,0.45);
+      color: #ffffff;
+    }
+    .dj-deck-btn.is-active {
+      background: linear-gradient(135deg, rgba(212,175,55,0.22) 0%, rgba(200,16,46,0.18) 100%);
+      border-color: rgba(212,175,55,0.78);
+      color: #fef3c7;
+      box-shadow: 0 0 16px -4px rgba(212,175,55,0.35);
+    }
+
+  
+    /* =====================================================================
+       3-THEME ADAPTIVE UNIVERSAL MUSIC CONTROLLER
+       - Classic: Apple Liquid Glass Hi-Fi Deck
+       - Christmas: Fireside Vinyl & Holiday Jazz Salon
+       - F1: APXGP #7 Carbon-Gold Pit-Wall Telemetry Audio Deck
+       ===================================================================== */
+    #pitwallDjDock {
+      border-radius: 22px;
+      overflow: hidden;
+      transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+      background: linear-gradient(145deg, rgba(255,255,255,0.92) 0%, rgba(248,250,252,0.88) 100%);
+      border: 1px solid rgba(148,163,184,0.28);
+      box-shadow: 0 12px 32px -12px rgba(15,23,42,0.10), inset 0 1px 0 rgba(255,255,255,0.88);
+      backdrop-filter: blur(20px);
+      color: #0f172a;
+    }
+    html.dark #pitwallDjDock {
+      background: linear-gradient(145deg, rgba(15,23,42,0.92) 0%, rgba(17,24,39,0.90) 100%);
+      border-color: rgba(148,163,184,0.20);
+      box-shadow: 0 16px 36px -14px rgba(0,0,0,0.55);
+      color: #f8fafc;
+    }
+    body.xmas #pitwallDjDock {
+      background:
+        radial-gradient(ellipse 65% 90% at 100% 0%, rgba(217,119,6,0.10), transparent 62%),
+        linear-gradient(145deg, rgba(255,251,245,0.96) 0%, rgba(254,243,232,0.93) 100%);
+      border: 1px solid rgba(180,130,68,0.34);
+      box-shadow: 0 14px 36px -14px rgba(120,53,15,0.16), inset 0 1px 0 rgba(255,255,255,0.92);
+      color: #291811;
+    }
+    html.dark body.xmas #pitwallDjDock {
+      background:
+        radial-gradient(ellipse 60% 90% at 100% 0%, rgba(217,119,6,0.16), transparent 60%),
+        linear-gradient(145deg, rgba(26,18,16,0.95) 0%, rgba(16,24,20,0.95) 100%);
+      border-color: rgba(212,175,55,0.34);
+      color: #fef3c7;
+    }
+    body.f1-theme #pitwallDjDock {
+      background:
+        radial-gradient(ellipse 55% 90% at 100% 0%, rgba(212,175,55,0.10), transparent 60%),
+        linear-gradient(155deg, rgba(10,12,18,0.97) 0%, rgba(17,20,29,0.98) 100%) !important;
+      border: 1px solid rgba(212,175,55,0.32) !important;
+      box-shadow: 0 20px 48px -18px rgba(0,0,0,0.82), inset 0 1px 0 rgba(212,175,55,0.14) !important;
+      color: #f8fafc !important;
+    }
+    #pitwallDjDock .music-header {
+      border-bottom: 1px solid rgba(148,163,184,0.18);
+      background: rgba(15,23,42,0.03);
+    }
+    html.dark #pitwallDjDock .music-header { background: rgba(0,0,0,0.22); border-bottom-color: rgba(255,255,255,0.08); }
+    body.xmas #pitwallDjDock .music-header { background: rgba(180,83,9,0.05); border-bottom-color: rgba(180,130,68,0.22); }
+    body.f1-theme #pitwallDjDock .music-header { background: rgba(0,0,0,0.36) !important; border-bottom-color: rgba(212,175,55,0.18) !important; }
+    #pitwallDjDock .music-ch-btn {
+      background: rgba(15,23,42,0.035);
+      border: 1px solid rgba(148,163,184,0.22);
+      color: inherit;
+      transition: all 0.18s ease;
+    }
+    html.dark #pitwallDjDock .music-ch-btn { background: rgba(255,255,255,0.04); border-color: rgba(255,255,255,0.09); }
+    body.xmas #pitwallDjDock .music-ch-btn { background: rgba(180,83,9,0.05); border-color: rgba(180,130,68,0.24); }
+    body.f1-theme #pitwallDjDock .music-ch-btn { background: rgba(255,255,255,0.04) !important; border-color: rgba(255,255,255,0.09) !important; color: #e2e8f0 !important; }
+    #pitwallDjDock .music-ch-btn.is-active {
+      background: linear-gradient(135deg, rgba(37,99,235,0.12), rgba(79,70,229,0.10));
+      border-color: rgba(37,99,235,0.55);
+      box-shadow: 0 4px 14px -4px rgba(37,99,235,0.22);
+    }
+    body.xmas #pitwallDjDock .music-ch-btn.is-active {
+      background: linear-gradient(135deg, rgba(185,28,28,0.12), rgba(217,119,6,0.14));
+      border-color: rgba(185,28,28,0.55);
+      box-shadow: 0 4px 14px -4px rgba(185,28,28,0.18);
+    }
+    body.f1-theme #pitwallDjDock .music-ch-btn.is-active {
+      background: linear-gradient(135deg, rgba(212,175,55,0.22), rgba(200,16,46,0.18)) !important;
+      border-color: rgba(212,175,55,0.78) !important;
+      color: #fef3c7 !important;
+    }
+    #pitwallDjDock .music-input {
+      background: rgba(15,23,42,0.04);
+      border: 1px solid rgba(148,163,184,0.28);
+      color: inherit;
+    }
+    html.dark #pitwallDjDock .music-input,
+    body.f1-theme #pitwallDjDock .music-input {
+      background: rgba(255,255,255,0.06) !important;
+      border-color: rgba(255,255,255,0.14) !important;
+      color: #f8fafc !important;
+    }
+
   </style>
 </head>
 <body data-page="dashboard" class="xmas text-slate-900 dark:text-slate-100 font-sans antialiased min-h-screen transition-colors duration-300">
@@ -886,7 +1260,8 @@
       <div id="f1SprintTime" class="text-base font-black tabular-nums tracking-tight text-white leading-tight">25:00</div>
     </div>
     <div class="flex items-center gap-1.5">
-      <button id="f1LaunchBtn" type="button" class="px-3 py-1.5 rounded-full text-[11px] font-black bg-gradient-to-r from-red-600 via-orange-500 to-amber-400 text-slate-950 shadow-md hover:scale-105 transition-transform m-ripple">⚡ 发车</button>
+      <button id="f1LaunchBtn" type="button" class="px-3 py-1.5 rounded-full text-[11px] font-black bg-gradient-to-r from-amber-200 via-amber-300 to-amber-500 text-slate-950 shadow-md hover:scale-105 transition-transform m-ripple">⚡ 发车</button>
+      <button id="f1RevSoundBtn" type="button" title="试听 F1 引擎轰鸣" class="w-7 h-7 rounded-full bg-white/10 border border-amber-400/35 text-xs font-bold hover:bg-white/20 flex items-center justify-center">🔊</button>
       <button id="f1ResetLapBtn" type="button" title="重置本圈" class="w-7 h-7 rounded-full bg-white/10 border border-white/15 text-xs font-bold hover:bg-white/20 flex items-center justify-center">↺</button>
     </div>
   </div>
@@ -1043,6 +1418,70 @@
         <button data-view="eap045" class="nav-tab-mobile px-2 py-2 rounded-full text-xs font-semibold text-center m-ripple">EAP045</button>
         <button data-view="practice" class="nav-tab-mobile px-2 py-2 rounded-full text-xs font-semibold text-center m-ripple">题型直刷</button>
         <button data-view="library" class="nav-tab-mobile px-2 py-2 rounded-full text-xs font-semibold text-center m-ripple">资料库</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Persistent Global Haute Horlogerie Chronometer + Embedded Spotify DJ Studio (Survives all tab switches) -->
+  <div id="globalLuxuryDeck" class="relative z-10 max-w-7xl w-full mx-auto px-3.5 sm:px-6 pt-4 space-y-3">
+    <!-- 1) Haute Horlogerie Skeleton Tourbillon Millisecond Chronometer (ALL THEMES) -->
+    <section class="horology-bar" aria-label="机械陀飞轮精密时计">
+      <div class="flex items-center gap-3.5 sm:gap-4 min-w-0">
+        <button type="button" id="openHorologyLoupeBtn" title="点击放大鉴赏陀飞轮机械机芯" class="relative shrink-0 rounded-full p-0.5 hover:scale-105 transition-transform focus:outline-none">
+          <canvas id="horologyMiniCanvas" width="144" height="144" class="w-[64px] h-[64px] sm:w-[72px] sm:h-[72px] block"></canvas>
+        </button>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="text-[10px] font-bold tracking-[0.2em] uppercase text-amber-600 dark:text-amber-400">TOURBILLON CHRONOMETER</span>
+            <span class="hidden sm:inline-block text-[10px] font-semibold text-slate-400">· 五齿轮联动 · 28,800 vph · 1/1000s</span>
+          </div>
+          <div class="flex items-baseline gap-1 mt-0.5">
+            <span id="horologyMainClock" class="text-2xl sm:text-[30px] font-extrabold tracking-tight horology-ms-digit text-slate-900 dark:text-white leading-none">--:--:--</span>
+            <span id="horologyMsPart" class="text-sm sm:text-base font-bold horology-ms-digit text-amber-600 dark:text-amber-400 leading-none">.000</span>
+          </div>
+          <div id="horologyDateLine" class="text-[11px] font-medium text-slate-500 dark:text-slate-400 mt-1 truncate">加载标准时间...</div>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center justify-end gap-2 shrink-0">
+        <select id="horologyTzSelect" aria-label="选择时区" class="horology-tz-select text-xs font-semibold rounded-xl px-3 py-2 bg-slate-100/90 dark:bg-white/10 border border-slate-200/80 dark:border-amber-400/25 text-slate-800 dark:text-slate-100 focus:outline-none focus:border-amber-400 cursor-pointer">
+          <option value="Asia/Shanghai">🇨🇳 上海 · UTC+8 (默认)</option>
+          <option value="Europe/London">🇬🇧 伦敦 · 银石</option>
+          <option value="Europe/Zurich">🇨🇭 苏黎世 · 制表中心</option>
+          <option value="Europe/Monaco">🇲🇨 摩纳哥 · 蒙特卡洛</option>
+          <option value="America/New_York">🇺🇸 纽约 · 美东</option>
+          <option value="America/Los_Angeles">🇺🇸 洛杉矶 · Apple Park</option>
+          <option value="Asia/Tokyo">🇯🇵 东京 · 铃鹿</option>
+          <option value="Asia/Singapore">🇸🇬 新加坡 · 滨海湾</option>
+          <option value="Australia/Sydney">🇦🇺 悉尼 · 墨尔本</option>
+          <option value="UTC">🌐 UTC 协调世界时</option>
+        </select>
+        <button type="button" id="horologyLoupeTextBtn" class="px-3 py-2 rounded-xl text-[11px] font-bold bg-slate-900/5 dark:bg-white/5 hover:bg-amber-500/15 border border-slate-200/80 dark:border-amber-400/25 text-slate-700 dark:text-amber-200 transition-colors">机芯鉴赏</button>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Haute Horlogerie Tourbillon Exhibition Loupe Modal -->
+  <div id="horologyLoupeModal" class="fixed inset-0 z-[80] hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md">
+    <div class="relative w-full max-w-md rounded-3xl p-6 text-white overflow-hidden" style="background: radial-gradient(circle at 50% 25%, #1c1f2b 0%, #0b0d13 78%); border: 1px solid rgba(212,175,55,0.42); box-shadow: 0 32px 80px -16px rgba(0,0,0,0.92);">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <div class="text-[10px] font-bold tracking-[0.22em] uppercase text-amber-400/90">HAUTE HORLOGERIE · CAL. LM-2026</div>
+          <div class="text-sm font-bold text-slate-100">镂空陀飞轮精密时计 · 28,800 vph</div>
+        </div>
+        <button id="closeHorologyLoupeBtn" type="button" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-slate-200 text-xs flex items-center justify-center">✕</button>
+      </div>
+      <div class="flex flex-col items-center gap-4">
+        <canvas id="horologyLoupeCanvas" width="300" height="300" class="w-[260px] h-[260px] sm:w-[290px] sm:h-[290px]"></canvas>
+        <div class="text-center space-y-1">
+          <div id="horologyLoupeTime" class="text-3xl font-bold tracking-tight horology-ms-digit text-amber-100">00:00:00<span class="text-lg text-amber-400">.000</span></div>
+          <div id="horologyLoupeMeta" class="text-xs text-slate-400">Asia/Shanghai · UTC+08:00</div>
+        </div>
+        <div class="grid grid-cols-3 gap-2 w-full pt-2 border-t border-white/10 text-center">
+          <div class="p-2 rounded-xl bg-white/5"><div class="text-[9px] text-slate-400 uppercase tracking-wider">振频</div><div class="text-xs font-bold text-amber-200">4 Hz</div></div>
+          <div class="p-2 rounded-xl bg-white/5"><div class="text-[9px] text-slate-400 uppercase tracking-wider">齿轮啮合</div><div class="text-xs font-bold text-amber-200">5 组传动</div></div>
+          <div class="p-2 rounded-xl bg-white/5"><div class="text-[9px] text-slate-400 uppercase tracking-wider">精密精度</div><div class="text-xs font-bold text-amber-200">1/1000 s</div></div>
+        </div>
       </div>
     </div>
   </div>
@@ -3017,36 +3456,230 @@
       return days.size;
     }
 
-    function getLivePriorityState() {
-      const now = Date.now();
+    
+    const DEFAULT_HAORAN_GRADES = [
+      {
+        id: 'g-mth026', code: 'MTH026', name: '微积分 Calculus I', credits: 5,
+        courseworkLabel: '作业(15% · 94.25) + 期中(20% · eBridge 56.0 / Core 67.1)',
+        knownWeight: 35, knownScore: 72.39, // (15*94.25 + 20*56)/35 = 72.39 (eBridge口径)
+        altKnownScore: 78.74, altLabel: '切 Core 67.1 口径',
+        finalWeight: 65, simFinal: 82,
+        note: 'eBridge & Exam Page 期中 56.00（Core 主表 67.10）；作业 1–10 全满分，平时 94.25/100。'
+      },
+      {
+        id: 'g-mth028', code: 'MTH028', name: '线性代数 Linear Algebra', credits: 5,
+        courseworkLabel: '周作业(15% · 77/99=77.8) + 期中(20% · 60.0)',
+        knownWeight: 35, knownScore: 67.62, // (15*77.78 + 20*60)/35 = 67.62
+        altKnownScore: 76.28, altLabel: '模拟 WA4/5 申诉回分',
+        finalWeight: 65, simFinal: 82,
+        note: '期中 eBridge 60.00；WA4/5 因交错判 0/10（现 77/99），点右侧可一键模拟申诉回分后均分变化。'
+      },
+      {
+        id: 'g-fin001', code: 'FIN001', name: 'FIN001（报告 70% + 海报 30%）', credits: 5,
+        courseworkLabel: '海报(30% · Not marked) + 报告(70% · 12/14 截)',
+        knownWeight: 30, knownScore: 75,
+        finalWeight: 70, simFinal: 78,
+        note: '海报 11/26 已交待批改；12/14 小组报告占 70% 为最大拉分杠杆。'
+      },
+      {
+        id: 'g-mth066', code: 'MTH066', name: 'MTH066（含 Peer 1 逾期 0 分）', credits: 2.5,
+        courseworkLabel: 'Peer No.1 (11.67% · 0分) + 其余考核 (88.33%)',
+        knownWeight: 11.67, knownScore: 0,
+        finalWeight: 88.33, simFinal: 82,
+        note: 'Peer No.1 计 0 分后理论上限 88.33；稳抓 12/12 海报终稿与其余项仍可冲 70+。'
+      },
+      {
+        id: 'g-eap045', code: 'EAP045', name: '学术英语 EAP045', credits: 5,
+        courseworkLabel: 'SCW1(15%) + 其余平时(75%) + Final 1(10%)',
+        knownWeight: 15, knownScore: 75,
+        finalWeight: 85, simFinal: 74,
+        note: 'SCW1 已完赛（可按预估分微调）；Final 1 于 12/29 10:00 CBG13W 开考。'
+      },
+      {
+        id: 'g-cct001', code: 'CCT001', name: 'CCT001', credits: 2.5,
+        courseworkLabel: '平时测验 + 01/05 DBG19 期末',
+        knownWeight: 30, knownScore: 75,
+        finalWeight: 70, simFinal: 76,
+        note: '可随出分动态修改预估分。'
+      },
+      {
+        id: 'g-cct011', code: 'CCT011', name: 'CCT011', credits: 2.5,
+        courseworkLabel: '平时 + 01/06 EB138 期末',
+        knownWeight: 30, knownScore: 76,
+        finalWeight: 70, simFinal: 78,
+        note: '可随出分动态修改预估分。'
+      },
+      {
+        id: 'g-cct007', code: 'CCT007', name: 'CCT007（微视频 In marking）', credits: 2.5,
+        courseworkLabel: '微视频(10/26 已交) + 其余考核',
+        knownWeight: 35, knownScore: 78,
+        finalWeight: 65, simFinal: 78,
+        note: '微视频作业已于 10/26 提交，目前 In marking。'
+      }
+    ];
+
+    function ensureGradeTracker() {
+      if (!state.gradeTracker || !Array.isArray(state.gradeTracker.courses) || !state.gradeTracker.courses.length) {
+        state.gradeTracker = {
+          targetAvg: 70,
+          courses: DEFAULT_HAORAN_GRADES.map(c => ({ ...c, useAlt: false }))
+        };
+      }
+      if (typeof state.gradeTracker.targetAvg !== 'number') state.gradeTracker.targetAvg = 70;
+      return state.gradeTracker;
+    }
+
+    function computeGradeStats() {
+      const gt = ensureGradeTracker();
+      const target = gt.targetAvg || 70;
+      let totalCred = 0, weightedProj = 0;
+      let knownCred = 0, weightedKnown = 0;
+
+      const rows = gt.courses.map(c => {
+        const kw = Number(c.knownWeight) || 0;
+        const fw = Number(c.finalWeight) || 0;
+        const ks = c.useAlt && typeof c.altKnownScore === 'number' ? c.altKnownScore : (Number(c.knownScore) || 0);
+        const sf = Number(c.simFinal) || 0;
+        const proj = (kw * ks + fw * sf) / Math.max(1, kw + fw);
+        const neededFinal = fw > 0 ? ((target * (kw + fw) - kw * ks) / fw) : null;
+        totalCred += Number(c.credits) || 0;
+        weightedProj += proj * (Number(c.credits) || 0);
+        if (['g-mth026', 'g-mth028', 'g-mth066'].includes(c.id)) {
+          knownCred += (Number(c.credits) || 0) * (kw / 100);
+          weightedKnown += ks * (Number(c.credits) || 0) * (kw / 100);
+        }
+        return { ...c, activeKnown: ks, proj, neededFinal };
+      });
+
+      const overallProj = totalCred > 0 ? (weightedProj / totalCred) : 0;
+      const confirmedAvg = knownCred > 0 ? (weightedKnown / knownCred) : 0;
+      const tier = overallProj >= 70
+        ? { label: 'First Class 一等学位区 (70+)', cls: 'text-emerald-600 dark:text-emerald-400 bg-emerald-100/80 dark:bg-emerald-950/50' }
+        : overallProj >= 60
+          ? { label: 'Upper Second 2:1 区间 (60–69)', cls: 'text-blue-600 dark:text-blue-400 bg-blue-100/80 dark:bg-blue-950/50' }
+          : { label: '冲刺提分区 (<60)', cls: 'text-rose-600 dark:text-rose-400 bg-rose-100/80 dark:bg-rose-950/50' };
+
+      return { target, rows, overallProj, confirmedAvg, totalCred, tier };
+    }
+
+    function updateGpaLiveDom() {
+      const st = computeGradeStats();
+      const projEl = document.getElementById('gpaOverallProj');
+      const confEl = document.getElementById('gpaConfirmedAvg');
+      const tierEl = document.getElementById('gpaTierBadge');
+      const tgtDisp = document.getElementById('gpaTargetDisplay');
+      if (projEl) projEl.textContent = st.overallProj.toFixed(2);
+      if (confEl) confEl.textContent = st.confirmedAvg.toFixed(2);
+      if (tierEl) { tierEl.textContent = st.tier.label; tierEl.className = `px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${st.tier.cls}`; }
+      if (tgtDisp) tgtDisp.textContent = `${st.target} 分`;
+      st.rows.forEach(r => {
+        const pEl = document.getElementById(`gpa-proj-${r.id}`);
+        const nEl = document.getElementById(`gpa-need-${r.id}`);
+        if (pEl) {
+          pEl.textContent = r.proj.toFixed(1);
+          pEl.className = `text-sm font-extrabold tabular-nums ${r.proj >= st.target ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400'}`;
+        }
+        if (nEl && r.neededFinal !== null) {
+          if (r.neededFinal > 100) {
+            nEl.textContent = `需 ${r.neededFinal.toFixed(1)}（超100）`;
+            nEl.className = 'text-[11px] font-extrabold text-rose-600 dark:text-rose-400 tabular-nums';
+          } else if (r.neededFinal <= 0) {
+            nEl.textContent = '已稳达标 ✓';
+            nEl.className = 'text-[11px] font-extrabold text-emerald-600 dark:text-emerald-400';
+          } else {
+            nEl.textContent = `期末需 ≥ ${r.neededFinal.toFixed(1)}`;
+            nEl.className = `text-[11px] font-extrabold tabular-nums ${r.neededFinal >= 85 ? 'text-rose-600 dark:text-rose-400' : r.neededFinal >= 70 ? 'text-amber-600 dark:text-amber-400' : 'text-emerald-600 dark:text-emerald-400'}`;
+          }
+        }
+      });
+    }
+
+    function getBeijingDayIndex(ms) {
+      const shifted = new Date(ms + 8 * 3600000);
+      return Math.floor(Date.UTC(shifted.getUTCFullYear(), shifted.getUTCMonth(), shifted.getUTCDate()) / 86400000);
+    }
+
+    function getRelativeDayLabel(iso, nowMs = Date.now()) {
+      const ts = Date.parse(iso);
+      if (Number.isNaN(ts)) return '';
+      const diffDays = getBeijingDayIndex(ts) - getBeijingDayIndex(nowMs);
+      if (diffDays === 0) return '今天';
+      if (diffDays === 1) return '明天';
+      if (diffDays === -1) return '昨天';
+      const d = new Date(ts + 8 * 3600000);
+      return `${d.getUTCMonth() + 1}月${d.getUTCDate()}日`;
+    }
+
+    function formatHeroCountdown(diffMs, inProgress) {
+      if (inProgress) return '🔴 考试进行中';
+      if (diffMs <= 0) return '已结束';
+      const totalMin = Math.floor(diffMs / 60000);
+      if (diffMs < 86400000) {
+        const hrs = Math.floor(totalMin / 60);
+        const mins = totalMin % 60;
+        if (hrs >= 1) return `剩 ${hrs} 小时 ${mins} 分`;
+        return `仅剩 ${Math.max(1, mins)} 分钟`;
+      }
+      const days = Math.floor(diffMs / 86400000);
+      return `剩 ${days} 天`;
+    }
+
+    function resolveDynamicHeroText(str, iso, nowMs = Date.now()) {
+      if (!str) return '';
+      const rel = getRelativeDayLabel(iso, nowMs);
+      if (!rel) return str;
+      return String(str)
+        .replace(/明日中午|明天中午/g, `${rel}中午`)
+        .replace(/明日|明天/g, rel);
+    }
+
+    function getLivePriorityState(nowMs = Date.now()) {
+      const now = nowMs;
       const finished = [];
       let current = null;
       for (const item of LIVE_EXAM_TIMELINE) {
         const ts = Date.parse(item.iso);
-        if (now > ts + 30 * 60 * 1000) { // 30 mins after start -> auto-advance to next priority!
+        const durMin = item.durationMin || 120;
+        const endTs = ts + durMin * 60000;
+        if (now > endTs) {
           finished.push(item);
         } else if (!current) {
-          current = { ...item, daysLeft: Math.max(0, Math.ceil((ts - now) / 86400000)) };
+          const diffMs = ts - now;
+          const inProgress = now >= ts && now <= endTs;
+          const daysLeft = Math.max(0, Math.floor(diffMs / 86400000));
+          const countdownLabel = formatHeroCountdown(diffMs, inProgress);
+          current = {
+            ...item,
+            badge: resolveDynamicHeroText(item.badge, item.iso, now),
+            title: resolveDynamicHeroText(item.title, item.iso, now),
+            desc: resolveDynamicHeroText(item.desc, item.iso, now),
+            daysLeft,
+            diffMs,
+            inProgress,
+            countdownLabel
+          };
         }
       }
-      if (!current) current = { ...LIVE_EXAM_TIMELINE[LIVE_EXAM_TIMELINE.length - 1], daysLeft: 0 };
-      // Calculate current Sprint Day (Day 1 = Nov 30, 2026 ... Day 8 = Dec 7, 2026)
+      if (!current) {
+        const last = LIVE_EXAM_TIMELINE[LIVE_EXAM_TIMELINE.length - 1];
+        current = { ...last, daysLeft: 0, diffMs: 0, inProgress: false, countdownLabel: '全部收官' };
+      }
       const sprintStart = Date.parse('2026-11-30T00:00:00+08:00');
       const rawDay = Math.floor((now - sprintStart) / 86400000) + 1;
       const sprintDay = Math.max(1, Math.min(8, rawDay));
       const phase = rawDay <= 8
         ? { code: '阶段一（11/30–12/07）', name: '原版课本通讲收官周 · 考前一周讲完全部考纲', day: sprintDay }
         : rawDay <= 13
-          ? { code: '阶段二（12/08–12/12）', name: '14:00 全真限时模考 & 错题归零周', day: 8 }
+          ? { code: '阶段二（12/08–12/12）', name: '14:00 全真模考 & 错题清零周', day: 8 }
           : { code: '阶段三（12/13–12/15）', name: '考前 48 小时稳态封箱 & 保睡眠记忆巩固', day: 8 };
       return { current, finished, sprintDay, phase };
     }
 
     function updateDynamicIsland() {
-      const el = document.getElementById('dynamicIslandText');
+      const el = document.getElementById('islandText');
       if (!el) return;
       const { current } = getLivePriorityState();
-      el.textContent = current.islandLabel + (current.daysLeft > 0 ? ` · 剩 ${current.daysLeft} 天` : ' · 即将开考');
+      el.textContent = current.islandLabel + (current.countdownLabel ? ` · ${current.countdownLabel}` : '');
     }
 
     function lookupVocabEntry(rawWord) {
@@ -4035,9 +4668,9 @@
 
     const CARD_GIFT_SVG = `<svg class="card-xmas-art xmas-only" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="24" width="44" height="32" rx="6" fill="#dc2626"/><rect x="7" y="18" width="50" height="9" rx="3" fill="#b91c1c"/><rect x="28" y="18" width="8" height="38" fill="#fbbf24"/><rect x="10" y="36" width="44" height="6" fill="#fbbf24"/><path d="M32 18 C24 8 15 12 22 18 M32 18 C40 8 49 12 42 18" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/></svg>`;
 
-    const HOLLY_BOW_SVG = `<svg class="xmas-only inline-block align-middle" viewBox="0 0 40 28" width="30" height="21" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Mistletoe"><path d="M20 3 C20 9 16 14 10 19 M20 3 C20 9 24 14 30 19 M20 3 V14" stroke="#b48a3e" stroke-width="1.4" stroke-linecap="round"/><ellipse cx="11.5" cy="14" rx="6.2" ry="2.6" transform="rotate(-28 11.5 14)" fill="#2f6f4e" fill-opacity="0.88"/><ellipse cx="28.5" cy="14" rx="6.2" ry="2.6" transform="rotate(28 28.5 14)" fill="#2f6f4e" fill-opacity="0.88"/><ellipse cx="14.5" cy="20.5" rx="5.2" ry="2.2" transform="rotate(-14 14.5 20.5)" fill="#3f8760" fill-opacity="0.82"/><ellipse cx="25.5" cy="20.5" rx="5.2" ry="2.2" transform="rotate(14 25.5 20.5)" fill="#3f8760" fill-opacity="0.82"/><circle cx="20" cy="15.2" r="2.7" fill="#fffdf8" stroke="#d4af37" stroke-width="0.9"/><circle cx="16.8" cy="17.8" r="2.1" fill="#fdfaf2" stroke="#d4af37" stroke-width="0.8"/><circle cx="23.2" cy="17.8" r="2.1" fill="#fdfaf2" stroke="#d4af37" stroke-width="0.8"/><circle cx="19.3" cy="14.4" r="0.8" fill="#ffffff"/></svg>`;
+    const HOLLY_BOW_SVG = `<svg class="xmas-decor-only xmas-only inline-block align-middle" viewBox="0 0 40 28" width="30" height="21" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Mistletoe"><path d="M20 3 C20 9 16 14 10 19 M20 3 C20 9 24 14 30 19 M20 3 V14" stroke="#b48a3e" stroke-width="1.4" stroke-linecap="round"/><ellipse cx="11.5" cy="14" rx="6.2" ry="2.6" transform="rotate(-28 11.5 14)" fill="#2f6f4e" fill-opacity="0.88"/><ellipse cx="28.5" cy="14" rx="6.2" ry="2.6" transform="rotate(28 28.5 14)" fill="#2f6f4e" fill-opacity="0.88"/><ellipse cx="14.5" cy="20.5" rx="5.2" ry="2.2" transform="rotate(-14 14.5 20.5)" fill="#3f8760" fill-opacity="0.82"/><ellipse cx="25.5" cy="20.5" rx="5.2" ry="2.2" transform="rotate(14 25.5 20.5)" fill="#3f8760" fill-opacity="0.82"/><circle cx="20" cy="15.2" r="2.7" fill="#fffdf8" stroke="#d4af37" stroke-width="0.9"/><circle cx="16.8" cy="17.8" r="2.1" fill="#fdfaf2" stroke="#d4af37" stroke-width="0.8"/><circle cx="23.2" cy="17.8" r="2.1" fill="#fdfaf2" stroke="#d4af37" stroke-width="0.8"/><circle cx="19.3" cy="14.4" r="0.8" fill="#ffffff"/></svg>`;
 
-    const SNOWFLAKE_WM_SVG = `<svg class="hero-snowflake-wm xmas-only" viewBox="0 0 120 120" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round"><g transform="translate(60,60)"><path d="M0,-50 V50 M-43,-25 L43,25 M-43,25 L43,-25"/><path d="M-10,-38 L0,-28 L10,-38 M-10,38 L0,28 L10,38 M-36,-10 L-24,-14 L-28,-26 M36,10 L24,14 L28,26 M-36,10 L-24,14 L-28,26 M36,-10 L24,-14 L28,-26"/><circle r="10" fill="rgba(255,255,255,0.2)"/></g></svg>`;
+    const SNOWFLAKE_WM_SVG = `<svg class="xmas-decor-only hero-snowflake-wm xmas-only" viewBox="0 0 120 120" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round"><g transform="translate(60,60)"><path d="M0,-50 V50 M-43,-25 L43,25 M-43,25 L43,-25"/><path d="M-10,-38 L0,-28 L10,-38 M-10,38 L0,28 L10,38 M-36,-10 L-24,-14 L-28,-26 M36,10 L24,14 L28,26 M-36,10 L-24,14 L-28,26 M36,-10 L24,-14 L28,-26"/><circle r="10" fill="rgba(255,255,255,0.2)"/></g></svg>`;
 
     /* IndexedDB */
     let dbInst = null, memFiles = [];
@@ -4606,7 +5239,7 @@
       if (typeof ResizeObserver === 'undefined') return;
       if (__glassSliderRO) { try { __glassSliderRO.disconnect(); } catch (_) {} }
       __glassSliderRO = new ResizeObserver(() => {
-        syncAllGlassSliders(true);
+        syncAllGlassSliders(true); bindHorologyControls();
       observeGlassSliders();
       requestAnimationFrame(() => syncAllGlassSliders(true));
       });
@@ -4647,6 +5280,117 @@
         const ln = tr.querySelector('.glass-lens');
         positionGlassLens(tr, ln, tr.querySelector('[data-glass-active="true"]'), instantInPage);
       });
+    }
+
+    let __f1AudioCtx = null;
+    function getF1AudioCtx() {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      if (!__f1AudioCtx || __f1AudioCtx.state === 'closed') __f1AudioCtx = new AC();
+      if (__f1AudioCtx.state === 'suspended') { try { __f1AudioCtx.resume(); } catch (_) {} }
+      return __f1AudioCtx;
+    }
+
+    // Realistic FIA 5-Lights Broadcast Tone + Acoustic V6-Hybrid Audio (Zero fake sawtooth buzz)
+    let __f1RealAudioEl = null;
+    function playFiaStartBeep(isLightsOut = false) {
+      try {
+        const ctx = getF1AudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        // Authentic FIA Formula 1 broadcast start-light sine tone (440Hz red lights -> 880Hz lights out)
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(isLightsOut ? 880 : 440, now);
+        const dur = isLightsOut ? 0.38 : 0.14;
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.linearRampToValueAtTime(isLightsOut ? 0.16 : 0.11, now + 0.012);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+        osc.connect(g);
+        g.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + dur + 0.02);
+      } catch (_) {}
+    }
+
+    function playF1EngineRoar(mode = 'launch') {
+      try {
+        if (mode === 'launch') {
+          playFiaStartBeep(true);
+        } else {
+          // Checkered flag double chime
+          playFiaStartBeep(false);
+          setTimeout(() => playFiaStartBeep(true), 170);
+        }
+        // Subtle, realistic acoustic low-pass exhaust resonance (filtered pink noise + deep V6 combustion rumble, no harsh sawtooth)
+        const ctx = getF1AudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const dur = mode === 'launch' ? 1.75 : 1.1;
+
+        // Generate warm pink noise buffer (authentic air/exhaust rush)
+        const bufLen = Math.floor(ctx.sampleRate * dur);
+        const buf = ctx.createBuffer(1, bufLen, ctx.sampleRate);
+        const data = buf.getChannelData(0);
+        let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+        for (let i = 0; i < bufLen; i++) {
+          const white = Math.random() * 2 - 1;
+          b0 = 0.99886 * b0 + white * 0.0555179;
+          b1 = 0.99332 * b1 + white * 0.0750759;
+          b2 = 0.96900 * b2 + white * 0.1538520;
+          b3 = 0.86650 * b3 + white * 0.3104856;
+          b4 = 0.55000 * b4 + white * 0.5329522;
+          b5 = -0.7616 * b5 - white * 0.0168980;
+          data[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.055;
+          b6 = white * 0.115926;
+        }
+        const noise = ctx.createBufferSource();
+        noise.buffer = buf;
+
+        // Dual acoustic exhaust formant filters (deep 220Hz cabin resonance + 760Hz exhaust bark)
+        const fLow = ctx.createBiquadFilter();
+        fLow.type = 'bandpass';
+        fLow.Q.value = 2.6;
+        fLow.frequency.setValueAtTime(165, now);
+        fLow.frequency.exponentialRampToValueAtTime(340, now + dur * 0.65);
+        fLow.frequency.exponentialRampToValueAtTime(210, now + dur);
+
+        const fMid = ctx.createBiquadFilter();
+        fMid.type = 'bandpass';
+        fMid.Q.value = 3.8;
+        fMid.frequency.setValueAtTime(520, now);
+        fMid.frequency.exponentialRampToValueAtTime(1180, now + dur * 0.68);
+        fMid.frequency.exponentialRampToValueAtTime(640, now + dur);
+
+        // Sub-harmonic cylinder firing pulse (smooth triangle, deeply low-passed)
+        const subOsc = ctx.createOscillator();
+        subOsc.type = 'triangle';
+        subOsc.frequency.setValueAtTime(78, now);
+        subOsc.frequency.exponentialRampToValueAtTime(168, now + dur * 0.62);
+        subOsc.frequency.exponentialRampToValueAtTime(118, now + dur);
+        const subLp = ctx.createBiquadFilter();
+        subLp.type = 'lowpass';
+        subLp.frequency.value = 240;
+        const subGain = ctx.createGain();
+        subGain.gain.setValueAtTime(0.001, now);
+        subGain.gain.linearRampToValueAtTime(0.14, now + 0.14);
+        subGain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+
+        const master = ctx.createGain();
+        master.gain.setValueAtTime(0.001, now);
+        master.gain.linearRampToValueAtTime(0.22, now + 0.12);
+        master.gain.setValueAtTime(0.18, now + dur * 0.65);
+        master.gain.exponentialRampToValueAtTime(0.001, now + dur);
+
+        noise.connect(fLow); noise.connect(fMid);
+        fLow.connect(master); fMid.connect(master);
+        subOsc.connect(subLp); subLp.connect(subGain); subGain.connect(ctx.destination);
+        master.connect(ctx.destination);
+
+        noise.start(now); noise.stop(now + dur + 0.04);
+        subOsc.start(now); subOsc.stop(now + dur + 0.04);
+      } catch (_) {}
     }
 
     let f1SprintSecs = 25 * 60;
@@ -4700,7 +5444,7 @@
             f1SprintSecs = 25 * 60;
             state.f1Laps = (state.f1Laps || 0) + 1;
             persistState();
-            playSoftBeep(1040, 0.22);
+            playF1EngineRoar('flyby');
             showToast(`🏁 冲线！完成第 ${state.f1Laps} 个 25 分钟极速冲刺圈！`, 'success');
             renderApp();
           }
@@ -4722,8 +5466,8 @@
         setTimeout(() => {
           f1Launching = false;
           dots.forEach(d => { d.classList.remove('is-red'); d.classList.add('is-green'); });
-          playSoftBeep(1046, 0.16);
-          showToast('🟢 LIGHTS OUT AND AWAY WE GO! 25 分钟极速冲刺开始', 'info');
+          playF1EngineRoar('launch');
+          showToast('🏎️ LIGHTS OUT! 引擎全开 · 25 分钟极速冲刺开始', 'info');
           startRun();
         }, 1200);
       } else {
@@ -4761,7 +5505,7 @@
       const f1Lbl = document.getElementById('f1ToggleLabel');
       if (f1Btn && f1Lbl) {
         if (isF1) {
-          f1Btn.className = 'inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-black border transition m-ripple bg-gradient-to-r from-red-600 via-orange-500 to-amber-400 text-slate-950 border-amber-200/80 shadow-md';
+          f1Btn.className = 'inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-black border transition m-ripple bg-gradient-to-r from-amber-200 via-amber-300 to-amber-500 text-slate-950 border-amber-200/80 shadow-md';
           f1Lbl.textContent = '🏎️ F1 极速中';
         } else {
           f1Btn.className = 'inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-extrabold border transition m-ripple bg-slate-900 text-amber-300 border-amber-400/50 hover:opacity-95';
@@ -4805,23 +5549,24 @@
         {
           id: `${todayKey}:sci-b1`, slot: '09:00–10:30 · 90 min', tag: 'Block 1 · 上午高认知黄金期', course: 'MTH026',
           title: `微积分原版课本 Day ${live.sprintDay}：${m26RangeLabel}`,
-          why: '原理：超日节律 90 分钟深度块 + 主动提取（Active Recall）——精读黑板推导 → 遮住解答手推原书 Example → 随堂小测零错。',
-          actionView: 'mth026', targetSec: todayM26[0] ? todayM26[0].id : '', accent: 'from-blue-600 to-indigo-600', badgeCls: 'bg-blue-100 text-blue-700 dark:bg-blue-950/50 dark:text-blue-300'
+          method: '原理：超日节律 90 分钟深度块 + 主动提取（Active Recall）——精读黑板推导 → 遮住解答手推原书 Example → 随堂小测零错。',
+          actionView: 'mth026', targetSec: todayM26[0] ? todayM26[0].id : '', accent: 'from-blue-600 to-indigo-600', pill: 'bg-blue-100 text-blue-700 dark:bg-blue-950/50 dark:text-blue-300'
         },
         {
           id: `${todayKey}:sci-b2`, slot: '14:00–15:30 · 90 min', tag: 'Block 2 · 对齐 14:00 真实开考生物钟', course: 'MTH028',
           title: `线代原版课本 Day ${live.sprintDay}：${m28RangeLabel}`,
-          why: '原理：情境依赖记忆（Context-Dependent Memory）+ 交叉穿插（Interleaving）——在真实下午 2 点考场时段全英文规范手写定理与计算。',
-          actionView: 'mth028', targetSec: todayM28[0] ? todayM28[0].id : '', accent: 'from-violet-600 to-purple-600', badgeCls: 'bg-violet-100 text-violet-700 dark:bg-violet-950/50 dark:text-violet-300'
+          method: '原理：情境依赖记忆（Context-Dependent Memory）+ 交叉穿插（Interleaving）——在真实下午 2 点考场时段全英文规范手写定理与计算。',
+          actionView: 'mth028', targetSec: todayM28[0] ? todayM28[0].id : '', accent: 'from-violet-600 to-purple-600', pill: 'bg-violet-100 text-violet-700 dark:bg-violet-950/50 dark:text-violet-300'
         },
         {
           id: `${todayKey}:sci-b3`, slot: '19:30–21:00 · 90 min', tag: 'Block 3 · 动态 Core 作业 + 题库错题闭环', course: '综合闭环',
           title: b3Title,
-          why: b3Reason,
-          actionView: 'practice', targetSec: '', accent: 'from-emerald-600 to-teal-600', badgeCls: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300'
+          method: b3Reason,
+          actionView: 'practice', targetSec: '', accent: 'from-emerald-600 to-teal-600', pill: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300'
         }
       ];
 
+      const doneBlocksCount = scienceBlocks.filter(b => !!state.completedTasks[b.id]).length;
       const allDeadlines = [...PRESET_DEADLINES, ...state.customDeadlines];
 
       return `
@@ -4833,7 +5578,7 @@
                 <div class="flex flex-wrap items-center gap-2">
                   <span class="px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-xs font-extrabold">${curExam.badge}</span>
                   ${live.finished.length ? `<span class="px-2.5 py-1 rounded-full bg-emerald-400/25 border border-emerald-200/40 text-[11px] font-bold">✅ 已完成 ${live.finished.map(f=>f.id.toUpperCase()).join('、')}</span>` : ''}
-                  ${curExam.daysLeft > 0 ? `<span class="px-2.5 py-1 rounded-full bg-amber-300/25 border border-amber-200/40 text-[11px] font-extrabold">⏳ 距开考剩 ${curExam.daysLeft} 天</span>` : ''}
+                  ${curExam.inProgress ? `<span class="px-2.5 py-1 rounded-full bg-rose-500 text-white border border-rose-200/60 text-[11px] font-extrabold animate-pulse">🔴 考试进行中</span>` : (curExam.diffMs > 0 ? `<span class="px-2.5 py-1 rounded-full bg-amber-300/25 border border-amber-200/40 text-[11px] font-extrabold">⏳ 距开考${curExam.countdownLabel}</span>` : '')}
                 </div>
                 <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-snug">${curExam.title}</h1>
                 <p class="text-xs sm:text-sm text-white/95 leading-relaxed">${curExam.desc}</p>
@@ -4851,44 +5596,104 @@
             </div>
           </section>
           ${state.f1Mode ? `
-            <section class="rounded-[24px] p-4 sm:p-5 border border-amber-400/35 shadow-xl relative overflow-hidden" style="background: linear-gradient(125deg, rgba(14,16,24,0.96) 0%, rgba(38,10,16,0.94) 50%, rgba(28,20,10,0.96) 100%);">
-              <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
-                <div class="flex flex-wrap items-center gap-2">
-                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black tracking-widest uppercase bg-gradient-to-r from-red-600 to-amber-400 text-slate-950">F1® THE MOVIE · APXGP TELEMETRY</span>
-                  <span class="text-xs font-extrabold text-amber-200">分秒必争 · 排位赛极速推进模式</span>
+            <!-- Luxury F1: The Movie (APXGP #7) Pit-Wall Executive Command Deck (F1 Theme Only) -->
+          <section class="f1-pitwall-deck rounded-[26px] overflow-hidden text-white">
+            <div class="grid grid-cols-1 lg:grid-cols-12">
+              <!-- Left: Editorial Cinema Frame (Brad Pitt · APXGP #7) -->
+              <div class="lg:col-span-4 relative min-h-[220px] lg:min-h-[268px] overflow-hidden bg-[#090b10] border-b lg:border-b-0 lg:border-r border-amber-400/20">
+                <svg class="absolute inset-0 w-full h-full object-cover" viewBox="0 0 420 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="apxLuxBg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0a0c12"/><stop offset="55%" stop-color="#171216"/><stop offset="100%" stop-color="#12100b"/></linearGradient>
+                    <linearGradient id="apxChampagne" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#c8102e"/><stop offset="50%" stop-color="#d4af37"/><stop offset="100%" stop-color="#f5e6b3"/></linearGradient>
+                  </defs>
+                  <rect width="420" height="260" fill="url(#apxLuxBg)"/>
+                  <text x="220" y="162" font-family="Inter,sans-serif" font-size="124" font-weight="800" font-style="italic" fill="#d4af37" opacity="0.08">07</text>
+                  <path d="M24 176 L108 158 L205 152 L292 162 L378 176" stroke="url(#apxChampagne)" stroke-width="1.5" fill="none" opacity="0.45"/>
+                </svg>
+                <img src="https://www.motorsportmagazine.com/wp-content/uploads/2024/06/F1-movie-scaled.jpg" alt="Brad Pitt · Sonny Hayes · APXGP #7" class="w-full h-full object-cover object-center opacity-85 transition-transform duration-700 hover:scale-[1.03]" onerror="this.style.display='none'" />
+                <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(9,11,16,0.28) 0%, rgba(9,11,16,0.12) 40%, rgba(9,11,16,0.92) 100%), linear-gradient(90deg, transparent 65%, rgba(10,12,17,0.85) 100%);"></div>
+                <div class="absolute top-3.5 left-4 right-4 flex items-center justify-between">
+                  <span class="text-[10px] font-bold tracking-[0.22em] uppercase text-amber-200/90">APXGP · NO. 7</span>
+                  <span class="text-[10px] font-semibold tracking-[0.16em] uppercase text-slate-300/80">F1® THE MOVIE</span>
                 </div>
-                <div class="flex items-center gap-2">
-                  <span class="text-[11px] font-extrabold text-emerald-300 tabular-nums">🏁 已完成冲刺圈: ${state.f1Laps || 0} LAPS</span>
-                  <button type="button" data-jump-sec="${todayM26[0] ? 'mth026:' + todayM26[0].id : ''}" data-nav-go="${todayM26[0] ? '' : 'practice'}" class="px-3 py-1 rounded-full text-[11px] font-black bg-gradient-to-r from-emerald-400 to-cyan-400 text-slate-950 shadow-sm hover:scale-105 transition-transform">⚡ DRS 一键直达今日任务 →</button>
-                </div>
-              </div>
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                <div class="p-3 rounded-xl bg-black/45 border border-white/10 space-y-1.5">
-                  <div class="flex items-center justify-between text-[11px] font-extrabold">
-                    <span class="text-slate-300">SECTOR 1 · MTH026</span>
-                    <span class="${m26Pct >= 80 ? 'text-purple-400' : 'text-amber-300'} tabular-nums">${m26Pct}% ${m26Pct >= 80 ? '🟣 PURPLE' : '⚡ PUSH'}</span>
-                  </div>
-                  <div class="h-1.5 rounded-full bg-white/10 overflow-hidden"><div class="h-full rounded-full bg-gradient-to-r from-red-600 via-orange-500 to-amber-400" style="width:${Math.max(4, m26Pct)}%"></div></div>
-                </div>
-                <div class="p-3 rounded-xl bg-black/45 border border-white/10 space-y-1.5">
-                  <div class="flex items-center justify-between text-[11px] font-extrabold">
-                    <span class="text-slate-300">SECTOR 2 · MTH028</span>
-                    <span class="${m28Pct >= 80 ? 'text-purple-400' : 'text-cyan-300'} tabular-nums">${m28Pct}% ${m28Pct >= 80 ? '🟣 PURPLE' : '⚡ PUSH'}</span>
-                  </div>
-                  <div class="h-1.5 rounded-full bg-white/10 overflow-hidden"><div class="h-full rounded-full bg-gradient-to-r from-purple-500 via-fuchsia-500 to-amber-400" style="width:${Math.max(4, m28Pct)}%"></div></div>
-                </div>
-                <div class="p-3 rounded-xl bg-black/45 border border-white/10 space-y-1.5">
-                  <div class="flex items-center justify-between text-[11px] font-extrabold">
-                    <span class="text-slate-300">SECTOR 3 · 今日 3 冲刺块</span>
-                    <span class="${scienceBlocks.filter(b=>state.completedTasks[b.id]).length === 3 ? 'text-emerald-400' : 'text-rose-400'} tabular-nums">${scienceBlocks.filter(b=>state.completedTasks[b.id]).length} / 3 ${scienceBlocks.filter(b=>state.completedTasks[b.id]).length === 3 ? '🏆 POLE' : '🔥 ACTIVE'}</span>
-                  </div>
-                  <div class="h-1.5 rounded-full bg-white/10 overflow-hidden"><div class="h-full rounded-full bg-gradient-to-r from-emerald-400 via-cyan-400 to-amber-300" style="width:${Math.max(5, Math.round((scienceBlocks.filter(b=>state.completedTasks[b.id]).length/3)*100))}%"></div></div>
+                <div class="absolute bottom-3.5 left-4 right-4 space-y-1">
+                  <div class="h-px w-10 bg-gradient-to-r from-amber-400 to-transparent"></div>
+                  <div class="text-xs font-semibold tracking-wide text-slate-100/95">SONNY HAYES · PIT WALL</div>
+                  <div class="text-[11px] text-slate-400">零冗余高效中控 · 冲刺每一圈</div>
                 </div>
               </div>
-            </section>
-          ` : ''}
-          
 
+              <!-- Right: High-Efficiency Pit-Wall Command Matrix (Zero wasted space) -->
+              <div class="lg:col-span-8 p-4 sm:p-5 flex flex-col justify-between gap-3.5">
+                <!-- Row 1: Next Urgent DDL Live Telemetry + DJ Studio Trigger -->
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/10">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="w-2 h-2 rounded-full ${b3Overdue > 0 ? 'bg-rose-500 shadow-[0_0_8px_#f43f5e]' : 'bg-amber-400 shadow-[0_0_8px_#fbbf24]'} shrink-0"></span>
+                    <div class="min-w-0">
+                      <div class="text-[10px] font-bold tracking-[0.16em] uppercase text-amber-400/90">NEXT CRITICAL TARGET · ${state.f1Laps || 0} LAPS LOGGED</div>
+                      <div class="text-xs sm:text-sm font-bold text-white truncate">${b3NextCore ? `${escapeHtml(b3NextCore.course)} · ${escapeHtml(b3NextCore.title)}（${escapeHtml(b3NextCore.dueText || '')}）` : '全部紧急节点已清空'}</div>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <button type="button" onclick="scrollToSectionHeading('动态实时 DDL 主控')" class="px-3 py-1.5 rounded-xl text-[11px] font-bold bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/40 text-amber-200 transition-colors">定位紧急待办 →</button>
+                  </div>
+                </div>
+
+                <!-- Row 2: 2x3 High-Efficiency Quick-Action Matrix -->
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                  <button type="button" data-jump-sec="${todayM26[0] ? 'mth026:' + todayM26[0].id : ''}" data-nav-go="${todayM26[0] ? '' : 'mth026'}" class="f1-action-tile rounded-xl p-2.5 text-left">
+                    <div class="text-[10px] font-bold tracking-wider uppercase text-amber-400/90">SECTOR 1 · 微积分</div>
+                    <div class="text-xs font-bold text-white mt-0.5 truncate">MTH026 今日精讲 →</div>
+                    <div class="text-[10px] text-slate-400 truncate mt-0.5">${m26RangeLabel}</div>
+                  </button>
+                  <button type="button" data-jump-sec="${todayM28[0] ? 'mth028:' + todayM28[0].id : ''}" data-nav-go="${todayM28[0] ? '' : 'mth028'}" class="f1-action-tile rounded-xl p-2.5 text-left">
+                    <div class="text-[10px] font-bold tracking-wider uppercase text-amber-400/90">SECTOR 2 · 线代</div>
+                    <div class="text-xs font-bold text-white mt-0.5 truncate">MTH028 今日精讲 →</div>
+                    <div class="text-[10px] text-slate-400 truncate mt-0.5">${m28RangeLabel}</div>
+                  </button>
+                  <button type="button" data-nav-go="practice" class="f1-action-tile rounded-xl p-2.5 text-left">
+                    <div class="text-[10px] font-bold tracking-wider uppercase text-rose-400">QUALIFYING · 刷题</div>
+                    <div class="text-xs font-bold text-white mt-0.5 truncate">今日 8 题闭卷抽测 →</div>
+                    <div class="text-[10px] text-slate-400 truncate mt-0.5">自动错题结算与复盘</div>
+                  </button>
+                  <button type="button" data-nav-go="library" class="f1-action-tile rounded-xl p-2.5 text-left">
+                    <div class="text-[10px] font-bold tracking-wider uppercase text-slate-400">TELEMETRY · 资料</div>
+                    <div class="text-xs font-bold text-white mt-0.5 truncate">站内原件 PDF 课件库 →</div>
+                    <div class="text-[10px] text-slate-400 truncate mt-0.5">31 份讲义与原版教材</div>
+                  </button>
+                  <button type="button" onclick="scrollToSectionHeading('动态均分追踪')" class="f1-action-tile rounded-xl p-2.5 text-left">
+                    <div class="text-[10px] font-bold tracking-wider uppercase text-emerald-400">STANDINGS · 均分</div>
+                    <div class="text-xs font-bold text-white mt-0.5 truncate">动态均分 & 期末反推 →</div>
+                    <div class="text-[10px] text-slate-400 truncate mt-0.5">实时权重与达标试算</div>
+                  </button>
+                  <button type="button" onclick="scrollToSectionHeading('动态实时 DDL 主控')" class="f1-action-tile rounded-xl p-2.5 text-left">
+                    <div class="text-[10px] font-bold tracking-wider uppercase text-amber-300">PIT BOARD · DDL</div>
+                    <div class="text-xs font-bold text-white mt-0.5 truncate">12/04 紧急 DDL 墙 →</div>
+                    <div class="text-[10px] text-slate-400 truncate mt-0.5">${b3Overdue > 0 ? `${b3Overdue} 项高风险待核查` : '全部节点准点推进'}</div>
+                  </button>
+                </div>
+
+                <!-- Row 3: Direct Cloud Textbook Links + Ultra-Slim 3-Sector Telemetry -->
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pt-2.5 border-t border-white/10">
+                  <div class="flex flex-wrap items-center gap-1.5 text-[10px] font-semibold">
+                    <span class="text-slate-500 uppercase tracking-wider mr-0.5">直达:</span>
+                    <a href="https://drive.google.com/file/d/1FEhuhv5-rI0WyiJveXZqNJQL3oBvUasO/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded-md bg-white/5 hover:bg-amber-400/15 border border-white/10 text-slate-300 hover:text-amber-200">Calculus PDF ↗</a>
+                    <a href="https://drive.google.com/file/d/1MGVTGGBiNIbkrSSU3mi0flTZpH5Vqx7Z/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded-md bg-white/5 hover:bg-amber-400/15 border border-white/10 text-slate-300 hover:text-amber-200">线代课本 ↗</a>
+                    <a href="https://drive.google.com/drive/folders/19x_j0UGd8DJ3pBkmq80aDHjHZh9AkBgA" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded-md bg-white/5 hover:bg-amber-400/15 border border-white/10 text-slate-300 hover:text-amber-200">LDD026 ↗</a>
+                    <a href="https://drive.google.com/drive/folders/1aCliKQ3-T-z_KfhH5vBt4LCsp0yhUGGG" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded-md bg-white/5 hover:bg-amber-400/15 border border-white/10 text-slate-300 hover:text-amber-200">LDD028 ↗</a>
+                  </div>
+                  <div class="flex items-center gap-3 text-[10px] font-bold tabular-nums text-slate-300 shrink-0">
+                    <span>S1 <span class="text-amber-300">${m26Pct}%</span></span>
+                    <span class="text-white/20">|</span>
+                    <span>S2 <span class="text-amber-300">${m28Pct}%</span></span>
+                    <span class="text-white/20">|</span>
+                    <span>S3 <span class="${doneBlocksCount===3 ? 'text-emerald-400' : 'text-amber-300'}">${doneBlocksCount}/3</span></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+          ` : ''}
 
           <!-- Evidence-Based Cognitive Science Daily Mastery Protocol (Replaces old time-budget slider!) -->
           <section class="m3-card p-5 sm:p-6 space-y-4">
@@ -4905,15 +5710,54 @@
               <!-- Prominent Interactive Living Mistletoe (grows a glowing ruby-red berry for each completed block!) -->
               ${(() => {
                 const ripe = scienceBlocks.filter(b => state.completedTasks[b.id]).length;
-                return `
-                  <div class="flex items-center gap-3 px-4 py-2 rounded-2xl bg-gradient-to-br from-emerald-50/90 via-amber-50/70 to-rose-50/80 dark:from-emerald-950/45 dark:via-slate-900 dark:to-rose-950/35 border border-emerald-200/80 dark:border-emerald-800/60 shadow-sm shrink-0">
-                    ${renderLivingMistletoeSVG(ripe)}
-                    <div class="space-y-1 text-left">
-                      <div class="text-xs font-extrabold ${ripe===3 ? 'text-rose-600 dark:text-rose-300' : 'text-emerald-800 dark:text-emerald-200'}">
-                        ${ripe===3 ? '🎄 三果圆满！' : ripe>0 ? `🍒 已结 ${ripe} / 3 颗红果` : '🌿 待结红果（0/3）'}
+                if (state.f1Mode) {
+                  return `
+                    <div class="flex items-center gap-3 px-4 py-2.5 rounded-2xl border border-amber-400/45 shadow-md shrink-0" style="background:linear-gradient(135deg, rgba(16,18,28,0.95), rgba(44,12,18,0.95));">
+                      <div class="flex items-center gap-1.5">
+                        ${[0,1,2].map(i => `<div class="w-3.5 h-8 rounded-sm border ${i < ripe ? (ripe===3 ? 'bg-gradient-to-t from-purple-600 to-fuchsia-400 border-fuchsia-300 shadow-[0_0_12px_rgba(192,132,252,0.8)]' : 'bg-gradient-to-t from-emerald-600 to-cyan-400 border-emerald-300 shadow-[0_0_10px_rgba(52,211,153,0.7)]') : 'bg-white/10 border-white/20'}"></div>`).join('')}
                       </div>
-                      <div class="text-[11px] text-slate-600 dark:text-slate-300 leading-snug max-w-[130px]">
-                        ${ripe===3 ? '今日 3 大专注块全部达标！' : '每打卡完成 1 个专注块，槲寄生即长出 1 颗晶莹红果'}
+                      <div class="space-y-0.5 text-left">
+                        <div class="text-xs font-black tracking-wide ${ripe===3 ? 'text-purple-300' : 'text-amber-300'}">
+                          ${ripe===3 ? '🏆 POLE POSITION (3/3)' : `🏎️ SECTOR ${ripe} / 3 COMPLETE`}
+                        </div>
+                        <div class="text-[11px] text-slate-300 leading-snug max-w-[148px]">
+                          ${ripe===3 ? '今日 3 大冲刺段全部紫圈达标！' : '每打卡 1 个 90 分钟专注块，点亮 1 个赛段遥测灯'}
+                        </div>
+                      </div>
+                    </div>
+                  `;
+                }
+                if (state.xmasMode) {
+                  return `
+                    <div class="flex items-center gap-3 px-4 py-2 rounded-2xl bg-gradient-to-br from-emerald-50/90 via-amber-50/70 to-rose-50/80 dark:from-emerald-950/45 dark:via-slate-900 dark:to-rose-950/35 border border-emerald-200/80 dark:border-emerald-800/60 shadow-sm shrink-0">
+                      ${renderLivingMistletoeSVG(ripe)}
+                      <div class="space-y-1 text-left">
+                        <div class="text-xs font-extrabold ${ripe===3 ? 'text-rose-600 dark:text-rose-300' : 'text-emerald-800 dark:text-emerald-200'}">
+                          ${ripe===3 ? '🎄 三果圆满！' : ripe>0 ? `🍒 已结 ${ripe} / 3 颗红果` : '🌿 待结红果（0/3）'}
+                        </div>
+                        <div class="text-[11px] text-slate-600 dark:text-slate-300 leading-snug max-w-[130px]">
+                          ${ripe===3 ? '今日 3 大专注块全部达标！' : '每打卡完成 1 个专注块，槲寄生即长出 1 颗晶莹红果'}
+                        </div>
+                      </div>
+                    </div>
+                  `;
+                }
+                const pct = Math.round((ripe / 3) * 100);
+                const circ = 2 * Math.PI * 18;
+                const off = (circ * (1 - ripe / 3)).toFixed(1);
+                return `
+                  <div class="flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-slate-50/90 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 shadow-sm shrink-0">
+                    <svg width="46" height="46" viewBox="0 0 46 46" class="shrink-0">
+                      <circle cx="23" cy="23" r="18" fill="none" stroke="currentColor" stroke-width="5" class="text-slate-200 dark:text-slate-800" />
+                      <circle cx="23" cy="23" r="18" fill="none" stroke="#2563eb" stroke-width="5" stroke-linecap="round" stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${off}" transform="rotate(-90 23 23)" />
+                      <text x="23" y="27" text-anchor="middle" font-size="11" font-weight="800" fill="currentColor" class="text-slate-900 dark:text-white">${ripe}/3</text>
+                    </svg>
+                    <div class="space-y-0.5 text-left">
+                      <div class="text-xs font-extrabold ${ripe===3 ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-900 dark:text-white'}">
+                        ${ripe===3 ? '✓ 今日专注闭环达成' : `今日专注进度 ${pct}%`}
+                      </div>
+                      <div class="text-[11px] text-slate-500 dark:text-slate-400 leading-snug max-w-[136px]">
+                        ${ripe===3 ? '今日 3 大 90 分钟块全部完成' : '完成下方 3 个深度专注块即可点亮闭环'}
                       </div>
                     </div>
                   </div>
@@ -5109,6 +5953,95 @@
               `;
             })()}
           </section>
+
+          
+          <!-- Standalone Dynamic GPA / Weighted Average & Target Reverse-Calculator Panel -->
+          ${(() => {
+            const st = computeGradeStats();
+            return `
+              <section id="gpaTrackerSection" class="glass-card rounded-[26px] p-5 sm:p-6 space-y-4">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                  <div class="space-y-1">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <h2 class="text-base font-extrabold flex items-center gap-1.5"><span>📈</span><span>动态均分追踪 & 期末目标反推</span></h2>
+                      <span id="gpaTierBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${st.tier.cls}">${st.tier.label}</span>
+                    </div>
+                    <p class="text-xs text-slate-500">改动任意预估期末分或已出分口径，全学期加权均分与各科达标最低期末分实时重算并自动保存。</p>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-100/90 dark:bg-slate-800/80 text-xs font-bold">
+                      <span>目标均分</span>
+                      <input id="gpaTargetSlider" type="range" min="60" max="90" step="1" value="${st.target}" class="w-20 accent-blue-600 cursor-pointer" />
+                      <span id="gpaTargetDisplay" class="font-extrabold text-blue-600 dark:text-blue-400 tabular-nums">${st.target} 分</span>
+                    </label>
+                    <button id="resetGpaBtn" type="button" class="px-3 py-1.5 rounded-full text-xs font-bold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 m-ripple">重置默认</button>
+                  </div>
+                </div>
+
+                <!-- 3 Live KPI Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <div class="xmas-inner-box p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/40">
+                    <div class="text-[11px] font-bold text-slate-500">预计全学期加权均分（${st.totalCred} 学分）</div>
+                    <div class="flex items-baseline gap-2 mt-1">
+                      <span id="gpaOverallProj" class="text-3xl font-extrabold tabular-nums text-slate-900 dark:text-white">${st.overallProj.toFixed(2)}</span>
+                      <span class="text-xs font-bold text-slate-400">/ 100</span>
+                    </div>
+                  </div>
+                  <div class="xmas-inner-box p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/40">
+                    <div class="text-[11px] font-bold text-slate-500">已确切出分部分加权均分（MTH026/028/066）</div>
+                    <div class="flex items-baseline gap-2 mt-1">
+                      <span id="gpaConfirmedAvg" class="text-3xl font-extrabold tabular-nums text-blue-600 dark:text-blue-400">${st.confirmedAvg.toFixed(2)}</span>
+                      <span class="text-xs font-bold text-slate-400">实测基线</span>
+                    </div>
+                  </div>
+                  <div class="xmas-inner-box p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/40">
+                    <div class="text-[11px] font-bold text-slate-500">拉分核心杠杆（双数学期末各占 65%）</div>
+                    <div class="text-xs font-extrabold text-slate-800 dark:text-slate-100 mt-1.5 leading-relaxed">
+                      MTH026 & MTH028 期末每多考 <span class="text-emerald-600 dark:text-emerald-400">+10 分</span>，单科总评直涨 <span class="text-emerald-600 dark:text-emerald-400">+6.5 分</span>，直接拉动全学期均分！
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Interactive Per-Course Dynamic Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                  ${st.rows.map(r => {
+                    const needText = r.neededFinal === null ? '—' : r.neededFinal > 100 ? `需 ${r.neededFinal.toFixed(1)}（超100）` : r.neededFinal <= 0 ? '已稳达标 ✓' : `期末需 ≥ ${r.neededFinal.toFixed(1)}`;
+                    const needCls = r.neededFinal > 100 || r.neededFinal >= 85 ? 'text-rose-600 dark:text-rose-400' : r.neededFinal >= 70 ? 'text-amber-600 dark:text-amber-400' : 'text-emerald-600 dark:text-emerald-400';
+                    return `
+                      <div class="xmas-inner-box p-3.5 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white/80 dark:bg-slate-900/60 space-y-2">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                          <div class="flex items-center gap-1.5 min-w-0">
+                            <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300">${escapeHtml(r.code)}</span>
+                            <span class="text-xs font-extrabold text-slate-900 dark:text-white truncate">${escapeHtml(r.name)}</span>
+                            <span class="text-[10px] font-bold text-slate-400">${r.credits}cr</span>
+                          </div>
+                          <div class="flex items-center gap-2 shrink-0">
+                            ${r.altLabel ? `<button type="button" data-gpa-alt="${r.id}" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold border transition-all ${r.useAlt ? 'bg-amber-500 text-slate-950 border-amber-500' : 'border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-amber-500'}">${r.useAlt ? '✓ ' + escapeHtml(r.altLabel) : escapeHtml(r.altLabel)}</button>` : ''}
+                            <span id="gpa-proj-${r.id}" class="text-sm font-extrabold tabular-nums ${r.proj >= st.target ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400'}">${r.proj.toFixed(1)}</span>
+                          </div>
+                        </div>
+                        <div class="text-[11px] text-slate-500 leading-snug">${escapeHtml(r.courseworkLabel)}</div>
+                        <div class="grid grid-cols-2 gap-2 pt-1">
+                          <label class="flex items-center justify-between gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800 text-[11px]">
+                            <span class="text-slate-500 font-semibold">平时(${r.knownWeight}%)</span>
+                            <input type="number" min="0" max="100" step="0.5" data-gpa-known="${r.id}" value="${r.activeKnown.toFixed(1)}" class="w-14 text-right font-extrabold bg-transparent border-0 focus:outline-none tabular-nums" />
+                          </label>
+                          <label class="flex items-center justify-between gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800 text-[11px]">
+                            <span class="text-slate-500 font-semibold">期末/余项(${r.finalWeight}%)</span>
+                            <input type="number" min="0" max="100" step="1" data-gpa-final="${r.id}" value="${r.simFinal}" class="w-14 text-right font-extrabold bg-transparent border-0 focus:outline-none tabular-nums" />
+                          </label>
+                        </div>
+                        <div class="flex items-center justify-between text-[11px] pt-0.5">
+                          <span class="text-slate-400 truncate pr-2">${escapeHtml(r.note)}</span>
+                          <span id="gpa-need-${r.id}" class="font-extrabold tabular-nums shrink-0 ${needCls}">${needText}</span>
+                        </div>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              </section>
+            `;
+          })()}
 
           <!-- Haoran.Fu Grades Snapshot, Weekly Schedule & Pending Verification -->
           <section class="glass-card rounded-[26px] p-5 sm:p-6 space-y-4">
@@ -5932,7 +6865,7 @@
     function ensurePracticeSession() {
       const k = getPracticeSessionKey();
       if (!state.practiceSession || state.practiceSession.key !== k) {
-        state.practiceSession = { key: k, results: {}, showSummary: false };
+        state.practiceSession = { key: k, qIds: null, results: {}, showSummary: false };
       }
       if (!state.practiceSession.results) state.practiceSession.results = {};
       return state.practiceSession;
@@ -5946,15 +6879,25 @@
         return true;
       });
       if (state.practiceFilter.wrongOnly || state.practiceFilter.showAllBank) return base;
-      // Default: focused 8-question daily micro-sprint (wrong questions first -> deterministic daily slice)
+
       const DAILY_LIMIT = 8;
-      if (base.length <= DAILY_LIMIT) return base;
+      const sess = ensurePracticeSession();
+      // If this session already froze its 8 question IDs, resolve them in the EXACT frozen order!
+      if (Array.isArray(sess.qIds) && sess.qIds.length > 0) {
+        const byId = new Map(bank.map(q => [q.id, q]));
+        const frozen = sess.qIds.map(id => byId.get(id)).filter(Boolean);
+        if (frozen.length > 0) return frozen;
+      }
+
+      if (base.length <= DAILY_LIMIT) {
+        sess.qIds = base.map(q => q.id);
+        return base;
+      }
       const seedStr = `${getTodayDateKey()}-${state.practiceFilter.course}-${state.practiceSetSeed || 0}`;
       let hash = 0;
       for (let i = 0; i < seedStr.length; i++) hash = ((hash << 5) - hash + seedStr.charCodeAt(i)) | 0;
       const wrongs = base.filter(q => state.wrongIds.includes(q.id));
       const rest = base.filter(q => !state.wrongIds.includes(q.id));
-      // Deterministic Fisher-Yates shuffle on rest so every daily set is fresh & balanced
       const arr = [...rest];
       let s = Math.abs(hash) + 1;
       for (let i = arr.length - 1; i > 0; i--) {
@@ -5962,7 +6905,9 @@
         const j = s % (i + 1);
         [arr[i], arr[j]] = [arr[j], arr[i]];
       }
-      return [...wrongs.slice(0, 3), ...arr].slice(0, DAILY_LIMIT);
+      const picked = [...wrongs.slice(0, 3), ...arr].slice(0, DAILY_LIMIT);
+      sess.qIds = picked.map(q => q.id);
+      return picked;
     }
 
     function renderPracticeView() {
@@ -6124,7 +7069,7 @@
                 </div>
               ` : `
                 <div class="space-y-3">
-                  ${q.rubric.map(r => `<label class="flex items-start gap-2.5 p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-sm cursor-pointer"><input type="checkbox" class="mt-0.5 shrink-0" /><span>${r}</span></label>`).join('')}
+                  ${q.rubric.map(r => `<label class="flex items-start gap-2.5 p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-sm cursor-pointer"><input type="checkbox" class="long-rubric-cb mt-0.5 shrink-0" /><span>${r}</span></label>`).join('')}
                   <div class="flex flex-wrap gap-2">
                     <button id="revealLongSolBtn" type="button" class="px-5 py-2 rounded-full text-xs font-bold bg-emerald-600 text-white m-ripple">展开标准步骤解析</button>
                     <button id="markLongWrongBtn" type="button" class="px-4 py-2 rounded-full text-xs font-bold border border-rose-300 text-rose-600 m-ripple">加入错题本</button>
@@ -6572,7 +7517,50 @@
         }
         renderApp();
       }));
-            document.querySelectorAll('[data-del-file]').forEach(btn => btn.addEventListener('click', async () => {
+                  // Dynamic GPA / Weighted Average Tracker bindings
+      const gpaTgt = document.getElementById('gpaTargetSlider');
+      if (gpaTgt) gpaTgt.addEventListener('input', () => {
+        ensureGradeTracker().targetAvg = Number(gpaTgt.value) || 70;
+        persistState();
+        updateGpaLiveDom();
+      });
+      const resetGpa = document.getElementById('resetGpaBtn');
+      if (resetGpa) resetGpa.addEventListener('click', () => {
+        state.gradeTracker = { targetAvg: 70, courses: DEFAULT_HAORAN_GRADES.map(c => ({ ...c, useAlt: false })) };
+        persistState();
+        showToast('已重置为 Haoran.Fu 当前实测成绩基线', 'info');
+        renderApp();
+      });
+      document.querySelectorAll('[data-gpa-known]').forEach(inp => inp.addEventListener('input', () => {
+        const gt = ensureGradeTracker();
+        const c = gt.courses.find(x => x.id === inp.dataset.gpaKnown);
+        if (c) {
+          c.useAlt = false;
+          c.knownScore = Math.max(0, Math.min(100, Number(inp.value) || 0));
+          persistState();
+          updateGpaLiveDom();
+        }
+      }));
+      document.querySelectorAll('[data-gpa-final]').forEach(inp => inp.addEventListener('input', () => {
+        const gt = ensureGradeTracker();
+        const c = gt.courses.find(x => x.id === inp.dataset.gpaFinal);
+        if (c) {
+          c.simFinal = Math.max(0, Math.min(100, Number(inp.value) || 0));
+          persistState();
+          updateGpaLiveDom();
+        }
+      }));
+      document.querySelectorAll('[data-gpa-alt]').forEach(btn => btn.addEventListener('click', () => {
+        const gt = ensureGradeTracker();
+        const c = gt.courses.find(x => x.id === btn.dataset.gpaAlt);
+        if (c) {
+          c.useAlt = !c.useAlt;
+          persistState();
+          renderApp();
+        }
+      }));
+
+      document.querySelectorAll('[data-del-file]').forEach(btn => btn.addEventListener('click', async () => {
         const fid = btn.dataset.delFile;
         await delFile(fid);
         libraryFiles = await getAllFiles();
@@ -6642,13 +7630,19 @@
       const libSearchEl = document.getElementById('libSearchInput');
       if (libSearchEl && !libSearchEl.dataset.v22Bound) {
         libSearchEl.dataset.v22Bound = '1';
-        libSearchEl.addEventListener('input', (e) => {
-          state.libraryFilter.search = e.target.value;
-          const pos = e.target.selectionStart;
-          persistState();
+        let libComposing = false;
+        const commitLibSearch = () => {
+          state.libraryFilter.search = libSearchEl.value;
+          const pos = libSearchEl.selectionStart;
           renderApp();
           const el2 = document.getElementById('libSearchInput');
           if (el2) { el2.focus(); try { el2.setSelectionRange(pos, pos); } catch (_) {} }
+        };
+        libSearchEl.addEventListener('compositionstart', () => { libComposing = true; });
+        libSearchEl.addEventListener('compositionend', () => { libComposing = false; commitLibSearch(); });
+        libSearchEl.addEventListener('input', (e) => {
+          if (libComposing || e.isComposing) return;
+          commitLibSearch();
         });
       }
       document.querySelectorAll('[data-open-section]').forEach(btn => btn.addEventListener('click', () => {
@@ -6687,13 +7681,21 @@
         speakExaminerPrompt(btn.dataset.speakVocab);
       }));
             const tocSearch = document.getElementById('tocSearchInput');
-      if (tocSearch) {
-        tocSearch.addEventListener('input', (e) => {
-          tocFilter = e.target.value;
+      if (tocSearch && !tocSearch.dataset.imeBound) {
+        tocSearch.dataset.imeBound = '1';
+        let tocComposing = false;
+        const commitTocSearch = () => {
+          tocFilter = tocSearch.value;
           const pos = tocSearch.selectionStart;
           renderApp();
           const el = document.getElementById('tocSearchInput');
-          if (el) { el.focus(); el.setSelectionRange(pos, pos); }
+          if (el) { el.focus(); try { el.setSelectionRange(pos, pos); } catch (_) {} }
+        };
+        tocSearch.addEventListener('compositionstart', () => { tocComposing = true; });
+        tocSearch.addEventListener('compositionend', () => { tocComposing = false; commitTocSearch(); });
+        tocSearch.addEventListener('input', (e) => {
+          if (tocComposing || e.isComposing) return;
+          commitTocSearch();
         });
       }
             document.querySelectorAll('[data-sec-check]').forEach(btn => {
@@ -6873,14 +7875,41 @@
         };
         document.querySelectorAll('[data-mcq-choice]').forEach(b => b.addEventListener('click', () => { const ok = Number(b.dataset.mcqChoice) === curQ.answer; fb(ok, ok ? '回答正确！' : '回答有误，已收入错题本'); }));
         document.querySelectorAll('[data-tf-choice]').forEach(b => b.addEventListener('click', () => { const ok = (b.dataset.tfChoice === 'true') === curQ.answer; fb(ok, ok ? '判断正确！' : '判断有误，已收入错题本'); }));
+        const normFill = (raw) => String(raw || '')
+          .replace(/[\u2212\u2013\u2014\uFE63\uFF0D]/g, '-')
+          .replace(/[\uFF10-\uFF19]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0))
+          .replace(/\s+/g, '')
+          .toLowerCase();
         const cf = document.getElementById('checkFillBtn');
         if (cf) cf.addEventListener('click', () => {
           const inps = Array.from(document.querySelectorAll('.fill-input'));
-          const ok = inps.every((el, idx) => curQ.blanks[idx].answer.includes(el.value.trim()));
-          fb(ok, ok ? '全部空位正确！（+4 分）' : '存在错误空位，按 Part C 规则计 0 分');
+          const ok = inps.length > 0 && inps.every((el, idx) => {
+            const val = normFill(el.value);
+            if (!val) return false;
+            return curQ.blanks[idx].answer.some(a => normFill(a) === val);
+          });
+          fb(ok, ok ? '全部空位正确！（+4 分）' : '存在错误或空白空位，按 Part C 规则计 0 分');
         });
         const rl = document.getElementById('revealLongSolBtn'), mw = document.getElementById('markLongWrongBtn');
-        if (rl) rl.addEventListener('click', () => fb(true, '标准步骤解析：'));
+        if (rl) rl.addEventListener('click', () => {
+          const cbs = Array.from(document.querySelectorAll('.long-rubric-cb'));
+          const checkedCnt = cbs.filter(c => c.checked).length;
+          const allChecked = cbs.length > 0 && checkedCnt === cbs.length;
+          if (allChecked) {
+            fb(true, `全部 ${cbs.length} 项评分要点已勾选，自评通过！标准步骤解析：`);
+          } else {
+            const sess = ensurePracticeSession();
+            sess.results[curQ.id] = { ok: false, at: Date.now() };
+            persistState();
+            const bx = document.getElementById('pracFeedbackBox');
+            if (bx) {
+              bx.className = 'p-4 rounded-2xl border text-sm leading-relaxed overflow-x-auto bg-amber-50 dark:bg-amber-950/30 border-amber-200 dark:border-amber-900';
+              bx.innerHTML = `<div class="font-bold mb-1">已勾选 ${checkedCnt}/${cbs.length} 项得分点（全勾才计为通过，未从错题本移除）· 标准步骤解析：</div><div>${curQ.explanation}</div>`;
+              bx.classList.remove('hidden');
+              renderMath(bx);
+            }
+          }
+        });
         if (mw) mw.addEventListener('click', () => { const sess = ensurePracticeSession(); sess.results[curQ.id] = { ok: false, at: Date.now() }; if (!state.wrongIds.includes(curQ.id)) state.wrongIds.push(curQ.id); persistState(); showToast('已加入错题本', 'warn'); renderApp(); });
         const pb = document.getElementById('pracPrevBtn'), nb = document.getElementById('pracNextBtn');
         if (pb) pb.addEventListener('click', () => { state.practiceIndex = (state.practiceIndex - 1 + list.length) % list.length; renderApp(); });
@@ -6941,7 +7970,7 @@
       if (lc) lc.addEventListener('change', () => { state.uploadTarget.course = lc.value; state.uploadTarget.chapterId = getChapterOpts(lc.value)[0].id; persistState(); renderApp(); });
       if (lch) lch.addEventListener('change', () => { state.uploadTarget.chapterId = lch.value; persistState(); });
       if (lfi) lfi.addEventListener('change', async e => await handleUpload(e.target.files, state.uploadTarget.course, state.uploadTarget.chapterId));
-      if (lsi) lsi.addEventListener('input', () => { state.libraryFilter.search = lsi.value; renderApp(); const el = document.getElementById('libSearchInput'); if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); } });
+      
       if (lfc) lfc.addEventListener('change', () => { state.libraryFilter.course = lfc.value; renderApp(); });
     }
 
@@ -6989,7 +8018,7 @@
     });
     const cornerBadge = document.getElementById('xmasCornerBadge');
     if (cornerBadge) {
-      const daysToXmas = Math.max(0, Math.ceil((new Date('2026-12-25T00:00:00').getTime() - Date.now()) / 86400000));
+      const daysToXmas = Math.max(0, Math.ceil((new Date('2026-12-25T00:00:00+08:00').getTime() - Date.now()) / 86400000));
       const lblEl = document.getElementById('xmasDaysLabel');
       if (lblEl) lblEl.textContent = daysToXmas > 0 ? `Winter Atelier · 距圣诞 ${daysToXmas} 天` : 'Merry Christmas · 圣诞快乐';
       cornerBadge.addEventListener('click', (e) => {
@@ -7002,7 +8031,7 @@
     const snowmanBtn = document.getElementById('xmasSnowmanBtn');
     if (snowmanBtn) {
       const wishes = [
-        '⛄ 小雪人给你打气：今天 12:30 SCW1 开口就稳稳 C1！',
+        '⛄ 小雪人给你打气：11/30 12:30 SCW1 收官大吉，双数学冲刺继续保持满分节奏！',
         '🦌 驯鹿特快：MTH028 特征值与填空满分正在派送中！',
         '🎁 圣诞礼盒剧透：考完两门数学，就安心过个超爽圣诞！',
         '🎄 叮叮当：MTH026 积分大题一步不漏，稳拿高分！'
@@ -7038,7 +8067,9 @@
       renderApp();
     });
     const f1LBtn = document.getElementById('f1LaunchBtn');
-    if (f1LBtn) f1LBtn.addEventListener('click', toggleF1Sprint);
+    if (f1LBtn) f1LBtn.addEventListener('click', () => { getF1AudioCtx(); toggleF1Sprint(); });
+    const f1RevBtn = document.getElementById('f1RevSoundBtn');
+    if (f1RevBtn) f1RevBtn.addEventListener('click', () => { playF1EngineRoar('launch'); showToast('🏎️ APXGP V10 引擎轰鸣就绪！', 'info'); });
     const f1RBtn = document.getElementById('f1ResetLapBtn');
     if (f1RBtn) f1RBtn.addEventListener('click', resetF1Sprint);
     document.getElementById('mobileMenuBtn').addEventListener('click', () => document.getElementById('mobileNav').classList.toggle('hidden'));
@@ -7078,6 +8109,23 @@
       }, 60000);
     }
     
+    
+    if (!window.__pracArrowKeysBound) {
+      window.__pracArrowKeysBound = true;
+      window.addEventListener('keydown', (e) => {
+        if (state.view !== 'practice') return;
+        const ae = document.activeElement;
+        if (ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA' || ae.tagName === 'SELECT' || ae.isContentEditable)) return;
+        if (e.key === 'ArrowLeft') {
+          const pb = document.getElementById('pracPrevBtn');
+          if (pb) { e.preventDefault(); pb.click(); }
+        } else if (e.key === 'ArrowRight') {
+          const nb = document.getElementById('pracNextBtn') || document.getElementById('finishPracSetBtn');
+          if (nb) { e.preventDefault(); nb.click(); }
+        }
+      });
+    }
+
     window.addEventListener('load', async () => {
       document.documentElement.classList.toggle('dark', state.theme === 'dark');
       document.getElementById('themeIcon').setAttribute('data-lucide', state.theme === 'dark' ? 'sun' : 'moon');
@@ -7091,6 +8139,388 @@
       setTimeout(() => syncAllGlassSliders(true), 120);
       setTimeout(() => syncAllGlassSliders(true), 350);
     });
+  
+
+    // =========================================================================
+    // HAUTE HORLOGERIE SKELETON TOURBILLON MILLISECOND CHRONOMETER (ALL THEMES)
+    // =========================================================================
+    const HOROLOGY_TZ_LABELS = {
+      'Asia/Shanghai': '中国上海 · UTC+08:00',
+      'Europe/London': '英国伦敦 · 银石时间',
+      'Europe/Zurich': '瑞士苏黎世 · 制表时区',
+      'Europe/Monaco': '摩纳哥 · 蒙特卡洛',
+      'America/New_York': '美国纽约 · 美东时间',
+      'America/Los_Angeles': '美国洛杉矶 · 太平洋时间',
+      'Asia/Tokyo': '日本东京 · 铃鹿时间',
+      'Asia/Singapore': '新加坡 · UTC+08:00',
+      'Australia/Sydney': '澳大利亚悉尼',
+      'UTC': 'UTC · 协调世界时'
+    };
+
+    function getHorologyTz() {
+      return (state && state.clockTimezone) || 'Asia/Shanghai';
+    }
+
+    function getZonedTimeParts(date, tz) {
+      try {
+        const fmt = new Intl.DateTimeFormat('en-GB', {
+          timeZone: tz,
+          year: 'numeric', month: '2-digit', day: '2-digit',
+          weekday: 'short',
+          hour: '2-digit', minute: '2-digit', second: '2-digit',
+          hour12: false
+        });
+        const parts = {};
+        fmt.formatToParts(date).forEach(p => { parts[p.type] = p.value; });
+        const h = parseInt(parts.hour, 10) % 24;
+        const m = parseInt(parts.minute, 10);
+        const s = parseInt(parts.second, 10);
+        const ms = date.getMilliseconds();
+        const wkMap = { Mon: '周一', Tue: '周二', Wed: '周三', Thu: '周四', Fri: '周五', Sat: '周六', Sun: '周日' };
+        return {
+          year: parts.year, month: parts.month, day: parts.day,
+          weekdayZh: wkMap[parts.weekday] || parts.weekday,
+          h, m, s, ms
+        };
+      } catch (_) {
+        const ms = date.getMilliseconds();
+        return {
+          year: String(date.getFullYear()), month: String(date.getMonth()+1).padStart(2,'0'), day: String(date.getDate()).padStart(2,'0'),
+          weekdayZh: '', h: date.getHours(), m: date.getMinutes(), s: date.getSeconds(), ms
+        };
+      }
+    }
+
+    function drawSkeletonGear(ctx, cx, cy, r, teeth, angle, metalFill, strokeCol, holeRatio = 0.28, spokes = 5) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(angle);
+      const outerR = r + Math.max(1.8, r * 0.13);
+      const innerR = r - Math.max(1.2, r * 0.08);
+      ctx.beginPath();
+      const step = (Math.PI * 2) / teeth;
+      for (let i = 0; i < teeth; i++) {
+        const a0 = i * step;
+        const a1 = a0 + step * 0.22;
+        const a2 = a0 + step * 0.48;
+        const a3 = a0 + step * 0.72;
+        if (i === 0) ctx.moveTo(Math.cos(a0) * innerR, Math.sin(a0) * innerR);
+        else ctx.lineTo(Math.cos(a0) * innerR, Math.sin(a0) * innerR);
+        ctx.lineTo(Math.cos(a1) * outerR, Math.sin(a1) * outerR);
+        ctx.lineTo(Math.cos(a2) * outerR, Math.sin(a2) * outerR);
+        ctx.lineTo(Math.cos(a3) * innerR, Math.sin(a3) * innerR);
+      }
+      ctx.closePath();
+      ctx.fillStyle = metalFill;
+      ctx.fill();
+      ctx.lineWidth = Math.max(0.6, r * 0.04);
+      ctx.strokeStyle = strokeCol;
+      ctx.stroke();
+
+      // Openworked skeleton spokes cutout
+      const rimInner = r * 0.74;
+      const hubR = r * holeRatio;
+      if (rimInner > hubR + 2) {
+        ctx.save();
+        ctx.globalCompositeOperation = 'destination-out';
+        for (let k = 0; k < spokes; k++) {
+          const sa = (k * Math.PI * 2) / spokes + 0.16;
+          const ea = ((k + 1) * Math.PI * 2) / spokes - 0.16;
+          ctx.beginPath();
+          ctx.arc(0, 0, rimInner, sa, ea);
+          ctx.arc(0, 0, hubR + Math.max(1.2, r * 0.08), ea, sa, true);
+          ctx.closePath();
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      // Central ruby jewel bearing
+      ctx.beginPath();
+      ctx.arc(0, 0, Math.max(1.4, hubR * 0.62), 0, Math.PI * 2);
+      ctx.fillStyle = '#c8102e';
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(-hubR * 0.15, -hubR * 0.15, Math.max(0.6, hubR * 0.22), 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255,220,230,0.8)';
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawHorologyCanvas(canvas, tParts, isLarge = false) {
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+      const w = canvas.width;
+      const h = canvas.height;
+      const cx = w / 2;
+      const cy = h / 2;
+      const R = Math.min(w, h) * 0.46;
+
+      const isF1 = document.body.classList.contains('f1-theme');
+      const isXmas = document.body.classList.contains('xmas');
+      const isDark = document.documentElement.classList.contains('dark') || isF1;
+
+      const palette = isF1
+        ? { bezel1: '#d4af37', bezel2: '#5c4814', dial1: '#141722', dial2: '#07090e', gold: '#d4af37', steel: '#94a3b8', rose: '#c98a5b', hand: '#f8fafc', sec: '#c8102e', tick: 'rgba(212,175,55,0.62)' }
+        : isXmas
+        ? { bezel1: '#e0a96d', bezel2: '#6b4226', dial1: '#14261f', dial2: '#091410', gold: '#e0a96d', steel: '#cbd5e1', rose: '#d4846a', hand: '#fef3c7', sec: '#e11d48', tick: 'rgba(224,169,109,0.68)' }
+        : isDark
+        ? { bezel1: '#cbd5e1', bezel2: '#475569', dial1: '#131926', dial2: '#090d16', gold: '#c9a96e', steel: '#94a3b8', rose: '#64748b', hand: '#f8fafc', sec: '#38bdf8', tick: 'rgba(203,213,225,0.55)' }
+        : { bezel1: '#94a3b8', bezel2: '#334155', dial1: '#1e293b', dial2: '#0f172a', gold: '#d4af37', steel: '#cbd5e1', rose: '#b88a5a', hand: '#f8fafc', sec: '#38bdf8', tick: 'rgba(226,232,240,0.58)' };
+
+      ctx.clearRect(0, 0, w, h);
+
+      // 1. Metallic Chamfered Bezel
+      const bezelGrad = ctx.createLinearGradient(cx - R, cy - R, cx + R, cy + R);
+      bezelGrad.addColorStop(0, palette.bezel1);
+      bezelGrad.addColorStop(0.5, palette.bezel2);
+      bezelGrad.addColorStop(1, palette.bezel1);
+      ctx.beginPath();
+      ctx.arc(cx, cy, R * 1.04, 0, Math.PI * 2);
+      ctx.fillStyle = bezelGrad;
+      ctx.fill();
+
+      // 2. Deep Sunburst Dial Plate
+      const dialGrad = ctx.createRadialGradient(cx - R * 0.2, cy - R * 0.25, R * 0.05, cx, cy, R);
+      dialGrad.addColorStop(0, palette.dial1);
+      dialGrad.addColorStop(1, palette.dial2);
+      ctx.beginPath();
+      ctx.arc(cx, cy, R * 0.96, 0, Math.PI * 2);
+      ctx.fillStyle = dialGrad;
+      ctx.fill();
+
+      // Clip inside dial for skeleton mechanical movement
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy, R * 0.93, 0, Math.PI * 2);
+      ctx.clip();
+
+      // Continuous high-precision time in seconds
+      const secFloat = tParts.s + tParts.ms / 1000;
+      const minFloat = tParts.m + secFloat / 60;
+      const hrFloat = (tParts.h % 12) + minFloat / 60;
+      const tNow = performance.now() / 1000;
+
+      // 3. 5 Mathematically Meshed Skeleton Gears (counter-rotating ratios)
+      // Mainspring Barrel (top-left, 18T, slow torque)
+      drawSkeletonGear(ctx, cx - R * 0.36, cy - R * 0.28, R * 0.29, 18, tNow * 0.18, 'rgba(212,175,55,0.28)', palette.gold, 0.26, 6);
+      // Center Wheel (center, 16T, meshed opposite)
+      drawSkeletonGear(ctx, cx, cy, R * 0.24, 16, -tNow * 0.18 * (18 / 16) + 0.15, 'rgba(148,163,184,0.26)', palette.steel, 0.28, 5);
+      // Third Wheel (top-right, 12T, meshed opposite)
+      drawSkeletonGear(ctx, cx + R * 0.38, cy - R * 0.24, R * 0.20, 12, tNow * 0.18 * (18 / 12), 'rgba(201,138,91,0.30)', palette.rose, 0.28, 5);
+      // Fourth Wheel (mid-left, 14T)
+      drawSkeletonGear(ctx, cx - R * 0.42, cy + R * 0.22, R * 0.18, 14, -tNow * 0.42, 'rgba(148,163,184,0.24)', palette.steel, 0.30, 4);
+      // Escape Wheel (mid-right, 15T, fast crisp rotation)
+      drawSkeletonGear(ctx, cx + R * 0.42, cy + R * 0.22, R * 0.16, 15, tNow * 1.15, 'rgba(212,175,55,0.34)', palette.gold, 0.30, 4);
+
+      // 4. 60-Second Flying Tourbillon Cage at 6 o'clock (with 4Hz Balance Wheel & Ruby)
+      const tx = cx;
+      const ty = cy + R * 0.40;
+      const tr = R * 0.27;
+      // Tourbillon recessed aperture
+      ctx.beginPath();
+      ctx.arc(tx, ty, tr * 1.06, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(0,0,0,0.48)';
+      ctx.fill();
+      ctx.lineWidth = isLarge ? 1.4 : 0.9;
+      ctx.strokeStyle = palette.gold;
+      ctx.stroke();
+
+      // Oscillating Balance Wheel (4Hz = 28,800 vph harmonic swing)
+      const oscAngle = Math.sin(tNow * 25.1327) * 0.95;
+      ctx.save();
+      ctx.translate(tx, ty);
+      ctx.rotate(oscAngle);
+      ctx.beginPath();
+      ctx.arc(0, 0, tr * 0.72, 0, Math.PI * 2);
+      ctx.lineWidth = isLarge ? 2.2 : 1.2;
+      ctx.strokeStyle = palette.gold;
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(-tr * 0.72, 0); ctx.lineTo(tr * 0.72, 0);
+      ctx.lineWidth = isLarge ? 1.3 : 0.8;
+      ctx.strokeStyle = palette.gold;
+      ctx.stroke();
+      // Blued-steel Breguet hairspring spiral
+      ctx.beginPath();
+      for (let a = 0; a < Math.PI * 5; a += 0.35) {
+        const sr = (a / (Math.PI * 5)) * tr * 0.45 * (1 + Math.sin(tNow * 25.1327) * 0.06);
+        const sx = Math.cos(a) * sr, sy = Math.sin(a) * sr;
+        if (a === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
+      }
+      ctx.lineWidth = isLarge ? 0.9 : 0.55;
+      ctx.strokeStyle = '#60a5fa';
+      ctx.stroke();
+      ctx.restore();
+
+      // Rotating 3-Arm Tourbillon Carriage (1 revolution per 60 seconds)
+      const cageAngle = (secFloat / 60) * Math.PI * 2;
+      ctx.save();
+      ctx.translate(tx, ty);
+      ctx.rotate(cageAngle);
+      for (let i = 0; i < 3; i++) {
+        const a = (i * Math.PI * 2) / 3;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(Math.cos(a) * tr * 0.95, Math.sin(a) * tr * 0.95);
+        ctx.lineWidth = isLarge ? 1.8 : 1.0;
+        ctx.strokeStyle = palette.steel;
+        ctx.stroke();
+      }
+      // Central Tourbillon Ruby
+      ctx.beginPath();
+      ctx.arc(0, 0, isLarge ? 4.2 : 2.2, 0, Math.PI * 2);
+      ctx.fillStyle = '#c8102e';
+      ctx.fill();
+      ctx.restore();
+
+      ctx.restore(); // end dial clip
+
+      // 5. Chapter Ring & 60 Precision Ticks + Baton Indices
+      for (let i = 0; i < 60; i++) {
+        const a = (i / 60) * Math.PI * 2 - Math.PI / 2;
+        const isMajor = i % 5 === 0;
+        const isCardinal = i % 15 === 0;
+        const r1 = R * (isCardinal ? 0.77 : isMajor ? 0.81 : 0.87);
+        const r2 = R * 0.92;
+        ctx.beginPath();
+        ctx.moveTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1);
+        ctx.lineTo(cx + Math.cos(a) * r2, cy + Math.sin(a) * r2);
+        ctx.lineWidth = isCardinal ? (isLarge ? 2.6 : 1.5) : isMajor ? (isLarge ? 1.6 : 1.0) : (isLarge ? 0.7 : 0.45);
+        ctx.strokeStyle = isMajor ? palette.gold : palette.tick;
+        ctx.stroke();
+      }
+
+      // 6. Faceted Dauphine Hour & Minute Hands
+      const drawDauphine = (angle, len, baseW, color) => {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(angle - Math.PI / 2);
+        ctx.beginPath();
+        ctx.moveTo(-len * 0.14, 0);
+        ctx.lineTo(0, -baseW);
+        ctx.lineTo(len, 0);
+        ctx.lineTo(0, baseW);
+        ctx.closePath();
+        ctx.fillStyle = color;
+        ctx.shadowColor = 'rgba(0,0,0,0.55)';
+        ctx.shadowBlur = isLarge ? 6 : 3;
+        ctx.fill();
+        ctx.restore();
+      };
+
+      drawDauphine((hrFloat / 12) * Math.PI * 2, R * 0.50, isLarge ? 4.8 : 2.6, palette.hand);
+      drawDauphine((minFloat / 60) * Math.PI * 2, R * 0.72, isLarge ? 3.5 : 1.9, palette.hand);
+
+      // 7. Continuous Mechanical Sweeping Seconds Hand
+      const secAngle = (secFloat / 60) * Math.PI * 2 - Math.PI / 2;
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(secAngle);
+      ctx.beginPath();
+      ctx.moveTo(-R * 0.18, 0);
+      ctx.lineTo(R * 0.84, 0);
+      ctx.lineWidth = isLarge ? 1.5 : 0.9;
+      ctx.strokeStyle = palette.sec;
+      ctx.stroke();
+      ctx.restore();
+
+      // Center pinion cap
+      ctx.beginPath();
+      ctx.arc(cx, cy, isLarge ? 5.2 : 2.8, 0, Math.PI * 2);
+      ctx.fillStyle = palette.gold;
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(cx, cy, isLarge ? 2.2 : 1.2, 0, Math.PI * 2);
+      ctx.fillStyle = '#090b10';
+      ctx.fill();
+    }
+
+    let __horologyRafId = null;
+    function startHorologyLoop() {
+      if (__horologyRafId) cancelAnimationFrame(__horologyRafId);
+      const tick = () => {
+        const now = new Date();
+        const tz = getHorologyTz();
+        const p = getZonedTimeParts(now, tz);
+        const hh = String(p.h).padStart(2, '0');
+        const mm = String(p.m).padStart(2, '0');
+        const ss = String(p.s).padStart(2, '0');
+        const mmm = String(p.ms).padStart(3, '0');
+
+        const mainEl = document.getElementById('horologyMainClock');
+        const msEl = document.getElementById('horologyMsPart');
+        const dateEl = document.getElementById('horologyDateLine');
+        if (mainEl) mainEl.textContent = `${hh}:${mm}:${ss}`;
+        if (msEl) msEl.textContent = `.${mmm}`;
+        if (dateEl) dateEl.textContent = `${p.year}年${p.month}月${p.day}日 ${p.weekdayZh} · ${HOROLOGY_TZ_LABELS[tz] || tz}`;
+
+        const miniCanvas = document.getElementById('horologyMiniCanvas');
+        if (miniCanvas) drawHorologyCanvas(miniCanvas, p, false);
+
+        const loupeModal = document.getElementById('horologyLoupeModal');
+        if (loupeModal && !loupeModal.classList.contains('hidden')) {
+          const lc = document.getElementById('horologyLoupeCanvas');
+          drawHorologyCanvas(lc, p, true);
+          const lt = document.getElementById('horologyLoupeTime');
+          const lm = document.getElementById('horologyLoupeMeta');
+          if (lt) lt.innerHTML = `${hh}:${mm}:${ss}<span class="text-lg text-amber-400">.${mmm}</span>`;
+          if (lm) lm.textContent = `${p.year}/${p.month}/${p.day} ${p.weekdayZh} · ${HOROLOGY_TZ_LABELS[tz] || tz}`;
+        }
+
+        __horologyRafId = requestAnimationFrame(tick);
+      };
+      __horologyRafId = requestAnimationFrame(tick);
+    }
+
+    function bindHorologyControls() {
+      const tzSel = document.getElementById('horologyTzSelect');
+      if (tzSel) {
+        tzSel.value = getHorologyTz();
+        tzSel.onchange = () => {
+          state.clockTimezone = tzSel.value;
+          persistState();
+          showToast(`🕰️ 精密时计已切换至 ${HOROLOGY_TZ_LABELS[tzSel.value] || tzSel.value}`, 'info');
+        };
+      }
+      const openLoupe = () => {
+        const m = document.getElementById('horologyLoupeModal');
+        if (m) { m.classList.remove('hidden'); m.classList.add('flex'); }
+      };
+      const openBtn1 = document.getElementById('openHorologyLoupeBtn');
+      const openBtn2 = document.getElementById('horologyLoupeTextBtn');
+      if (openBtn1) openBtn1.onclick = openLoupe;
+      if (openBtn2) openBtn2.onclick = openLoupe;
+    }
+
+    // =========================================================================
+    // Smooth Section Heading Scroll Helper & Horology Loupe Initialization
+    window.scrollToSectionHeading = function(keyword) {
+      const headings = Array.from(document.querySelectorAll('h2, h3'));
+      const target = headings.find(h => (h.textContent || '').includes(keyword));
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+
+    (function initHorologyLoupeAndClock() {
+      const closeLoupeBtn = document.getElementById('closeHorologyLoupeBtn');
+      const loupeModal = document.getElementById('horologyLoupeModal');
+      if (closeLoupeBtn && loupeModal) {
+        closeLoupeBtn.addEventListener('click', () => {
+          loupeModal.classList.add('hidden');
+          loupeModal.classList.remove('flex');
+        });
+        loupeModal.addEventListener('click', (e) => {
+          if (e.target === loupeModal) {
+            loupeModal.classList.add('hidden');
+            loupeModal.classList.remove('flex');
+          }
+        });
+      }
+      bindHorologyControls();
+      startHorologyLoop();
+    })();
+
   </script>
 </body>
 </html>
