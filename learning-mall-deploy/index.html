@@ -3531,13 +3531,38 @@
       if (file.course && file.course !== course) return {score:0, reason:''};
       if (file.isUserUpload) {
         const page = findUploadSourcePage(file,section);
-        if (page) return {score:90, reason:'正文对应 · ' + uploadSourceLabel(file,page)};
-        return file.chapterId === section.id ? {score:60, reason:'本节上传'} : {score:0, reason:''};
+        if (page) return {score:110, reason:'正文对应 · ' + uploadSourceLabel(file,page)};
+        if (file.chapterId === section.id) return {score:85, reason:'本节上传'};
+        const legacyChapter = section.chapterId?.replace(/-c(\d)/, '-ch$1');
+        const chapter = COURSES[course]?.chapters.find(ch => ch.id === section.chapterId);
+        if ([section.chapterId,legacyChapter].filter(Boolean).includes(file.chapterId) ||
+            chapter?.sections.some(item => item.id === file.chapterId)) {
+          return {score:60, reason:'本章上传'};
+        }
       }
       const point = sectionSourcePoint(file,section);
-      if (!point) return {score:0, reason:''};
-      return {score:file.kind === 'textbook' ? 90 : /syllabus/i.test(file.name) ? 70 : 100,
+      if (point) return {score:file.kind === 'textbook' ? 90 : /syllabus/i.test(file.name) ? 88 : 100,
         reason:file.kind === 'textbook' ? '原版教材' : /syllabus/i.test(file.name) ? '教学大纲' : '正文对应 ' + section.code};
+      if (file.kind === 'textbook') return {score:55, reason:'原版教材'};
+      if (/syllabus|教学大纲/i.test(file.name)) return {score:50, reason:'教学大纲'};
+
+      const pageTitles = (file.extractedPages || []).map(p => p.title);
+      const authoredNotes = Object.values(file.parts || {});
+      const terms = [file.name,file.topics,...pageTitles,...authoredNotes].filter(Boolean).join(' ').toLowerCase();
+      const keys = section.sourceKeys || [...extractSectionNumbersFromText(section.code)];
+      const fileKeys = extractSectionNumbersFromText(terms);
+      const matchingKey = keys.find(key => fileKeys.has(key));
+      if (matchingKey) return {score:75, reason:'资料提及 §' + matchingKey};
+
+      const title = [section.title,section.enTitle].join(' ').toLowerCase();
+      const related = AUTO_SEMANTIC_RULES.some(rule =>
+        rule.keys.some(word => title.includes(word)) && rule.keys.some(word => terms.includes(word)));
+      if (related) return {score:65, reason:'主题相关'};
+
+      const chapters = new Set(keys.map(key => key.split('.')[0]));
+      const sameChapter = COURSE_SOURCE_INDEX[file.id]?.points.some(p => chapters.has(p.key.split('.')[0])) ||
+        [...chapters].some(num => new RegExp(`(?:ch|chapter|第)\\s*0?${num}(?!\\d)`, 'i').test(file.name));
+      return sameChapter ? {score:55, reason:'同章节资料'} : {score:0, reason:''};
     }
 
     function autoRetrieveCoursewareForSection(courseKey, sec) {
@@ -3554,7 +3579,7 @@
     function autoRetrieveSectionsForFile(file) {
       if (!COURSES[file.course] || file.kind === 'textbook' || /syllabus|教学大纲/i.test(file.name)) return [];
       return getAllSections(file.course).map(sec => ({sec, ...scoreFileForSection(file,file.course,sec)}))
-        .filter(hit => hit.score >= 70).slice(0,8);
+        .filter(hit => hit.score >= 70).sort((a,b) => b.score-a.score).slice(0,8);
     }
 
     function buildDynamic4PartGuide(fileObj, section) {
@@ -5171,7 +5196,7 @@
 
     function getAllSections(ck) {
       if (!COURSES[ck]) return [];
-      return COURSES[ck].chapters.flatMap(ch => ch.sections.map(sec => ({ ...sec, chapterCode: ch.code, chapterTitle: ch.title })));
+      return COURSES[ck].chapters.flatMap(ch => ch.sections.map(sec => ({ ...sec, chapterId: ch.id, chapterCode: ch.code, chapterTitle: ch.title })));
     }
     function getChapterOpts(ck) {
       if (ck === 'mth026' || ck === 'mth028') return getAllSections(ck).map(s => ({ id: s.id, label: `${s.code} ${s.title}` }));
@@ -6636,6 +6661,18 @@
         .replace(/\n/g, '<br>');
     }
 
+    function sectionResourceLink(file, section) {
+      if (file.isUserUpload) {
+        const page = section && findUploadSourcePage(file,section);
+        const sectionAttr = page ? ` data-preview-section="${escapeHtml(section.id)}"` : '';
+        return `<button type="button" data-preview-file="${escapeHtml(file.id)}"${sectionAttr} class="${sourcePill}">${page ? uploadSourceLabel(file,page) : '预览原件'}</button>`;
+      }
+      const point = section && sectionSourcePoint(file,section);
+      const label = point ? (file.kind === 'textbook' ? '读教材 · ' : '') + sourcePointLabel(file.id,point) :
+        file.kind === 'textbook' ? '教材目录' : '查看原件';
+      return sourceEntry(file.id,point,label,sourcePill);
+    }
+
     function renderCourseView(courseKey) {
       const course = COURSES[courseKey];
       const allSecs = getAllSections(courseKey);
@@ -6647,7 +6684,8 @@
       const nextSec = activeIdx < allSecs.length - 1 ? allSecs[activeIdx + 1] : null;
       const ms = state.mastery[sec.id] || 'todo';
       const exOpen = state.lectureExamplesOpen !== false;
-      const boundFiles = autoRetrieveCoursewareForSection(courseKey, sec);
+      const boundFiles = subView === 'reader' ? autoRetrieveCoursewareForSection(courseKey, sec) : [];
+      const allCourseFiles = subView === 'reader' ? getAllCoursewarePool().filter(f => f.course === courseKey) : [];
       const qFilter = (tocFilter || '').trim().toLowerCase();
       const vids = CURATED_VIDEOS[courseKey] || { featured: [], byChapter: {} };
       const chapVids = (vids.byChapter && vids.byChapter[sec.chapterId]) || [];
@@ -6917,12 +6955,12 @@
             <!-- 6. Secondary PPT Drawer -->
             <details open class="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/40 overflow-hidden">
               <summary class="cursor-pointer px-4 py-3 text-xs font-bold text-slate-700 dark:text-slate-300 flex items-center justify-between select-none">
-                <span>🔍 本节课件与原版教材（命中 ${boundFiles.length} 份）</span>
+                <span>🔍 本节课件与原版教材（相关 ${boundFiles.length} 份）</span>
                 <span class="text-[11px] opacity-70">点击收起或展开</span>
               </summary>
               <div class="px-4 pb-4 pt-3 border-t border-slate-200/70 dark:border-slate-800 space-y-3">
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                  <span class="text-xs text-slate-500">点击页码查看原件。本节上传的文件也可以在这里打开。</span>
+                  <span class="text-xs text-slate-500">有页码的按钮可直接定位。其余相关资料可打开原件。</span>
                   <label class="cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-blue-600 text-white m-ripple">
                     <i data-lucide="upload" class="w-3.5 h-3.5"></i>
                     <span>上传补充 PDF/PPT</span>
@@ -6932,9 +6970,7 @@
                 ${boundFiles.length ? `
                   <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
                     ${boundFiles.map(f => {
-                      const guide = buildDynamic4PartGuide(f,sec);
-                      const point = sectionSourcePoint(f,sec);
-                      const uploadPage = f.isUserUpload ? findUploadSourcePage(f,sec) : null;
+                      const guide = buildDynamic4PartGuide(f,sectionSourcePoint(f,sec) ? sec : undefined);
                       return `
                         <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/85 dark:border-slate-800 space-y-2 min-w-0">
                           <div class="flex items-start justify-between gap-2">
@@ -6947,8 +6983,8 @@
                               <div class="text-[11px] text-slate-500">${escapeHtml(f.sizeLabel || (f.size ? formatBytes(f.size) : ''))}</div>
                             </div>
                             <div class="flex max-w-[50%] flex-wrap items-center justify-end gap-1.5">
-                              ${point ? sourceEntry(f.id,point,(f.kind === 'textbook' ? '读教材 · ' : '') + sourcePointLabel(f.id,point),sourcePill) : ''}
-                              ${f.isUserUpload ? `<button type="button" data-preview-file="${escapeHtml(f.id)}" data-preview-section="${escapeHtml(sec.id)}" class="${sourcePill}">${uploadPage ? uploadSourceLabel(f,uploadPage) : '预览原件'}</button>` : ''}
+                              ${sectionResourceLink(f,sec)}
+                              ${!f.isUserUpload ? `<button type="button" data-open-courseware-prof="${escapeHtml(f.id)}" class="${sourceOutlinePill}">资料导读</button>` : ''}
                             </div>
                           </div>
                           ${guide && guide.p2 ? `<div class="text-[11px] text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-950/60 rounded-lg px-2.5 py-1.5 leading-relaxed"><strong class="text-slate-800 dark:text-slate-100">速通要点：</strong>${escapeHtml(guide.p2)}</div>` : ''}
@@ -6956,7 +6992,16 @@
                       `;
                     }).join('')}
                   </div>
-                ` : `<div class="text-xs text-slate-400">暂无匹配课件，可点击右上角上传本地 PDF/PPT 自动识别关联。</div>`}
+                ` : `<p class="text-xs text-slate-500">可在下方打开本课程的完整资料列表。</p>`}
+                <details id="allCourseResources" class="rounded-xl border p-3">
+                  <summary class="cursor-pointer text-sm font-bold">查看本课程全部资料（${allCourseFiles.length} 份）</summary>
+                  <ul class="mt-2 grid grid-cols-1 gap-2 md:grid-cols-2">
+                    ${allCourseFiles.map(f => `<li class="flex flex-wrap items-center justify-between gap-2 rounded-lg border p-2 text-xs">
+                      <span class="min-w-0 break-words font-semibold">${escapeHtml(f.name)}</span>
+                      ${sectionResourceLink(f,sec)}
+                    </li>`).join('')}
+                  </ul>
+                </details>
               </div>
             </details>
 
