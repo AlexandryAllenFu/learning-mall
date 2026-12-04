@@ -5,6 +5,7 @@ const assets = globalThis.CalculusOfflineAssets;
 const root = self.registration.scope;
 const absolute = path => new URL(path, root).href;
 const courseEntry = absolute('calculus.html');
+const formerHome = absolute('index.html');
 const manifestURL = absolute('offline-assets.js');
 const coreName = 'mth026-core-' + assets.version;
 const materialsName = 'mth026-materials-' + assets.materialVersion;
@@ -63,8 +64,28 @@ self.addEventListener('install', event => {
 
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
+    // Older workers used the archived calculus app as the project homepage.
+    // Remove just those two stale shell keys and preserve the offline materials.
+    const retiredHomeKeys = await Promise.allSettled((await caches.keys())
+      .filter(name => name.startsWith('mth026-core-') && name !== coreName)
+      .map(async name => {
+        const cache = await caches.open(name);
+        const removed = await Promise.all([cache.delete(formerHome), cache.delete(root)]);
+        return removed.some(Boolean);
+      }));
     await Promise.allSettled([prune('mth026-core-', coreName), prune('mth026-materials-', materialsName)]);
     await self.clients.claim();
+    if (retiredHomeKeys.some(result => result.status === 'fulfilled' && result.value)) {
+      const windows = await self.clients.matchAll({type:'window'});
+      for (const client of windows) {
+        const url = new URL(client.url);
+        if (url.href === root || url.href === formerHome) {
+          // Navigation can dispatch a fetch to the newly activated worker.
+          // Let activation finish without waiting for that navigation.
+          client.navigate(root).catch(() => {});
+        }
+      }
+    }
   })());
 });
 
