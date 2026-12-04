@@ -1732,6 +1732,8 @@
   },
   {
     "id": "up-mth026-pq5",
+    "submissionStatus": "graded",
+    "dueKind": "closes",
     "category": "upcoming",
     "course": "MTH026",
     "title": "Practice Quiz 5（已做 88.89 · 不计分）",
@@ -1765,6 +1767,7 @@
   },
   {
     "id": "up-mth028-sample",
+    "dueKind": "watch",
     "category": "upcoming",
     "course": "MTH028",
     "title": "MTH028 官方期末样卷预计上传（12/05–06）",
@@ -1989,10 +1992,18 @@
       let countdownText = '待公布时间';
       let urgency = 'normal';
 
-      if (isUserDone) {
+      if (d.submissionStatus === 'graded' || d.submissionStatus === 'submitted') {
+        liveStatus = 'done';
+        countdownText = d.submissionStatus === 'graded' ? '已提交并出分' : '已提交';
+        urgency = 'done';
+      } else if (isUserDone) {
         liveStatus = 'done';
         countdownText = '已手动勾选完成';
         urgency = 'done';
+      } else if (d.dueKind === 'closes' || d.dueKind === 'watch') {
+        liveStatus = 'unscheduled';
+        countdownText = d.dueKind === 'watch' ? '预计发布 · 待核实' : dueMs !== null && nowMs >= dueMs ? '入口已关闭' : '入口开放中';
+        urgency = 'muted';
       } else if (dueMs === null) {
         liveStatus = 'unscheduled';
         countdownText = '未设截止';
@@ -4133,7 +4144,51 @@
 ];
 
 
-    const QUESTIONS = [{"id":"q-m26-1","course":"MTH026","part":"Part A · 单选（3分）","type":"mcq","chapter":"Ch2","prompt":"Evaluate: $$\\lim_{x\\to -\\infty} \\frac{\\sqrt{9x^2 - 2x}}{2x + 5}$$","options":["$\\frac{3}{2}$","$-\\frac{3}{2}$","$\\frac{9}{2}$","DNE"],"answer":1,"explanation":"Since $x<0$, $\\sqrt{x^2}=-x$, giving $\\frac{-\\sqrt{9-2/x}}{2+5/x}\\to -\\frac{3}{2}$."},{"id":"q-m26-3","course":"MTH026","part":"Part A · 单选（3分）","type":"mcq","chapter":"Ch5","prompt":"If $g(x) = \\int_{x^2}^{5} \\sin(t^3)\\,dt$, find $g'(x)$.","options":["$2x\\sin(x^6)$","$-2x\\sin(x^6)$","$-\\sin(x^6)$","$3x^2\\cos(x^6)$"],"answer":1,"explanation":"Swap limits: $g(x)=-\\int_5^{x^2}\\sin(t^3)\\,dt \\implies g'(x)=-2x\\sin(x^6)$."},{"id":"q-m26-6","course":"MTH026","part":"Part B · 综合大题（步骤自查）","type":"long","chapter":"Ch5","prompt":"Evaluate with full steps: $$\\int_0^1 x e^{2x}\\,dx$$","rubric":["选取 $u=x,\\ dv=e^{2x}\\,dx$","正确求得 $v=\\frac{1}{2}e^{2x}$","写出分部公式并代入上下限得 $\\frac{e^2+1}{4}$"],"explanation":"$\\left[\\frac{x}{2}e^{2x}\\right]_0^1 - \\frac{1}{2}\\int_0^1 e^{2x}\\,dx = \\frac{e^2}{2} - \\frac{e^2-1}{4} = \\frac{e^2+1}{4}$."},{"id":"q-m28-2","course":"MTH028","part":"Part A · 判断（2分）","type":"tf","chapter":"§3.1–3.2","prompt":"True or False: If $A$ is $4\\times 4$ with $\\det(A)=3$, then $\\det(2A)=6$.","answer":false,"explanation":"False! $\\det(2A) = 2^4\\det(A) = 16\\times 3 = 48 \\neq 6$."},{"id":"q-m28-7","course":"MTH028","part":"Part C · 严苛填空（4分，错一空即 0 分）","type":"fill","chapter":"§5.1–5.3","prompt":"Find eigenvalues (increasing) and $\\det(A)$ for $A=\\begin{bmatrix}5&0&0\\\\2&-1&4\\\\0&0&3\\end{bmatrix}$:","blanks":[{"label":"λ₁","answer":["-1"]},{"label":"λ₂","answer":["3"]},{"label":"λ₃","answer":["5"]},{"label":"det(A)","answer":["-15"]}],"explanation":"Eigenvalues are $-1, 3, 5$; $\\det(A) = (-1)(3)(5) = -15$."},{"id":"q-m28-9","course":"MTH028","part":"Part D · 综合大题（全英文步骤）","type":"long","chapter":"§5.1–5.3","prompt":"Find eigenvalues & eigenspaces of $A=\\begin{bmatrix}4&-2\\\\1&1\\end{bmatrix}$ and determine if $A$ is diagonalizable.","rubric":["列出 $\\det(A-\\lambda I)=\\lambda^2-5\\lambda+6=0$","解出 $\\lambda=3,2$ 并求得特征向量 $\\begin{bmatrix}2\\\\1\\end{bmatrix}, \\begin{bmatrix}1\\\\1\\end{bmatrix}$","英文总结：2 distinct eigenvalues $\\implies$ diagonalizable"],"explanation":"$\\lambda_1=3\\Rightarrow\\begin{bmatrix}2\\\\1\\end{bmatrix}$, $\\lambda_2=2\\Rightarrow\\begin{bmatrix}1\\\\1\\end{bmatrix}$. Diagonalizable with $P=\\begin{bmatrix}2&1\\\\1&1\\end{bmatrix}, D=\\begin{bmatrix}3&0\\\\0&2\\end{bmatrix}$."},{"id":"q-m26-7","course":"MTH026","part":"Part A · 单选（3分）","type":"mcq","chapter":"Ch2","prompt":"Evaluate: $$\\lim_{n\\to\\infty}\\left(\\frac{n-2}{n}\\right)^{3n}$$","options":["$e^{-2}$","$e^{-6}$","$e^{6}$","$1$"],"answer":1,"explanation":"Rewrite as $[(1 + \\frac{-2}{n})^{-n/2}]^{-6} \\to e^{-6}$ (LDD026 L4 Slide 9)."},{"id":"q-m26-8","course":"MTH026","part":"Part A · 单选（3分）","type":"mcq","chapter":"Ch3","prompt":"Let $f(x)=x^5+2x+1$. Find $(f^{-1})'(4)$.","options":["$\\frac{1}{7}$","$\\frac{1}{1282}$","$7$","$\\frac{1}{5}$"],"answer":0,"explanation":"Note $f(1)=4 \\implies f^{-1}(4)=1$ and $f'(x)=5x^4+2$, so $(f^{-1})'(4)=\\frac{1}{f'(1)}=\\frac{1}{7}$ (LDD026 L6 Slide 4)."},{"id":"q-m26-9","course":"MTH026","part":"Part A · 单选（3分）","type":"mcq","chapter":"Ch4","prompt":"Evaluate using L'Hôpital's Rule: $$\\lim_{x\\to 0}\\frac{e^{2x}-1-2x}{x^2}$$","options":["$0$","$1$","$2$","$4$"],"answer":2,"explanation":"Apply L'Hôpital twice ($0/0$): $\\lim_{x\\to 0}\\frac{2e^{2x}-2}{2x} = \\lim_{x\\to 0}\\frac{4e^{2x}}{2} = 2$."},{"id":"q-m26-10","course":"MTH026","part":"Part A · 单选（3分）","type":"mcq","chapter":"Ch5","prompt":"Find the average value of $f(x)=x\\sin(x^2)$ on $[0,\\sqrt{\\pi}]$.","options":["$\\frac{2}{\\sqrt{\\pi}}$","$\\frac{1}{\\sqrt{\\pi}}$","$\\frac{1}{2\\sqrt{\\pi}}$","$1$"],"answer":1,"explanation":"$\\frac{1}{\\sqrt{\\pi}}\\int_0^{\\sqrt{\\pi}} x\\sin(x^2)dx = \\frac{1}{2\\sqrt{\\pi}}[-\\cos u]_0^\\pi = \\frac{1}{\\sqrt{\\pi}}$ (LDD026 L12 Slide 4)."},{"id":"q-m26-11","course":"MTH026","part":"Part B · 综合大题（步骤自查）","type":"long","chapter":"Ch3","prompt":"Find $\\frac{dy}{dx}$ by implicit differentiation for $y^3 + 7y = x^3$, and find the tangent line at $(2, 1)$.","rubric":["两边对 $x$ 求导得 $3y^2 y' + 7y' = 3x^2$","整理得 $y' = \\frac{3x^2}{3y^2 + 7}$","代入 $(2,1)$ 得斜率 $m = \\frac{12}{10} = \\frac{6}{5}$ 并写出切线 $y - 1 = \\frac{6}{5}(x - 2)$"],"explanation":"Implicitly differentiate: $(3y^2+7)\\frac{dy}{dx}=3x^2 \\implies \\frac{dy}{dx}=\\frac{3x^2}{3y^2+7}$. At $(2,1)$, slope is $6/5$."},{"id":"q-m26-12","course":"MTH026","part":"Part B · 综合大题（步骤自查）","type":"long","chapter":"Ch4","prompt":"Find the global maximum and minimum of $f(x) = -2x^3 + 3x^2$ on $[-\\frac{1}{2}, 2]$.","rubric":["求导 $f'(x)=-6x^2+6x=-6x(x-1)=0$ 得驻点 $x=0, 1$","列出全部候选临界点（含端点）：$-\\frac{1}{2}, 0, 1, 2$","逐一代入比较：$f(-\\frac{1}{2})=1, f(0)=0, f(1)=1, f(2)=-4$，得出 Max $=1$、Min $=-4$"],"explanation":"$f\\prime(x)=-6x(x-1)$，闭区间内的候选点为 $-\\tfrac12,0,1,2$。比较函数值 $1,0,1,-4$。最大值 $1$ 同时在 $x=-\\tfrac12$ 和 $x=1$ 取得，最小值 $-4$ 在 $x=2$ 取得。"},{"id":"q-m28-8","course":"MTH028","part":"Part A · 单选（秩与维数）","type":"mcq","chapter":"Ch2","prompt":"If $A$ is a $5\\times 7$ matrix with $\\dim\\operatorname{Nul}A = 3$, what is $\\operatorname{rank}A$?","options":["$2$","$3$","$4$","$5$"],"answer":2,"explanation":"By the Rank Theorem (LDD028 CH 2--2.9), $\\operatorname{rank}A + \\dim\\operatorname{Nul}A = n = 7 \\implies \\operatorname{rank}A = 7 - 3 = 4$."},{"id":"q-m28-10","course":"MTH028","part":"Part A · 单选（特征值）","type":"mcq","chapter":"Ch5","prompt":"If $\\lambda = 3$ is an eigenvalue of an invertible matrix $A$, what is the corresponding eigenvalue of $A^2 + 2A^{-1}$?","options":["$\\frac{29}{3}$","$11$","$\\frac{11}{3}$","$9$"],"answer":0,"explanation":"$A\\mathbf{x}=3\\mathbf{x} \\implies A^2\\mathbf{x}=9\\mathbf{x}$ and $A^{-1}\\mathbf{x}=\\frac{1}{3}\\mathbf{x}$, so $(A^2+2A^{-1})\\mathbf{x}=(9+\\frac{2}{3})\\mathbf{x}=\\frac{29}{3}\\mathbf{x}$."},{"id":"q-m28-11","course":"MTH028","part":"Part B · 综合大题（步骤自查）","type":"long","chapter":"Ch2","prompt":"Identify which columns of the original matrix form a basis of $\\operatorname{Col}A$, and compute a basis for $\\operatorname{Nul}A$, if $A$ row-reduces to $\\begin{bmatrix}1&-2&2&3&-1\\\\0&0&1&2&-2\\\\0&0&0&0&0\\end{bmatrix}$.","rubric":["识别主元列为第 1 列与第 3 列，从原矩阵 $A$ 取第 1、3 列构成 $\\operatorname{Col}A$ 的基（$\\dim=2$）","设自由变量 $x_2, x_4, x_5$，化为 RREF 解出 $x_1 = 2x_2 + x_4 - 3x_5,\\ x_3 = -2x_4 + 2x_5$","写出参数向量形式得到 3 个线性无关方向向量构成 $\\operatorname{Nul}A$ 的基（验证 $2+3=5$）"],"explanation":"第 1、3 列是主元列，列空间的一组基是原矩阵 $A$ 的这两列。题目只给阶梯形，因此无法恢复它们的具体分量。齐次系统令 $x_2=s,x_4=t,x_5=u$，得到 $x_3=-2t+2u$、$x_1=2s+t-3u$。因此零空间的一组基为 $(2,1,0,0,0),(1,0,-2,1,0),(-3,0,2,0,1)$。"},{"id":"q-m28-12","course":"MTH028","part":"Part B · 综合大题（步骤自查）","type":"long","chapter":"Ch5","prompt":"Diagonalize $A = \\begin{bmatrix}1&3&3\\\\-3&-5&-3\\\\3&3&1\\end{bmatrix}$ into $A = PDP^{-1}$ (LDD028 CH 5--5.3 Example 2).","rubric":["求解特征方程 $\\det(A-\\lambda I) = -(\\lambda-1)(\\lambda+2)^2 = 0$ 得 $\\lambda_1=1,\\ \\lambda_2=\\lambda_3=-2$","求特征空间基：$\\lambda=1$ 得 $\\mathbf{v}_1=(1,-1,1)^T$；$\\lambda=-2$ 得 $\\mathbf{v}_2=(-1,1,0)^T,\\ \\mathbf{v}_3=(-1,0,1)^T$","按相同列序构造 $P=[\\mathbf{v}_1\\ \\mathbf{v}_2\\ \\mathbf{v}_3]$ 与 $D=\\operatorname{diag}(1,-2,-2)$ 并验算 $AP=PD$"],"explanation":"Three linearly independent eigenvectors exist, so $A$ is diagonalizable with $A=PDP^{-1}$."}];
+    const QUESTIONS = [
+      {"id": "q-m26-1","course": "MTH026","part": "Part A · 单选（3分）","type": "mcq","chapter": "Ch2","prompt": "Evaluate: $$\\lim_{x\\to -\\infty} \\frac{\\sqrt{9x^2 - 2x}}{2x + 5}$$","options": ["$\\frac{3}{2}$","$-\\frac{3}{2}$","$\\frac{9}{2}$","DNE"],"answer": 1,"explanation": "Since $x<0$, $\\sqrt{x^2}=-x$, giving $\\frac{-\\sqrt{9-2/x}}{2+5/x}\\to -\\frac{3}{2}$.","sectionId": "m26-2-5"},
+      {"id": "q-m26-3","course": "MTH026","part": "Part A · 单选（3分）","type": "mcq","chapter": "Ch5","prompt": "If $g(x) = \\int_{x^2}^{5} \\sin(t^3)\\,dt$, find $g'(x)$.","options": ["$2x\\sin(x^6)$","$-2x\\sin(x^6)$","$-\\sin(x^6)$","$3x^2\\cos(x^6)$"],"answer": 1,"explanation": "Swap limits: $g(x)=-\\int_5^{x^2}\\sin(t^3)\\,dt \\implies g'(x)=-2x\\sin(x^6)$.","sectionId": "m26-5-3"},
+      {"id": "q-m26-6","course": "MTH026","part": "Part B · 综合大题（步骤自查）","type": "long","chapter": "Ch5","prompt": "Evaluate with full steps: $$\\int_0^1 x e^{2x}\\,dx$$","rubric": ["选取 $u=x,\\ dv=e^{2x}\\,dx$","正确求得 $v=\\frac{1}{2}e^{2x}$","写出分部公式并代入上下限得 $\\frac{e^2+1}{4}$"],"explanation": "$\\left[\\frac{x}{2}e^{2x}\\right]_0^1 - \\frac{1}{2}\\int_0^1 e^{2x}\\,dx = \\frac{e^2}{2} - \\frac{e^2-1}{4} = \\frac{e^2+1}{4}$.","sectionId": "m26-7-2"},
+      {"id": "q-m28-2","course": "MTH028","part": "Part A · 判断（2分）","type": "tf","chapter": "§3.1–3.2","prompt": "True or False: If $A$ is $4\\times 4$ with $\\det(A)=3$, then $\\det(2A)=6$.","answer": false,"explanation": "False! $\\det(2A) = 2^4\\det(A) = 16\\times 3 = 48 \\neq 6$.","sectionId": "m28-3-2"},
+      {"id": "q-m28-7","course": "MTH028","part": "Part C · 严苛填空（4分，错一空即 0 分）","type": "fill","chapter": "§5.1–5.3","prompt": "Find eigenvalues (increasing) and $\\det(A)$ for $A=\\begin{bmatrix}5&0&0\\\\2&-1&4\\\\0&0&3\\end{bmatrix}$:","blanks": [{"label": "λ₁","answer": ["-1"]},{"label": "λ₂","answer": ["3"]},{"label": "λ₃","answer": ["5"]},{"label": "det(A)","answer": ["-15"]}],"explanation": "Eigenvalues are $-1, 3, 5$; $\\det(A) = (-1)(3)(5) = -15$.","sectionId": "m28-5-2"},
+      {"id": "q-m28-9","course": "MTH028","part": "Part D · 综合大题（全英文步骤）","type": "long","chapter": "§5.1–5.3","prompt": "Find eigenvalues & eigenspaces of $A=\\begin{bmatrix}4&-2\\\\1&1\\end{bmatrix}$ and determine if $A$ is diagonalizable.","rubric": ["列出 $\\det(A-\\lambda I)=\\lambda^2-5\\lambda+6=0$","解出 $\\lambda=3,2$ 并求得特征向量 $\\begin{bmatrix}2\\\\1\\end{bmatrix}, \\begin{bmatrix}1\\\\1\\end{bmatrix}$","英文总结：2 distinct eigenvalues $\\implies$ diagonalizable"],"explanation": "$\\lambda_1=3\\Rightarrow\\begin{bmatrix}2\\\\1\\end{bmatrix}$, $\\lambda_2=2\\Rightarrow\\begin{bmatrix}1\\\\1\\end{bmatrix}$. Diagonalizable with $P=\\begin{bmatrix}2&1\\\\1&1\\end{bmatrix}, D=\\begin{bmatrix}3&0\\\\0&2\\end{bmatrix}$.","sectionId": "m28-5-1"},
+      {"id": "q-m26-7","course": "MTH026","part": "Part A · 单选（3分）","type": "mcq","chapter": "Ch2","prompt": "Evaluate: $$\\lim_{n\\to\\infty}\\left(\\frac{n-2}{n}\\right)^{3n}$$","options": ["$e^{-2}$","$e^{-6}$","$e^{6}$","$1$"],"answer": 1,"explanation": "Rewrite as $[(1 + \\frac{-2}{n})^{-n/2}]^{-6} \\to e^{-6}$ (LDD026 L4 Slide 9).","sectionId": "m26-2-7"},
+      {"id": "q-m26-8","course": "MTH026","part": "Part A · 单选（3分）","type": "mcq","chapter": "Ch3","prompt": "Let $f(x)=x^5+2x+1$. Find $(f^{-1})'(4)$.","options": ["$\\frac{1}{7}$","$\\frac{1}{1282}$","$7$","$\\frac{1}{5}$"],"answer": 0,"explanation": "Note $f(1)=4 \\implies f^{-1}(4)=1$ and $f'(x)=5x^4+2$, so $(f^{-1})'(4)=\\frac{1}{f'(1)}=\\frac{1}{7}$ (LDD026 L6 Slide 4).","sectionId": "m26-3-10"},
+      {"id": "q-m26-9","course": "MTH026","part": "Part A · 单选（3分）","type": "mcq","chapter": "Ch4","prompt": "Evaluate using L'Hôpital's Rule: $$\\lim_{x\\to 0}\\frac{e^{2x}-1-2x}{x^2}$$","options": ["$0$","$1$","$2$","$4$"],"answer": 2,"explanation": "Apply L'Hôpital twice ($0/0$): $\\lim_{x\\to 0}\\frac{2e^{2x}-2}{2x} = \\lim_{x\\to 0}\\frac{4e^{2x}}{2} = 2$.","sectionId": "m26-4-10"},
+      {"id": "q-m26-10","course": "MTH026","part": "Part A · 单选（3分）","type": "mcq","chapter": "Ch5","prompt": "Find the average value of $f(x)=x\\sin(x^2)$ on $[0,\\sqrt{\\pi}]$.","options": ["$\\frac{2}{\\sqrt{\\pi}}$","$\\frac{1}{\\sqrt{\\pi}}$","$\\frac{1}{2\\sqrt{\\pi}}$","$1$"],"answer": 1,"explanation": "$\\frac{1}{\\sqrt{\\pi}}\\int_0^{\\sqrt{\\pi}} x\\sin(x^2)dx = \\frac{1}{2\\sqrt{\\pi}}[-\\cos u]_0^\\pi = \\frac{1}{\\sqrt{\\pi}}$ (LDD026 L12 Slide 4).","sectionId": "m26-5-5"},
+      {"id": "q-m26-11","course": "MTH026","part": "Part B · 综合大题（步骤自查）","type": "long","chapter": "Ch3","prompt": "Find $\\frac{dy}{dx}$ by implicit differentiation for $y^3 + 7y = x^3$, and find the tangent line at $(2, 1)$.","rubric": ["两边对 $x$ 求导得 $3y^2 y' + 7y' = 3x^2$","整理得 $y' = \\frac{3x^2}{3y^2 + 7}$","代入 $(2,1)$ 得斜率 $m = \\frac{12}{10} = \\frac{6}{5}$ 并写出切线 $y - 1 = \\frac{6}{5}(x - 2)$"],"explanation": "Implicitly differentiate: $(3y^2+7)\\frac{dy}{dx}=3x^2 \\implies \\frac{dy}{dx}=\\frac{3x^2}{3y^2+7}$. At $(2,1)$, slope is $6/5$. The tangent line is $y-1=\\frac65(x-2)$.","sectionId": "m26-3-7"},
+      {"id": "q-m26-12","course": "MTH026","part": "Part B · 综合大题（步骤自查）","type": "long","chapter": "Ch4","prompt": "Find the global maximum and minimum of $f(x) = -2x^3 + 3x^2$ on $[-\\frac{1}{2}, 2]$.","rubric": ["求导 $f'(x)=-6x^2+6x=-6x(x-1)=0$ 得驻点 $x=0, 1$","列出全部候选临界点（含端点）：$-\\frac{1}{2}, 0, 1, 2$","逐一代入比较：$f(-\\frac{1}{2})=1, f(0)=0, f(1)=1, f(2)=-4$，得出 Max $=1$、Min $=-4$"],"explanation": "$f\\prime(x)=-6x(x-1)$，闭区间内的候选点为 $-\\tfrac12,0,1,2$。比较函数值 $1,0,1,-4$。最大值 $1$ 同时在 $x=-\\tfrac12$ 和 $x=1$ 取得，最小值 $-4$ 在 $x=2$ 取得。","sectionId": "m26-4-1"},
+      {"id": "q-m28-8","course": "MTH028","part": "Part A · 单选（秩与维数）","type": "mcq","chapter": "Ch2","prompt": "If $A$ is a $5\\times 7$ matrix with $\\dim\\operatorname{Nul}A = 3$, what is $\\operatorname{rank}A$?","options": ["$2$","$3$","$4$","$5$"],"answer": 2,"explanation": "By the Rank Theorem (LDD028 CH 2--2.9), $\\operatorname{rank}A + \\dim\\operatorname{Nul}A = n = 7 \\implies \\operatorname{rank}A = 7 - 3 = 4$.","sectionId": "m28-2-9"},
+      {"id": "q-m28-10","course": "MTH028","part": "Part A · 单选（特征值）","type": "mcq","chapter": "Ch5","prompt": "If $\\lambda = 3$ is an eigenvalue of an invertible matrix $A$, what is the corresponding eigenvalue of $A^2 + 2A^{-1}$?","options": ["$\\frac{29}{3}$","$11$","$\\frac{11}{3}$","$9$"],"answer": 0,"explanation": "$A\\mathbf{x}=3\\mathbf{x} \\implies A^2\\mathbf{x}=9\\mathbf{x}$ and $A^{-1}\\mathbf{x}=\\frac{1}{3}\\mathbf{x}$, so $(A^2+2A^{-1})\\mathbf{x}=(9+\\frac{2}{3})\\mathbf{x}=\\frac{29}{3}\\mathbf{x}$.","sectionId": "m28-5-2"},
+      {"id": "q-m28-11","course": "MTH028","part": "Part B · 综合大题（步骤自查）","type": "long","chapter": "Ch2","prompt": "Identify which columns of the original matrix form a basis of $\\operatorname{Col}A$, and compute a basis for $\\operatorname{Nul}A$, if $A$ row-reduces to $\\begin{bmatrix}1&-2&2&3&-1\\\\0&0&1&2&-2\\\\0&0&0&0&0\\end{bmatrix}$.","rubric": ["识别主元列为第 1 列与第 3 列，从原矩阵 $A$ 取第 1、3 列构成 $\\operatorname{Col}A$ 的基（$\\dim=2$）","设自由变量 $x_2, x_4, x_5$，化为 RREF 解出 $x_1 = 2x_2 + x_4 - 3x_5,\\ x_3 = -2x_4 + 2x_5$","写出参数向量形式得到 3 个线性无关方向向量构成 $\\operatorname{Nul}A$ 的基（验证 $2+3=5$）"],"explanation": "第 1、3 列是主元列，列空间的一组基是原矩阵 $A$ 的这两列。题目只给阶梯形，因此无法恢复它们的具体分量。齐次系统令 $x_2=s,x_4=t,x_5=u$，得到 $x_3=-2t+2u$、$x_1=2s+t-3u$。因此零空间的一组基为 $(2,1,0,0,0),(1,0,-2,1,0),(-3,0,2,0,1)$。","sectionId": "m28-2-8"},
+      {"id": "q-m28-12","course": "MTH028","part": "Part B · 综合大题（步骤自查）","type": "long","chapter": "Ch5","prompt": "Diagonalize $A = \\begin{bmatrix}1&3&3\\\\-3&-5&-3\\\\3&3&1\\end{bmatrix}$ into $A = PDP^{-1}$ (LDD028 CH 5--5.3 Example 2).","rubric": ["求解特征方程 $\\det(A-\\lambda I) = -(\\lambda-1)(\\lambda+2)^2 = 0$ 得 $\\lambda_1=1,\\ \\lambda_2=\\lambda_3=-2$","求特征空间基：$\\lambda=1$ 得 $\\mathbf{v}_1=(1,-1,1)^T$；$\\lambda=-2$ 得 $\\mathbf{v}_2=(-1,1,0)^T,\\ \\mathbf{v}_3=(-1,0,1)^T$","按相同列序构造 $P=[\\mathbf{v}_1\\ \\mathbf{v}_2\\ \\mathbf{v}_3]$ 与 $D=\\operatorname{diag}(1,-2,-2)$ 并验算 $AP=PD$"],"explanation": "$\\det(tI-A)=(t+2)^2(t-1)$. For $\\lambda=-2$, the eigenspace is the plane $x+y+z=0$, with basis $(-1,1,0),(-1,0,1)$. For $\\lambda=1$, a basis is $(1,-1,1)$. Thus $P=\\begin{bmatrix}-1&-1&1\\\\1&0&-1\\\\0&1&1\\end{bmatrix}$ and $D=\\operatorname{diag}(-2,-2,1)$. These independent columns satisfy $AP=PD$, hence $A=PDP^{-1}$.","sectionId": "m28-5-3"},
+      {"id": "paper-m28-tf-1","type": "tf","chapter": "Ch1","sectionId": "m28-1-1","prompt": "True or False: A system with augmented row $[0\\ 0\\mid 1]$ is inconsistent.","answer": true,"explanation": "The row represents $0=1$.","part": "Part A · 判断（2 分）","course": "MTH028"},
+      {"id": "paper-m28-tf-2","type": "tf","chapter": "Ch1","sectionId": "m28-1-2","prompt": "True or False: A matrix can have two different reduced row echelon forms.","answer": false,"explanation": "The reduced row echelon form is unique.","part": "Part A · 判断（2 分）","course": "MTH028"},
+      {"id": "paper-m28-tf-3","type": "tf","chapter": "Ch1","sectionId": "m28-1-3","prompt": "True or False: If $b$ is a linear combination of the columns of $A$, then $Ax=b$ is consistent.","answer": true,"explanation": "The coefficients in the combination give a solution.","part": "Part A · 判断（2 分）","course": "MTH028"},
+      {"id": "paper-m28-tf-4","type": "tf","chapter": "Ch1","sectionId": "m28-1-4","prompt": "True or False: If $Ax=b$ has a unique solution, then $Ax=0$ has only the zero solution.","answer": true,"explanation": "Adding a nonzero null vector would give another solution.","part": "Part A · 判断（2 分）","course": "MTH028"},
+      {"id": "paper-m28-tf-5","type": "tf","chapter": "Ch1","sectionId": "m28-1-5","prompt": "True or False: A homogeneous system may have no solutions.","answer": false,"explanation": "The zero vector always solves a homogeneous system.","part": "Part A · 判断（2 分）","course": "MTH028"},
+      {"id": "paper-m28-tf-6","type": "tf","chapter": "Ch1","sectionId": "m28-1-7","prompt": "True or False: Any four vectors in $\\mathbb R^3$ are linearly dependent.","answer": true,"explanation": "At most three columns can have pivots in a three-row matrix.","part": "Part A · 判断（2 分）","course": "MTH028"},
+      {"id": "paper-m28-tf-7","type": "tf","chapter": "Ch1","sectionId": "m28-1-8","prompt": "True or False: Every linear transformation sends zero to zero.","answer": true,"explanation": "Linearity gives $T(0v)=0T(v)=0$.","part": "Part A · 判断（2 分）","course": "MTH028"},
+      {"id": "paper-m28-tf-8","type": "tf","chapter": "Ch1","sectionId": "m28-1-9","prompt": "True or False: A linear map $T:\\mathbb R^3\\to\\mathbb R^2$ can be one-to-one.","answer": false,"explanation": "Its matrix has at most two pivots and therefore has a free variable.","part": "Part A · 判断（2 分）","course": "MTH028"},
+      {"id": "paper-m28-tf-9","type": "tf","chapter": "Ch2","sectionId": "m28-2-1","prompt": "True or False: For all square matrices $A$ and $B$ of the same size, $AB=BA$.","answer": false,"explanation": "For example, $E_{12}E_{21}=E_{11}$ while $E_{21}E_{12}=E_{22}$.","part": "Part A · 判断（2 分）","course": "MTH028"},
+      {"id": "paper-m28-tf-10","type": "tf","chapter": "Ch2","sectionId": "m28-2-2","prompt": "True or False: If $A$ and $B$ are invertible, then $(AB)^{-1}=B^{-1}A^{-1}$.","answer": true,"explanation": "Multiplying in this order gives the identity on both sides.","part": "Part A · 判断（2 分）","course": "MTH028"},
+      {"id": "paper-m28-tf-11","type": "tf","chapter": "Ch2","sectionId": "m28-2-3","prompt": "True or False: A square matrix with a zero row can be invertible.","answer": false,"explanation": "It cannot have a pivot in every row.","part": "Part A · 判断（2 分）","course": "MTH028"},
+      {"id": "paper-m28-tf-12","type": "tf","chapter": "Ch2","sectionId": "m28-2-8","prompt": "True or False: The set $\\{(x,y):x+y=1\\}$ is a subspace of $\\mathbb R^2$.","answer": false,"explanation": "It omits the zero vector.","part": "Part A · 判断（2 分）","course": "MTH028"},
+      {"id": "paper-m28-tf-13","type": "tf","chapter": "Ch2","sectionId": "m28-2-9","prompt": "True or False: An $m\\times n$ matrix of rank $r$ has nullity $n-r$.","answer": true,"explanation": "There are $n-r$ free variables.","part": "Part A · 判断（2 分）","course": "MTH028"},
+      {"id": "paper-m28-tf-14","type": "tf","chapter": "Ch3","sectionId": "m28-3-2","prompt": "True or False: Interchanging two rows of a square matrix changes the sign of its determinant.","answer": true,"explanation": "This is the row-interchange rule for determinants.","part": "Part A · 判断（2 分）","course": "MTH028"},
+      {"id": "paper-m28-tf-15","type": "tf","chapter": "Ch5","sectionId": "m28-5-1","prompt": "True or False: The zero vector is an eigenvector of every square matrix.","answer": false,"explanation": "Eigenvectors must be nonzero.","part": "Part A · 判断（2 分）","course": "MTH028"},
+      {"id": "paper-m28-tf-16","type": "tf","chapter": "Ch5","sectionId": "m28-5-3","prompt": "True or False: A real $3\\times3$ matrix with three distinct real eigenvalues is diagonalizable over $\\mathbb R$.","answer": true,"explanation": "Eigenvectors for distinct eigenvalues are linearly independent.","part": "Part A · 判断（2 分）","course": "MTH028"},
+      {"id": "paper-m28-fill-1","type": "fill","chapter": "Ch1","sectionId": "m28-1-2","prompt": "Solve $2x+y=7$ and $x-y=2$.","blanks": [{"label": "x","answer": ["3"]},{"label": "y","answer": ["1"]}],"explanation": "Add the equations to get $3x=9$, then substitute $x=3$.","part": "Part C · 填空（4 分）","course": "MTH028"},
+      {"id": "paper-m28-fill-2","type": "fill","chapter": "Ch1","sectionId": "m28-1-7","prompt": "For $v_1=(1,2)$ and $v_2=(3,6)$, the relation $a v_1+v_2=0$ holds. Find $a$.","blanks": [{"label": "a","answer": ["-3"]}],"explanation": "$v_2=3v_1$, so $a=-3$.","part": "Part C · 填空（4 分）","course": "MTH028"},
+      {"id": "paper-m28-fill-3","type": "fill","chapter": "Ch1","sectionId": "m28-1-9","prompt": "Let $T(x,y)=(x+2y,3x-y)$. Find both coordinates of $T(2,-3)$.","blanks": [{"label": "First coordinate","answer": ["-4"]},{"label": "Second coordinate","answer": ["9"]}],"explanation": "Substitute into the two coordinate formulas.","part": "Part C · 填空（4 分）","course": "MTH028"},
+      {"id": "paper-m28-fill-4","type": "fill","chapter": "Ch2","sectionId": "m28-2-1","prompt": "Let $A=\\begin{bmatrix}1&2\\\\0&3\\end{bmatrix}$ and $B=\\begin{bmatrix}2&0\\\\1&4\\end{bmatrix}$. Find entries $(AB)_{11}$ and $(AB)_{22}$.","blanks": [{"label": "Entry (1,1)","answer": ["4"]},{"label": "Entry (2,2)","answer": ["12"]}],"explanation": "The corresponding row–column products are $1\\cdot2+2\\cdot1$ and $0\\cdot0+3\\cdot4$.","part": "Part C · 填空（4 分）","course": "MTH028"},
+      {"id": "paper-m28-fill-5","type": "fill","chapter": "Ch2","sectionId": "m28-2-2","prompt": "For $A=\\begin{bmatrix}2&1\\\\1&1\\end{bmatrix}$, find the first row of $A^{-1}$.","blanks": [{"label": "Entry (1,1)","answer": ["1"]},{"label": "Entry (1,2)","answer": ["-1"]}],"explanation": "$\\det A=1$. Swap diagonal entries and negate off-diagonal entries.","part": "Part C · 填空（4 分）","course": "MTH028"},
+      {"id": "paper-m28-fill-6","type": "fill","chapter": "Ch2","sectionId": "m28-2-9","prompt": "An $8\\times5$ matrix has three pivot columns. Find its rank and nullity.","blanks": [{"label": "Rank","answer": ["3"]},{"label": "Nullity","answer": ["2"]}],"explanation": "Rank equals the pivot count, and nullity is $5-3$.","part": "Part C · 填空（4 分）","course": "MTH028"},
+      {"id": "paper-m28-fill-7","type": "fill","chapter": "Ch3","sectionId": "m28-3-1","prompt": "Find $\\det\\begin{bmatrix}2&-1&3\\\\0&-3&6\\\\0&0&4\\end{bmatrix}$.","blanks": [{"label": "Determinant","answer": ["-24"]}],"explanation": "Multiply the diagonal entries of the triangular matrix.","part": "Part C · 填空（4 分）","course": "MTH028"},
+      {"id": "paper-m28-fill-8","type": "fill","chapter": "Ch3","sectionId": "m28-3-2","prompt": "For a $3\\times3$ matrix $A$ with $\\det A=2$, find $\\det(-2A^T)$.","blanks": [{"label": "Determinant","answer": ["-16"]}],"explanation": "Transposition preserves determinant and scaling contributes $(-2)^3$.","part": "Part C · 填空（4 分）","course": "MTH028"},
+      {"id": "paper-m28-fill-9","type": "fill","chapter": "Ch5","sectionId": "m28-5-2","prompt": "The characteristic polynomial is $(t-2)^2(t+4)$. Find the trace and determinant.","blanks": [{"label": "Trace","answer": ["0"]},{"label": "Determinant","answer": ["-16"]}],"explanation": "Sum and multiply the eigenvalues $2,2,-4$ with multiplicity.","part": "Part C · 填空（4 分）","course": "MTH028"},
+      {"id": "paper-m26-long-parts","course": "MTH026","type": "long","chapter": "Ch7","sectionId": "m26-7-2","part": "综合 · 两次分部积分","prompt": "Evaluate $\\int_0^\\pi x^2\\cos x\\,dx$ by integration by parts. Show the boundary terms from both applications.","rubric": ["Choose the factors and apply integration by parts to the original integral.","Apply integration by parts to the remaining integral.","Evaluate the terms at both endpoints and simplify."],"explanation": "The first application gives $[x^2\\sin x]_0^\\pi-2\\int_0^\\pi x\\sin x\\,dx$. The boundary term is zero. The remaining integral equals $[-x\\cos x+\\sin x]_0^\\pi=\\pi$, so the original answer is $-2\\pi$."},
+      {"id": "paper-m28-long-system","course": "MTH028","type": "long","chapter": "Ch1","sectionId": "m28-1-5","part": "综合 · 线性方程组","prompt": "Let $A=\\begin{bmatrix}1&2&1\\\\2&4&2\\\\1&1&0\\end{bmatrix}$ and $b=(3,k,1)^T$. Determine for which $k$ the system $Ax=b$ is consistent. When consistent, give the solution in parametric vector form and a basis for $\\operatorname{Nul}A$.","rubric": ["Row reduce the augmented system and justify the consistency condition.","Find a particular solution and parametrize the full solution.","Give and justify a basis for the null space."],"explanation": "Row 2 minus twice row 1 gives $0=k-6$, so consistency requires $k=6$. Row 1 minus row 3 then gives $y+z=2$, and row 3 gives $x+y=1$. Setting $z=t$ yields $(x,y,z)=(-1,2,0)+t(1,-1,1)$. The homogeneous equations give the direction vector $(1,-1,1)$ with one free variable, so this single nonzero vector forms a basis for $\\operatorname{Nul}A$."}
+    ];
 
     /* =========================================================================
        2. STATE, STORAGE & GENTLE CHRISTMAS SNOWFALL ENGINE
@@ -5999,6 +6054,54 @@
     /* =========================================================================
        4. SIX VIEWS (ZERO OVERFLOW + CHRISTMAS LIMITED EDITION + DRAGGABLE SLIDERS)
        ========================================================================= */
+    const REVIEW_PREREQUISITES = {
+      'm26-3-7': ['m26-3-5'], 'm26-4-10': ['m26-2-3', 'm26-3-5'],
+      'm26-5-4': ['m26-5-3'], 'm26-5-5': ['m26-3-5', 'm26-5-4'],
+      'm26-7-2': ['m26-7-1', 'm26-5-4'],
+      'm28-2-9': ['m28-1-2', 'm28-2-8'], 'm28-5-1': ['m28-1-5', 'm28-3-2'],
+      'm28-5-3': ['m28-5-1', 'm28-5-2']
+    };
+
+    function chooseMathReview(sections, course, sprintDay, now, bank) {
+      const exam = PRESET_DEADLINES.find(d => d.course === course && d.category === 'exam');
+      const hoursLeft = (parseDeadlineMs(exam) - now) / 3600000;
+      if (hoursLeft <= 0) return null;
+      const daysLeft = Math.ceil(hoursLeft / 24);
+      const sectionsById = new Map(sections.map(sec => [sec.id, sec]));
+      const wrongIds = new Set(state.wrongIds || []);
+      const misses = new Map();
+      for (const q of bank) {
+        if (q.course !== course || !wrongIds.has(q.id)) continue;
+        const count = misses.get(q.sectionId) || { total: 0, due: 0 };
+        count.total++;
+        if ((state.ebbinghaus?.[q.id]?.nextDueAt || 0) <= now) count.due++;
+        misses.set(q.sectionId, count);
+      }
+      const ranked = sections.map(section => {
+        const marked = state.mastery[section.id];
+        const { total = 0, due = 0 } = misses.get(section.id) || {};
+        let score = marked === 'done' ? -18 : marked === 'review' ? 35 : 0;
+        score += Math.min(total, 4) * 12 + Math.min(due, 3) * 9;
+        if (section.dayNum === sprintDay) score += daysLeft > 3 ? 12 : 4;
+        if (section.dayNum < sprintDay && marked !== 'done') score += 6;
+        if (section.dayNum > sprintDay && daysLeft > 3 && !total && marked !== 'review') score -= 12;
+        const reason = due ? `${due} 道错题已到复习时间`
+          : total ? `有 ${total} 道错题待巩固`
+          : marked === 'review' ? '你标记了「需复盘」'
+          : marked === 'done' ? '已掌握，考前做闭卷验收' : '这一节还未标记掌握';
+        return { section, score, reason };
+      }).sort((a, b) => b.score - a.score);
+      const next = ranked[0];
+      if (!next) return null;
+      const prerequisite = (REVIEW_PREREQUISITES[next.section.id] || [])
+        .map(id => sectionsById.get(id))
+        .find(sec => sec && (state.mastery[sec.id] === 'review' || misses.get(sec.id)?.due));
+      const topic = next.section.code + ' ' + next.section.title;
+      return prerequisite
+        ? { section: prerequisite, reason: `距开考约 ${daysLeft} 天。${topic}需要这一节作基础，先修复前置错题，再回到该题型。` }
+        : { section: next.section, reason: `距开考约 ${daysLeft} 天。${next.reason}。闭卷做本节例题，对照解法找出错因，再用随堂自测验收。` };
+    }
+
     function renderDashboard() {
       const live = getLivePriorityState();
       const curExam = live.current;
@@ -6009,14 +6112,16 @@
       const m28Done = m28ExamSecs.filter(s => state.mastery[s.id] === 'done').length;
       const m28Pct = Math.round((m28Done / Math.max(m28ExamSecs.length, 1)) * 100);
 
-      const todayM26 = m26ExamSecs.filter(s => s.dayNum === live.sprintDay);
-      const todayM28 = m28ExamSecs.filter(s => s.dayNum === live.sprintDay);
-      const m26RangeLabel = todayM26.length ? `${todayM26[0].code}–${todayM26[todayM26.length-1].code}（${todayM26.length} 节）` : '全卷综合模考';
-      const m28RangeLabel = todayM28.length ? `${todayM28[0].code}–${todayM28[todayM28.length-1].code}（${todayM28.length} 节）` : '全卷限时演练';
+      const now = Date.now();
+      const bank = getAllPracticeQuestions();
+      const reviewM26 = chooseMathReview(m26ExamSecs, 'MTH026', live.sprintDay, now, bank);
+      const reviewM28 = chooseMathReview(m28ExamSecs, 'MTH028', live.sprintDay, now, bank);
+      const m26RangeLabel = reviewM26 ? reviewM26.section.code + ' ' + reviewM26.section.title : '查看课程与反馈';
+      const m28RangeLabel = reviewM28 ? reviewM28.section.code + ' ' + reviewM28.section.title : '查看课程与反馈';
 
       if (!state.completedTasks || typeof state.completedTasks !== 'object') state.completedTasks = {};
       const todayKey = getTodayDateKey();
-      const liveAllForB3 = [...PRESET_DEADLINES, ...state.customDeadlines].map(d => computeLiveDdlItem(d, Date.now()));
+      const liveAllForB3 = [...PRESET_DEADLINES, ...state.customDeadlines].map(d => computeLiveDdlItem(d, now));
       const b3Overdue = liveAllForB3.filter(x => x.liveStatus === 'overdue').length;
       const b3NextCore = liveAllForB3.filter(x => x.liveStatus === 'upcoming').sort((a,b) => (a.dueMs||9e15)-(b.dueMs||9e15))[0];
       const b3Title = b3NextCore
@@ -6066,22 +6171,22 @@
         }
       ] : [
         {
-          id: `${todayKey}:sci-b1`, slot: '09:00–10:30 · 90 min', tag: 'Block 1 · 上午高认知黄金期', course: 'MTH026',
-          title: `微积分原版课本 Day ${live.sprintDay}：${m26RangeLabel}`,
-          method: '原理：超日节律 90 分钟深度块 + 主动提取（Active Recall）——精读黑板推导 → 遮住解答手推原书 Example → 随堂小测零错。',
-          actionView: 'mth026', targetSec: todayM26[0] ? todayM26[0].id : '', accent: 'from-blue-600 to-indigo-600', pill: 'bg-blue-100 text-blue-700 dark:bg-blue-950/50 dark:text-blue-300'
+          id: `${todayKey}:sci-b1:${reviewM26?.section.id || "course"}`, slot: '09:00–10:30 · 90 min', tag: 'Block 1 · 上午高认知黄金期', course: 'MTH026',
+          title: `微积分优先复习 · ${m26RangeLabel}`,
+          method: reviewM26?.reason || '核对考试安排与课程反馈。',
+          actionView: 'mth026', targetSec: reviewM26?.section.id || '', accent: 'from-blue-600 to-indigo-600', pill: 'bg-blue-100 text-blue-700 dark:bg-blue-950/50 dark:text-blue-300'
         },
         {
-          id: `${todayKey}:sci-b2`, slot: '14:00–15:30 · 90 min', tag: 'Block 2 · 对齐 14:00 真实开考生物钟', course: 'MTH028',
-          title: `线代原版课本 Day ${live.sprintDay}：${m28RangeLabel}`,
-          method: '原理：情境依赖记忆（Context-Dependent Memory）+ 交叉穿插（Interleaving）——在真实下午 2 点考场时段全英文规范手写定理与计算。',
-          actionView: 'mth028', targetSec: todayM28[0] ? todayM28[0].id : '', accent: 'from-violet-600 to-purple-600', pill: 'bg-violet-100 text-violet-700 dark:bg-violet-950/50 dark:text-violet-300'
+          id: `${todayKey}:sci-b2:${reviewM28?.section.id || "course"}`, slot: '14:00–15:30 · 90 min', tag: 'Block 2 · 对齐 14:00 真实开考生物钟', course: 'MTH028',
+          title: `线代优先复习 · ${m28RangeLabel}`,
+          method: reviewM28?.reason || '核对考试安排与课程反馈。',
+          actionView: 'mth028', targetSec: reviewM28?.section.id || '', accent: 'from-violet-600 to-purple-600', pill: 'bg-violet-100 text-violet-700 dark:bg-violet-950/50 dark:text-violet-300'
         },
         {
           id: `${todayKey}:sci-b3`, slot: '19:30–21:00 · 90 min', tag: 'Block 3 · 动态 Core 作业 + 题库错题闭环', course: '综合闭环',
           title: b3Title,
           method: b3Reason,
-          actionView: 'practice', targetSec: '', accent: 'from-emerald-600 to-teal-600', pill: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300'
+          actionView: b3NextCore ? 'ddl' : 'practice', targetSec: '', accent: 'from-emerald-600 to-teal-600', pill: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300'
         }
       ];
 
@@ -6190,12 +6295,12 @@
 
                 <!-- Row 2: 2x3 High-Efficiency Quick-Action Matrix -->
                 <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                  <button type="button" data-jump-sec="${todayM26[0] ? 'mth026:' + todayM26[0].id : ''}" data-nav-go="${todayM26[0] ? '' : 'mth026'}" class="f1-action-tile rounded-xl p-2.5 text-left">
+                  <button type="button" data-jump-sec="${reviewM26 ? 'mth026:' + reviewM26.section.id : ''}" data-nav-go="${reviewM26?.section ? '' : 'mth026'}" class="f1-action-tile rounded-xl p-2.5 text-left">
                     <div class="text-[10px] font-bold tracking-wider uppercase text-amber-400/90">SECTOR 1 · 微积分</div>
                     <div class="text-xs font-bold text-white mt-0.5 truncate">MTH026 今日精讲 →</div>
                     <div class="text-[10px] text-slate-400 truncate mt-0.5">${m26RangeLabel}</div>
                   </button>
-                  <button type="button" data-jump-sec="${todayM28[0] ? 'mth028:' + todayM28[0].id : ''}" data-nav-go="${todayM28[0] ? '' : 'mth028'}" class="f1-action-tile rounded-xl p-2.5 text-left">
+                  <button type="button" data-jump-sec="${reviewM28 ? 'mth028:' + reviewM28.section.id : ''}" data-nav-go="${reviewM28?.section ? '' : 'mth028'}" class="f1-action-tile rounded-xl p-2.5 text-left">
                     <div class="text-[10px] font-bold tracking-wider uppercase text-amber-400/90">SECTOR 2 · 线代</div>
                     <div class="text-xs font-bold text-white mt-0.5 truncate">MTH028 今日精讲 →</div>
                     <div class="text-[10px] text-slate-400 truncate mt-0.5">${m28RangeLabel}</div>
@@ -6368,7 +6473,7 @@
                 <div>
                   <span class="xmas-tag-gold text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-violet-100 text-violet-700">🎯 MTH028 线性代数</span>
                   <div class="text-base font-extrabold mt-1.5">考纲 18 节 · 12/07 前讲完</div>
-                  <div class="text-xs text-slate-500">12/15 14:00 · DBG19 · 占 65%</div>
+                  <div class="text-xs text-slate-500">12/15 14:00 · EE101 · 占 65%</div>
                 </div>
                 <div class="w-12 h-12 rounded-full border-4 border-violet-100 dark:border-violet-900 flex items-center justify-center text-xs font-extrabold text-violet-700 dark:text-violet-300">${m28Pct}%</div>
               </div>
@@ -6495,11 +6600,11 @@
                           </div>
                           <div class="flex items-center gap-1.5 shrink-0">
                             <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full ${cdCls}">${d.countdownText}</span>
-                            <button type="button" data-toggle-ddl="${escapeHtml(d.id)}" title="${d.isUserDone ? '取消完成标记' : '标记为已完成'}" class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${d.isUserDone ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white/90 dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:border-emerald-500 hover:text-emerald-600'} transition-all">${d.isUserDone ? '✓ 已勾' : '打卡'}</button>
+                            ${!d.submissionStatus ? `<button type="button" data-toggle-ddl="${escapeHtml(d.id)}" title="${d.isUserDone ? '取消完成标记' : '标记为已完成'}" class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${d.isUserDone ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white/90 dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:border-emerald-500 hover:text-emerald-600'} transition-all">${d.isUserDone ? '✓ 已勾' : '打卡'}</button>` : ''}
                           </div>
                         </div>
                         <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-slate-700 dark:text-slate-200">
-                          <span class="inline-flex items-center gap-1.5 font-semibold"><i data-lucide="alarm-clock" class="w-3.5 h-3.5 text-rose-500 shrink-0"></i><span>${escapeHtml(String(d.date || '').replace('T', ' ').replace(/:00$/, ''))}</span></span>
+                          <span class="inline-flex items-center gap-1.5 font-semibold"><i data-lucide="alarm-clock" class="w-3.5 h-3.5 text-rose-500 shrink-0"></i><span>${d.dueKind === 'closes' ? '入口关闭时间 ' : d.dueKind === 'watch' ? '预计时间 ' : ''}${escapeHtml(String(d.date || '').replace('T', ' '))}</span></span>
                           <span class="inline-flex items-center gap-1.5 font-semibold"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-emerald-600 shrink-0"></i><span>${escapeHtml(d.venue || d.location || d.room || 'Core 线上')}</span></span>
                           ${d.weight ? `<span class="inline-flex items-center gap-1 text-[11px] font-bold text-amber-800 dark:text-amber-300"><i data-lucide="award" class="w-3 h-3 shrink-0"></i><span>${escapeHtml(d.weight)}</span></span>` : ''}
                         </div>
@@ -7650,6 +7755,18 @@
       return picked;
     }
 
+    function isCorrectFill(question, answer) {
+      const normalize = raw => String(raw || '')
+          .replace(/[\u2212\u2013\u2014\uFE63\uFF0D]/g, '-')
+          .replace(/[\uFF10-\uFF19]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0))
+          .replace(/\s+/g, '')
+          .toLowerCase();
+      return question.blanks.length > 0 && question.blanks.every((blank, i) => {
+        const value = normalize(answer[i]);
+        return value !== '' && blank.answer.some(expected => normalize(expected) === value);
+      });
+    }
+
     function renderPracticeView() {
       const list = getFilteredQs();
       const sess = ensurePracticeSession();
@@ -7664,15 +7781,21 @@
       const mock = sess.mode === 'mock';
       const activeMock = mock && Boolean(state.mockExamActive);
       const saved = q ? sess.results[q.id] : null;
+      const paper = mock && Array.isArray(sess.paper) ? sess.paper : null;
+      const paperItem = paper?.find(entry => entry.id === q?.id);
+      const objectivePoints = paper?.reduce((sum, entry) => sum + (list.find(item => item.id === entry.id)?.type !== 'long' && sess.results[entry.id]?.ok ? entry.max : 0), 0);
+      const longPoints = paper?.reduce((sum, entry) => sum + (sess.results[entry.id]?.points || 0), 0);
+      const pendingLong = paper?.some(entry => sess.results[entry.id]?.pending && list.find(item => item.id === entry.id)?.type === 'long');
 
       return `
         <div class="space-y-5 min-w-0">
           <!-- 2-Hour Full Closed-Book Mock Exam & Ebbinghaus Quick Bar -->
           <div class="m3-card p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3">
             <div class="flex flex-wrap items-center gap-2">
-              <span id="mockExamBadge" class="px-2.5 py-1 rounded-full text-[11px] font-extrabold ${state.mockExamActive ? 'bg-rose-600 text-white animate-pulse' : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200'}">${state.mockExamActive ? `⏱ 全真模考进行中 · ${formatMockClock()}` : '🎯 模式切换'}</span>
-              <button type="button" onclick="startFullMockExam('mth026')" class="px-3 py-1.5 rounded-full text-xs font-extrabold bg-blue-600 text-white hover:opacity-90">MTH026 2h限时模拟（20题）</button>
-              <button type="button" onclick="startFullMockExam('mth028')" class="px-3 py-1.5 rounded-full text-xs font-extrabold bg-violet-600 text-white hover:opacity-90">MTH028 2h限时模拟（20题）</button>
+              <span id="mockExamBadge" class="px-2.5 py-1 rounded-full text-[11px] font-extrabold ${state.mockExamActive ? 'bg-rose-600 text-white animate-pulse' : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200'}">${state.mockExamActive ? `⏱ ${paper ? '全真模考' : '限时训练'}进行中 · ${formatMockClock()}` : '🎯 模式切换'}</span>
+              <button type="button" onclick="startFullMockExam('mth026')" class="px-3 py-1.5 rounded-full text-xs font-extrabold bg-blue-600 text-white hover:opacity-90">MTH026 全真模考 · 2 小时 / 23 题</button>
+              <button type="button" onclick="startFullMockExam('mth028')" class="px-3 py-1.5 rounded-full text-xs font-extrabold bg-violet-600 text-white hover:opacity-90">MTH028 全真模考 · 2 小时 / 28 题</button>
+              ${['MTH026', 'MTH028'].map(course => `<button type="button" onclick="startFullMockExam('${course.toLowerCase()}', true)" class="px-3 py-1.5 rounded-full text-xs font-bold border">${course} · 20 题限时训练</button>`).join('')}
               <button type="button" onclick="startEbbinghausReview()" class="px-3 py-1.5 rounded-full text-xs font-extrabold bg-amber-500/15 border border-amber-500/40 text-amber-700 dark:text-amber-300 hover:bg-amber-500/25">🔥 艾宾浩斯错题回炉</button>
               ${state.mockExamActive ? `<button type="button" onclick="stopFullMockExam()" class="px-2.5 py-1.5 rounded-full text-xs font-bold bg-rose-500/15 text-rose-600 dark:text-rose-300">结束模考</button>` : ''}
             </div>
@@ -7683,8 +7806,8 @@
             <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
               <div>
                 <div class="text-xs font-bold text-amber-300">${state.xmasMode ? "🦌 驯鹿雪夜刷题炉 · 快捷键 ← / →" : "专注刷题模式 · 快捷键 ← / →"}</div>
-                <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight mt-0.5">${mock ? '数学限时模拟 · '+list.length+' 题' : reviewing ? '到期错题复习' : state.practiceFilter.showAllBank ? '全书题库浏览模式' : '⚡ 今日轻量 8 题闭卷抽测'}</h1>
-                <p class="text-xs text-white/85 mt-1">${mock ? '提交后统一结算。' : reviewing ? '按间隔复习到期的错题。' : state.practiceFilter.showAllBank ? '当前已展开全书题库，随时可切回「今日 8 题轻量组」保持轻松节奏。' : '每组限 8 道考纲题与错题，完成后可结算。当天学习任务在总控单独打卡。'}</p>
+                <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight mt-0.5">${mock ? (paper ? '全真模考' : '数学限时训练') + ' · ' + list.length + ' 题' : reviewing ? '到期错题复习' : state.practiceFilter.showAllBank ? '全书题库浏览模式' : '⚡ 今日轻量 8 题闭卷抽测'}</h1>
+                <p class="text-xs text-white/85 mt-1">${mock ? (paper ? '按期末题型和分区总分组卷，综合题小题分值用于站内练习。交卷后对照步骤自评。' : '提交后统一结算。') : reviewing ? '按间隔复习到期的错题。' : state.practiceFilter.showAllBank ? '当前已展开全书题库，随时可切回「今日 8 题轻量组」保持轻松节奏。' : '每组限 8 道考纲题与错题，完成后可结算。当天学习任务在总控单独打卡。'}</p>
               </div>
               <div class="${state.mockExamActive ? 'hidden' : 'flex flex-wrap gap-2'}">
                 <button data-quick-course="ALL" class="px-3.5 py-1.5 rounded-full text-xs font-bold m-ripple ${state.practiceFilter.course==='ALL'?'bg-white text-slate-900':'bg-white/15 border border-white/15'}">全部</button>
@@ -7753,6 +7876,10 @@
                 </div>
               </div>
 
+              ${paper ? `<div class="p-4 rounded-xl border" data-paper-score>
+                <strong>${pendingLong ? '当前得分' : '模考得分'} ${objectivePoints + longPoints} / 100</strong>
+                <p class="text-xs mt-1">客观题 ${objectivePoints} / ${list[0].course === 'MTH026' ? 60 : 68} · 综合题自评 ${longPoints} / ${list[0].course === 'MTH026' ? 40 : 32}${pendingLong ? ' · 还有综合题待自评' : ''}</p>
+              </div>` : ''}
               <div class="space-y-3">
                 <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">🔍 本组错题总览与逐题复盘（${wrongListInSet.length} 题）</h3>
                 ${wrongListInSet.length ? `
@@ -7794,7 +7921,7 @@
               <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
                 <div class="flex flex-wrap items-center gap-2">
                   <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300">${q.course}</span>
-                  <span class="text-xs font-bold">${q.part}</span>
+                  <span class="text-xs font-bold">${paperItem ? `Part ${paperItem.part} · ${MOCK_TYPE_NAMES[q.type]}（${paperItem.max} 分）` : q.part}</span>
                   <span class="text-xs text-slate-400">· ${q.chapter}</span>
                 </div>
                 <span class="text-xs font-extrabold text-slate-500">${state.practiceIndex + 1} / ${list.length}</span>
@@ -7830,12 +7957,23 @@
                 <p class="text-xs text-slate-500">输入自动保存，交卷后可对照评分步骤自评。</p>
               ` : `
                 <div class="space-y-3">
-                  ${saved?.pending ? `<details class="p-3 rounded-xl border"><summary class="cursor-pointer font-semibold">我的模考作答</summary><p class="whitespace-pre-wrap">${escapeHtml(saved.answer)}</p></details>` : ''}
+                  ${mock && saved?.answer ? `<details class="p-3 rounded-xl border"><summary class="cursor-pointer font-semibold">我的模考作答</summary><p class="whitespace-pre-wrap">${escapeHtml(saved.answer)}</p></details>` : ''}
+                  ${paperItem ? `
+                    <details class="p-3 rounded-xl border">
+                      <summary class="cursor-pointer font-semibold">查看标准步骤与得分要点</summary>
+                      <ol class="list-decimal pl-5 my-2">${q.rubric.map(r => `<li>${r}</li>`).join('')}</ol>
+                      <div>${q.explanation}</div>
+                    </details>
+                    ${saved?.answer ? `<form id="mockLongGrade" class="flex flex-wrap items-center gap-2">
+                      <label>本题步骤自评（0–${paperItem.max} 分） <input class="border rounded p-1 w-20" name="points" type="number" min="0" max="${paperItem.max}" step="1" value="${saved.points ?? ''}" required></label>
+                      <button type="submit" class="border rounded-full px-3 py-1 font-bold">保存自评分</button>
+                    </form>` : '<p class="text-xs">本题未作答，计 0 分。</p>'}
+                  ` : `<div class="space-y-3">
                   ${q.rubric.map(r => `<label class="flex items-start gap-2.5 p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-sm cursor-pointer"><input type="checkbox" class="long-rubric-cb mt-0.5 shrink-0" /><span>${r}</span></label>`).join('')}
                   <div class="flex flex-wrap gap-2">
                     <button id="revealLongSolBtn" type="button" class="px-5 py-2 rounded-full text-xs font-bold bg-emerald-600 text-white m-ripple">展开标准步骤解析</button>
                     <button id="markLongWrongBtn" type="button" class="px-4 py-2 rounded-full text-xs font-bold border border-rose-300 text-rose-600 m-ripple">加入错题本</button>
-                  </div>
+                  </div></div>`}
                 </div>
               `}
 
@@ -8753,6 +8891,19 @@
 
       const list = getFilteredQs(), curQ = list[state.practiceIndex];
       if (curQ) {
+        const gradeForm = document.getElementById('mockLongGrade');
+        if (gradeForm) gradeForm.addEventListener('submit', event => {
+          event.preventDefault();
+          const session = ensurePracticeSession();
+          const item = session.paper.find(entry => entry.id === curQ.id);
+          const result = session.results[curQ.id];
+          const points = gradeForm.elements.points.valueAsNumber;
+          if (state.mockExamActive || !result?.answer || !Number.isInteger(points) || points < 0 || points > item.max) return;
+          session.results[curQ.id] = { ...result, pending: false, points, ok: points === item.max };
+          if (result.ok !== (points === item.max)) recordEbbinghausResult(curQ.id, points === item.max);
+          persistState();
+          renderApp();
+        });
         const longAnswer = document.getElementById('mockLongAnswer');
         if (longAnswer) longAnswer.addEventListener('input', () => {
           const session = ensurePracticeSession();
@@ -8779,20 +8930,20 @@
         };
         document.querySelectorAll('[data-mcq-choice]').forEach(b => b.addEventListener('click', () => { const ok = Number(b.dataset.mcqChoice) === curQ.answer; fb(ok, ok ? '回答正确！' : '回答有误，已收入错题本', Number(b.dataset.mcqChoice)); }));
         document.querySelectorAll('[data-tf-choice]').forEach(b => b.addEventListener('click', () => { const ok = (b.dataset.tfChoice === 'true') === curQ.answer; fb(ok, ok ? '判断正确！' : '判断有误，已收入错题本', b.dataset.tfChoice === 'true'); }));
-        const normFill = (raw) => String(raw || '')
-          .replace(/[\u2212\u2013\u2014\uFE63\uFF0D]/g, '-')
-          .replace(/[\uFF10-\uFF19]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0))
-          .replace(/\s+/g, '')
-          .toLowerCase();
+        const fillInputs = Array.from(document.querySelectorAll('.fill-input'));
+        if (state.mockExamActive) fillInputs.forEach(input => input.addEventListener('input', () => {
+          const session = ensurePracticeSession();
+          if (Date.now() >= state.mockExamEndsAt) { stopFullMockExam(); return; }
+          const answer = fillInputs.map(el => el.value);
+          if (answer.some(value => value.trim())) session.results[curQ.id] = { ok: isCorrectFill(curQ, answer), answer, at: Date.now() };
+          else delete session.results[curQ.id];
+          persistState();
+        }));
         const cf = document.getElementById('checkFillBtn');
         if (cf) cf.addEventListener('click', () => {
-          const inps = Array.from(document.querySelectorAll('.fill-input'));
-          const ok = inps.length > 0 && inps.every((el, idx) => {
-            const val = normFill(el.value);
-            if (!val) return false;
-            return curQ.blanks[idx].answer.some(a => normFill(a) === val);
-          });
-          fb(ok, ok ? '全部空位正确！（+4 分）' : '存在错误或空白空位，按 Part C 规则计 0 分', inps.map(input => input.value));
+          const answer = fillInputs.map(input => input.value);
+          const ok = isCorrectFill(curQ, answer);
+          fb(ok, ok ? '全部空位正确！（+4 分）' : '存在错误或空白空位，按 Part C 规则计 0 分', answer);
         });
         const rl = document.getElementById('revealLongSolBtn'), mw = document.getElementById('markLongWrongBtn');
         if (rl) rl.addEventListener('click', () => {
@@ -10309,22 +10460,50 @@
         return;
       }
       const badge = document.getElementById('mockExamBadge');
-      if (badge) badge.textContent = '限时模拟 · ' + formatMockClock();
+      if (badge) badge.textContent = (ensurePracticeSession().paper ? '全真模考' : '限时训练') + ' · ' + formatMockClock();
     }
 
-    window.startFullMockExam = function(courseKey) {
+    const MOCK_PAPER_LAYOUT = {
+      MTH026: [{ type: 'mcq', part: 'A', points: Array(20).fill(3) },
+        { type: 'long', part: 'B', points: [12, 14, 14] }],
+      MTH028: [{ type: 'tf', part: 'A', points: Array(12).fill(2) },
+        { type: 'mcq', part: 'B', points: Array(8).fill(3) },
+        { type: 'fill', part: 'C', points: Array(5).fill(4) },
+        { type: 'long', part: 'D', points: [10, 10, 12] }]
+    };
+    const MOCK_TYPE_NAMES = { mcq: '单选', tf: '判断', fill: '填空', long: '综合' };
+
+    function buildMockPaper(course, candidates) {
+      const layout = MOCK_PAPER_LAYOUT[course];
+      const pick = (pool, count) => shuffleArr(pool).slice(0, count);
+      return layout.flatMap(({type, part, points}) => {
+        const pool = candidates.filter(q => q.type === type && (type !== 'mcq' || q.options.length >= 3));
+        const calculusCoverage = { Ch1: 2, Ch2: 4, Ch3: 5, Ch4: 4, Ch5: 3, Ch7: 2 };
+        const questions = course === 'MTH026' && type === 'mcq'
+          ? shuffleArr(Object.entries(calculusCoverage).flatMap(([chapter, count]) => pick(pool.filter(q => q.chapter === chapter), count)))
+          : pick(pool, points.length);
+        return questions.map((q, i) => ({ id: q.id, part, max: points[i] }));
+      });
+    }
+
+    window.startFullMockExam = function(courseKey, practiceOnly = false) {
       if (state.mockExamActive) { showToast('请先交当前试卷。', 'info'); return; }
       const course = courseKey.toUpperCase();
       const candidates = getAllPracticeQuestions().filter(q => q.course === course && q.examScope !== false);
-      const ids = shuffleArr(candidates).slice(0, 20).map(q => q.id);
-      if (!ids.length) return;
+      if (!MOCK_PAPER_LAYOUT[course]) return;
+      const paper = practiceOnly ? null : buildMockPaper(course, candidates);
+      const ids = paper ? paper.map(q => q.id) : shuffleArr(candidates).slice(0, 20).map(q => q.id);
+      if (!ids.length || (paper && paper.reduce((sum, q) => sum + q.max, 0) !== 100)) {
+        showToast('题库不足，暂时无法组卷。', 'warn');
+        return;
+      }
       clearMockSession();
       state.view = 'practice';
       state.practiceFilter = { course, type: 'ALL', wrongOnly: false };
       state.practiceIndex = 0;
       state.mockExamActive = course;
       state.mockExamEndsAt = Date.now() + 7200000;
-      Object.assign(ensurePracticeSession(), {mode: 'mock', qIds: ids, results: {}, showSummary: false});
+      Object.assign(ensurePracticeSession(), {mode: 'mock', qIds: ids, paper, results: {}, showSummary: false});
       mockTimer = setInterval(tickMockExam, 1000);
       persistState();
       renderApp();
