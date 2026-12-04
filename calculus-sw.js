@@ -4,7 +4,7 @@ importScripts('./offline-assets.js');
 const assets = globalThis.CalculusOfflineAssets;
 const root = self.registration.scope;
 const absolute = path => new URL(path, root).href;
-const index = absolute('index.html');
+const courseEntry = absolute('calculus.html');
 const manifestURL = absolute('offline-assets.js');
 const coreName = 'mth026-core-' + assets.version;
 const materialsName = 'mth026-materials-' + assets.materialVersion;
@@ -20,7 +20,7 @@ async function fetchStatic(file, signal) {
   const url = absolute(file.url);
   const response = await fetch(url, {cache:'no-store', credentials:'same-origin', redirect:'error', signal});
   if (response.status !== 200 || response.url !== url || !response.body) throw new Error('Invalid static response');
-  if (file.url !== 'index.html' && /text\/html|application\/xhtml/i.test(response.headers.get('Content-Type') || '')) {
+  if (url !== courseEntry && /text\/html|application\/xhtml/i.test(response.headers.get('Content-Type') || '')) {
     throw new Error('Unexpected HTML response');
   }
   return response;
@@ -58,7 +58,7 @@ self.addEventListener('install', event => {
   event.waitUntil(prepareCore().catch(async error => {
     await caches.delete(coreName);
     throw error;
-  }));
+  }).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', event => {
@@ -199,8 +199,6 @@ self.addEventListener('fetch', event => {
   if (url.origin !== self.location.origin) return;
   url.search = '';
   url.hash = '';
-  const navigation = request.mode === 'navigate';
-  if (navigation && url.href === root) url.href = index;
   const material = materials.has(url.href);
   if (!core.has(url.href) && !material) return;
   // A resource that belongs to algebra or DDL will fall through to its own worker/network.

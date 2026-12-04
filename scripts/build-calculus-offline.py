@@ -10,7 +10,7 @@ from urllib.parse import urlsplit
 class CourseAssets(HTMLParser):
     def __init__(self):
         super().__init__()
-        self.paths = {"index.html"}
+        self.paths = {"calculus.html"}
         self.manifests = set()
 
     def handle_starttag(self, tag, attrs):
@@ -50,7 +50,7 @@ def version(files):
 
 def build(root):
     course = CourseAssets()
-    course.feed((root / "index.html").read_text(encoding="utf-8"))
+    course.feed((root / "calculus.html").read_text(encoding="utf-8"))
     for name in course.manifests:
         manifest = json.loads((root / name).read_text(encoding="utf-8"))
         for icon in manifest.get("icons", []):
