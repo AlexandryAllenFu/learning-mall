@@ -1012,6 +1012,74 @@
       box-shadow: 0 18px 42px -14px rgba(13, 148, 136, 0.42) !important;
     }
 
+  
+    /* =========================================================================
+       iPHONE & MOBILE RESPONSIVE FIXES (Liquid Glass Dock + Horology Bar + Safe Area)
+       ========================================================================= */
+    #mobileGlassTrack {
+      touch-action: none;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+    @media (max-width: 1023px) {
+      #appMain {
+        padding-bottom: calc(136px + env(safe-area-inset-bottom, 0px)) !important;
+      }
+      #xmasCornerBadge {
+        bottom: calc(82px + env(safe-area-inset-bottom, 0px)) !important;
+        left: 12px !important;
+        padding: 6px 10px !important;
+        font-size: 11px !important;
+      }
+      #xmasSnowmanBtn {
+        bottom: calc(80px + env(safe-area-inset-bottom, 0px)) !important;
+        right: 12px !important;
+        transform: scale(0.88);
+        transform-origin: bottom right;
+      }
+      #mobileGlassDock {
+        bottom: calc(10px + env(safe-area-inset-bottom, 0px)) !important;
+        padding-bottom: 0 !important;
+      }
+    }
+    @media (max-width: 767px) {
+      .horology-bar {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 12px !important;
+        padding: 12px 14px !important;
+        border-radius: 20px !important;
+      }
+      .horology-bar > div:first-child {
+        width: 100%;
+      }
+      .horology-bar > div:last-child {
+        width: 100%;
+        display: grid !important;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px !important;
+      }
+      .horology-bar #horologyTzSelect {
+        grid-column: 1 / -1;
+        width: 100% !important;
+        font-size: 12px !important;
+      }
+      .horology-bar #openFormulaGlossaryBtn,
+      .horology-bar #horologyLoupeTextBtn {
+        width: 100%;
+        justify-content: center;
+        text-align: center;
+        padding-left: 8px !important;
+        padding-right: 8px !important;
+      }
+      #horologyMainClock {
+        font-size: 22px !important;
+      }
+      #horologyMsPart {
+        font-size: 13px !important;
+      }
+    }
+
   </style>
 </head>
 <body data-page="dashboard" class="xmas text-slate-900 dark:text-slate-100 font-sans antialiased min-h-screen transition-colors duration-300">
@@ -5561,6 +5629,19 @@
           b.classList.toggle('dark:text-slate-300', !act);
         });
         positionGlassLens(navTrack, navLens, navTrack.querySelector('[data-glass-active="true"]'), justDragged);
+      }
+      const mobNavTrack = document.getElementById('mobileGlassTrack');
+      const mobNavLens = document.getElementById('mobileGlassLens');
+      if (mobNavTrack) {
+        mobNavTrack.querySelectorAll('.glass-seg-btn').forEach(b => {
+          const act = b.dataset.view === state.view;
+          b.dataset.glassActive = act ? 'true' : 'false';
+          b.style.color = act ? 'var(--accent)' : '';
+          b.classList.toggle('font-bold', act);
+          b.classList.toggle('text-slate-600', !act);
+          b.classList.toggle('dark:text-slate-300', !act);
+        });
+        positionGlassLens(mobNavTrack, mobNavLens, mobNavTrack.querySelector('[data-glass-active="true"]'), justDragged);
       }
 
       // Mobile Floating Liquid Glass Bottom Dock
@@ -10529,6 +10610,14 @@
 
     /* Global Listeners + Top Draggable Nav Slider */
     attachDraggableSlider(document.getElementById('desktopGlassTrack'), (val) => {
+      if (state.view !== val) {
+        state.view = val;
+        persistState();
+        renderApp();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+    attachDraggableSlider(document.getElementById('mobileGlassTrack'), (val) => {
       if (state.view !== val) {
         state.view = val;
         persistState();
