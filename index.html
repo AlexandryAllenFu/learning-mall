@@ -1530,14 +1530,14 @@
   </div>
 
   <!-- Haute Horlogerie Tourbillon Exhibition Loupe Modal -->
-  <div id="horologyLoupeModal" role="dialog" aria-modal="true" aria-labelledby="horologyLoupeTitle" class="fixed inset-0 z-[80] hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md">
+  <div id="horologyLoupeModal" class="fixed inset-0 z-[80] hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md">
     <div class="relative w-full max-w-md rounded-3xl p-6 text-white overflow-hidden" style="background: radial-gradient(circle at 50% 25%, #1c1f2b 0%, #0b0d13 78%); border: 1px solid rgba(212,175,55,0.42); box-shadow: 0 32px 80px -16px rgba(0,0,0,0.92);">
       <div class="flex items-center justify-between mb-4">
         <div>
           <div class="text-[10px] font-bold tracking-[0.22em] uppercase text-amber-400/90">HAUTE HORLOGERIE · CAL. LM-2026</div>
-          <div id="horologyLoupeTitle" class="text-sm font-bold text-slate-100">镂空陀飞轮精密时计 · 28,800 vph</div>
+          <div class="text-sm font-bold text-slate-100">镂空陀飞轮精密时计 · 28,800 vph</div>
         </div>
-        <button id="closeHorologyLoupeBtn" type="button" aria-label="关闭机芯鉴赏" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-slate-200 text-xs flex items-center justify-center">✕</button>
+        <button id="closeHorologyLoupeBtn" type="button" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-slate-200 text-xs flex items-center justify-center">✕</button>
       </div>
       <div class="flex flex-col items-center gap-4">
         <canvas id="horologyLoupeCanvas" width="300" height="300" class="w-[260px] h-[260px] sm:w-[290px] sm:h-[290px]"></canvas>
@@ -1622,7 +1622,7 @@
     </div>
   </dialog>
 
-  <div id="previewModal" role="dialog" aria-modal="true" aria-labelledby="previewTitle" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-md flex items-center justify-center p-3 sm:p-4">
+  <div id="previewModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-md flex items-center justify-center p-3 sm:p-4">
     <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl w-full max-w-5xl max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
       <div class="px-5 py-3.5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
         <div class="min-w-0">
@@ -1631,7 +1631,7 @@
         </div>
         <div class="flex items-center gap-2 shrink-0">
           <a id="previewDownloadLink" download class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-blue-600 text-white m-ripple">下载原件</a>
-          <button id="closePreviewBtn" type="button" aria-label="关闭预览" class="w-8 h-8 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
+          <button id="closePreviewBtn" type="button" class="w-8 h-8 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
         </div>
       </div>
       <div id="previewBody" class="flex-1 overflow-auto p-4 bg-slate-50 dark:bg-slate-950 min-h-[300px] flex items-center justify-center"></div>
@@ -1639,26 +1639,26 @@
   </div>
 
   <!-- Add DDL Modal -->
-  <div id="ddlModal" role="dialog" aria-modal="true" aria-labelledby="ddlModalTitle" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-md flex items-center justify-center p-4">
+  <div id="ddlModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-md flex items-center justify-center p-4">
     <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl w-full max-w-md p-6 shadow-2xl">
       <div class="flex items-center justify-between mb-4">
-        <h3 id="ddlModalTitle" class="font-bold text-base">添加自定义 DDL</h3>
-        <button id="closeDdlModalBtn" type="button" aria-label="关闭弹窗" class="w-8 h-8 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
+        <h3 class="font-bold text-base">添加自定义 DDL</h3>
+        <button id="closeDdlModalBtn" type="button" class="w-8 h-8 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
       <form id="ddlForm" class="space-y-3.5">
         <div>
-          <label for="ddlTitleInput" class="block text-xs font-semibold mb-1.5">任务 / 考试名称</label>
+          <label class="block text-xs font-semibold mb-1.5">任务 / 考试名称</label>
           <input id="ddlTitleInput" type="text" required placeholder="例如：MTH028 §5.3 对角化错题复盘" class="w-full px-4 py-2.5 rounded-2xl text-sm border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-blue-500" />
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label for="ddlDateInput" class="block text-xs font-semibold mb-1.5">日期时间（北京时间 UTC+8）</label>
+            <label class="block text-xs font-semibold mb-1.5">日期时间</label>
             <input id="ddlDateInput" type="datetime-local" required class="w-full px-3 py-2.5 rounded-2xl text-sm border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950" />
           </div>
           <div>
-            <label for="ddlCourseInput" class="block text-xs font-semibold mb-1.5">科目</label>
+            <label class="block text-xs font-semibold mb-1.5">科目</label>
             <select id="ddlCourseInput" class="w-full px-3 py-2.5 rounded-2xl text-sm border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950">
-              <option value="MTH026">MTH026</option><option value="MTH028">MTH028</option><option value="EAP045">EAP045</option><option value="FIN001">FIN001</option><option value="MTH066">MTH066</option><option value="CCT007">CCT007</option><option value="CCT001">CCT001</option><option value="CCT011">CCT011</option><option value="Turnitin">Turnitin</option>
+              <option value="MTH026">MTH026</option><option value="MTH028">MTH028</option><option value="EAP045">EAP045</option><option value="FIN001">FIN001</option><option value="MTH066">MTH066</option><option value="CCT007">CCT007</option><option value="CCT001">CCT001</option><option value="CCT011">CCT011</option><option value="Turnitin">Turnitin</option><option value="CCT011">CCT011</option>
             </select>
           </div>
         </div>
@@ -3334,7 +3334,7 @@
 
     function sourcePointLabel(fileId, point) {
       const doc = COURSE_SOURCE_INDEX[fileId];
-      if (!doc || !point) return '';
+      if (!point) return '';
       if (doc.reflow && point.printed) return `目录 p.${point.printed} · 预览第 ${point.page} 页`;
       if (point.printed) return '印刷 p.' + point.printed;
       const item = BUILT_IN_COURSEWARE.find(file => file.id === fileId);
@@ -3359,8 +3359,7 @@
     }
 
     function sourcePageInfo(reading, volume) {
-      const point = (reading.key && reading.doc.points.find(p => p.key === reading.key && p.page === reading.page))
-        || [...reading.doc.points].reverse().find(p => p.page <= reading.page);
+      const point = reading.doc.points.find(p => p.key === reading.key && p.page === reading.page);
       const offset = reading.doc.printedOffset;
       const printed = point?.printed || (offset && reading.page > offset && reading.page <= (reading.doc.printedLast || reading.count) ? String(reading.page - offset) : '');
       const location = reading.doc.reflow && printed ? `教材目录 p.${printed} · PDF 预览第 ${reading.page} 页` :
@@ -3373,7 +3372,7 @@
       document.getElementById('sourceNextPage').disabled = !reading.count || reading.page >= reading.count;
       sourceOriginal.href = reading.doc.reflow ? reading.original : volume.url + '#page=' + (reading.page - volume.start + 1);
       sourceOriginal.textContent = reading.doc.reflow ? '下载教材 DOCX' : '用 PDF 打开此页 ↗';
-      if (reading.doc.reflow) sourceOriginal.download = reading.title;
+      if (reading.doc.reflow || reading.blob) sourceOriginal.download = reading.title;
       else sourceOriginal.removeAttribute('download');
     }
 
@@ -3493,10 +3492,10 @@
     });
     document.getElementById('sourcePageForm').addEventListener('submit', e => {
       e.preventDefault();
-      if (sourceInput.valueAsNumber > 0) displaySourcePage(Math.trunc(sourceInput.valueAsNumber));
+      if (sourceInput.valueAsNumber > 0) displaySourcePage(sourceInput.valueAsNumber);
     });
-    document.getElementById('sourcePrevPage').onclick = () => { if (openSourceReading) displaySourcePage(openSourceReading.page - 1); };
-    document.getElementById('sourceNextPage').onclick = () => { if (openSourceReading) displaySourcePage(openSourceReading.page + 1); };
+    document.getElementById('sourcePrevPage').onclick = () => displaySourcePage(openSourceReading.page-1);
+    document.getElementById('sourceNextPage').onclick = () => displaySourcePage(openSourceReading.page+1);
     document.addEventListener('click', event => {
       const link = event.target.closest('[data-source-id]');
       if (!link || event.button > 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -4098,9 +4097,9 @@
 
     function lookupVocabEntry(rawWord) {
       const key = (rawWord || '').trim().toLowerCase();
-      if (!key) return { zh: '高阶学术表达', gk: '常见基础表达', ex: '' };
       if (EAP_VOCAB_GLOSSARY[key]) return EAP_VOCAB_GLOSSARY[key];
-      const hitKey = key.length >= 4 ? Object.keys(EAP_VOCAB_GLOSSARY).find(k => key.includes(k) || k.includes(key)) : null;
+      // Partial match fallback
+      const hitKey = Object.keys(EAP_VOCAB_GLOSSARY).find(k => key.includes(k) || k.includes(key));
       if (hitKey) return EAP_VOCAB_GLOSSARY[hitKey];
       return {
         zh: '高阶学术表达（点击右侧 🔊 听标准发音）',
@@ -4248,7 +4247,7 @@
       customDeadlines: [],
       practiceFilter: { course: 'ALL', type: 'ALL', wrongOnly: false },
       practiceIndex: 0,
-      eapTab: Date.now() >= Date.parse('2026-12-01T00:00:00+08:00') ? 'final1' : 'scw1',
+      eapTab: 'scw1',
       eapTopicIdx: 0,
       eapPart1Idx: 0,
       scwPracticePart: 'part1',
@@ -4258,41 +4257,13 @@
       libraryFilter: { course: 'ALL', kind: 'ALL', search: '' },
       uploadTarget: { course: 'mth026', chapterId: 'm26-7-2' }
     };
-    const VOICE_KEYS_SESSION_KEY = 'learning_mall_voice_keys_v1';
-    function loadSessionVoiceKeys() {
-      try {
-        const raw = sessionStorage.getItem(VOICE_KEYS_SESSION_KEY);
-        const parsed = raw ? JSON.parse(raw) : {};
-        return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
-      } catch (_) { return {}; }
-    }
-    function persistSessionVoiceKeys(keys) {
-      try { sessionStorage.setItem(VOICE_KEYS_SESSION_KEY, JSON.stringify(keys || {})); } catch (_) {}
-    }
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return structuredClone(DEFAULT_STATE);
         const p = JSON.parse(raw);
-        if (!p || typeof p !== 'object' || Array.isArray(p)) return structuredClone(DEFAULT_STATE);
-        const isObj = v => v && typeof v === 'object' && !Array.isArray(v);
-        const merged = {
-          ...structuredClone(DEFAULT_STATE),
-          ...p,
-          completedBlocks: Array.isArray(p.completedBlocks) ? p.completedBlocks : [],
-          wrongIds: Array.isArray(p.wrongIds) ? p.wrongIds : [],
-          customDeadlines: Array.isArray(p.customDeadlines) ? p.customDeadlines : [],
-          mastery: isObj(p.mastery) ? p.mastery : {},
-          completedTasks: isObj(p.completedTasks) ? p.completedTasks : {},
-          doneDdls: isObj(p.doneDdls) ? p.doneDdls : {},
-          activeChapter: { ...DEFAULT_STATE.activeChapter, ...(isObj(p.activeChapter) ? p.activeChapter : {}) },
-          practiceFilter: { ...DEFAULT_STATE.practiceFilter, ...(isObj(p.practiceFilter) ? p.practiceFilter : {}) },
-          libraryFilter: { ...DEFAULT_STATE.libraryFilter, ...(isObj(p.libraryFilter) ? p.libraryFilter : {}) },
-          uploadTarget: { ...DEFAULT_STATE.uploadTarget, ...(isObj(p.uploadTarget) ? p.uploadTarget : {}) }
-        };
-        if (!['dashboard','mth026','mth028','eap045','practice','library'].includes(merged.view)) merged.view = 'dashboard';
-        return merged;
+        return { ...structuredClone(DEFAULT_STATE), ...p, activeChapter: { ...DEFAULT_STATE.activeChapter, ...(p.activeChapter||{}) }, practiceFilter: { ...DEFAULT_STATE.practiceFilter, ...(p.practiceFilter||{}) }, libraryFilter: { ...DEFAULT_STATE.libraryFilter, ...(p.libraryFilter||{}) }, uploadTarget: { ...DEFAULT_STATE.uploadTarget, ...(p.uploadTarget||{}) } };
       } catch (e) { return structuredClone(DEFAULT_STATE); }
     }
 
@@ -4300,12 +4271,12 @@
     if (typeof state.lectureExamplesOpen !== 'boolean') state.lectureExamplesOpen = true;
     let tocFilter = '';
     let courseScopeFilter = 'all'; // 'all' | 'exam' | 'extended'
-    let courseDayFilter = 0; // 0 = all days, 1..5 = specific day
+    let courseDayFilter = 0; // 0 = all days, 1..8 = specific day
     let courseSubView = { mth026: 'toc', mth028: 'toc' }; // 'toc' | 'reader'
     if (!Array.isArray(state.eapSeenP1)) state.eapSeenP1 = [];
     if (!Array.isArray(state.eapSeenP2)) state.eapSeenP2 = [];
-    if (!Number.isFinite(state.eapMockRound)) state.eapMockRound = 1;
-    if (!Number.isInteger(state.eapFinalPromptIdx) || state.eapFinalPromptIdx < 0) state.eapFinalPromptIdx = Math.floor(Math.random() * FINAL1_PROMPTS.length);
+    if (typeof state.eapMockRound !== 'number') state.eapMockRound = 1;
+    if (typeof state.eapFinalPromptIdx !== 'number') state.eapFinalPromptIdx = Math.floor(Math.random() * FINAL1_PROMPTS.length);
 
     function validScwQuestions(set) {
       return Array.isArray(set?.pair) && set.pair.length === 2 && (set.chosen === 0 || set.chosen === 1)
@@ -4394,7 +4365,7 @@
       persistState();
     }
 
-    if (!validScwQuestions({ pair: state.eapOptionPair, chosen: state.eapPart1Idx === 1 ? 1 : 0, items: state.eapPart2Items })) {
+    if (!state.eapOptionPair?.length || !state.eapPart2Items?.length) {
       drawFreshScw1Set(Math.floor(Math.random() * SCW1_TOPICS.length), false);
     }
     let lastRenderedView = null;
@@ -4437,8 +4408,7 @@
     if (!state.voiceEngine) state.voiceEngine = 'browser';
     if (typeof state.voiceGain !== 'number') state.voiceGain = 1.8;
     if (typeof state.voiceNoiseGate !== 'number') state.voiceNoiseGate = 28; // dB VAD threshold (ignores silence/room hum!)
-    state.voiceKeys = { ...loadSessionVoiceKeys(), ...(state.voiceKeys && typeof state.voiceKeys === 'object' ? state.voiceKeys : {}) };
-    if (Object.keys(state.voiceKeys).length) persistSessionVoiceKeys(state.voiceKeys);
+    if (!state.voiceKeys || typeof state.voiceKeys !== 'object') state.voiceKeys = {};
     for (const provider of ['openai', 'groq', 'gemini']) {
       if (!state.voiceKeys[provider] && typeof state.voiceApiKeys?.[provider] === 'string') {
         const key = state.voiceApiKeys[provider].trim();
@@ -4661,7 +4631,7 @@
               contents: [{
                 parts: [
                   { text: 'Transcribe ONLY clear human English speech in this audio verbatim. If there is only background noise or silence, return an empty string.' },
-                  { inline_data: { mime_type: (blob.type || 'audio/webm').split(';')[0].trim() || 'audio/webm', data: b64 } }
+                  { inline_data: { mime_type: blob.type || 'audio/webm', data: b64 } }
                 ]
               }]
             })
@@ -4933,10 +4903,9 @@
 
         rec.onerror = (ev) => {
           if (activeVoiceSession !== session) return;
-          if (ev.error === 'no-speech') return;
           if (ev.error === 'not-allowed' || ev.error === 'service-not-allowed') {
             scwVoiceNotice = '麦克风权限被当前预览沙盒或浏览器拦截：请允许权限，或上传到你的 GitHub Pages（HTTPS）用 Chrome / Edge / Safari 打开。';
-          } else if (ev.error !== 'aborted') {
+          } else if (ev.error !== 'no-speech' && ev.error !== 'aborted') {
             scwVoiceNotice = '实时识别提示（' + ev.error + '），可重新点击开启。';
           }
           stopScwVoice(false);
@@ -4983,10 +4952,6 @@
     function stopActiveTts() {
       if (scwTtsEl) {
         try { scwTtsEl.pause(); scwTtsEl.currentTime = 0; } catch (_) {}
-      }
-      const barAudio = document.querySelector('#scwTtsAudioBar audio');
-      if (barAudio) {
-        try { barAudio.pause(); barAudio.currentTime = 0; } catch (_) {}
       }
       if ('speechSynthesis' in window) {
         try { window.speechSynthesis.cancel(); } catch (_) {}
@@ -5057,25 +5022,19 @@
               });
               if (resp.ok) break;
               lastErr = 'HTTP ' + resp.status + ' ' + (await resp.text()).slice(0, 100);
-              if (resp.status === 401 || resp.status === 403 || resp.status === 429) break;
             }
             if (!resp || !resp.ok) throw new Error(lastErr || 'OpenAI TTS 请求失败');
             const blob = await resp.blob();
             audioUrl = URL.createObjectURL(blob);
-            if (ttsUrlCache.size >= 30) {
-              const oldestKey = ttsUrlCache.keys().next().value;
-              const oldestUrl = ttsUrlCache.get(oldestKey);
-              if (oldestUrl) URL.revokeObjectURL(oldestUrl);
-              ttsUrlCache.delete(oldestKey);
-            }
             ttsUrlCache.set(cacheKey, audioUrl);
           }
 
           audioEl.src = audioUrl;
           audioEl.load();
+          // Also expose visible replay bar if present in DOM
           const bar = document.getElementById('scwTtsAudioBar');
           if (bar) {
-            bar.innerHTML = `<div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-xs"><span class="font-bold text-emerald-800 dark:text-emerald-200 shrink-0">🔊 OpenAI HD 考官音频（重播）</span><audio controls playsinline src="${audioUrl}" class="h-8 flex-1 max-w-xs"></audio></div>`;
+            bar.innerHTML = `<div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-xs"><span class="font-bold text-emerald-800 dark:text-emerald-200 shrink-0">🔊 OpenAI HD 考官音频</span><audio controls autoplay playsinline src="${audioUrl}" class="h-8 flex-1 max-w-xs"></audio></div>`;
             bar.classList.remove('hidden');
           }
           try {
@@ -5110,12 +5069,7 @@
       }
     }
 
-    function persistState() {
-      try {
-        const { voiceKeys, ...safeState } = state || {};
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(safeState));
-      } catch (e) {}
-    }
+    function persistState() { try { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {} } catch (e) {} }
 
     /* Rich Winter Atelier Snowfall + Crystalline 6-Point Flakes + Warm Golden Bokeh */
     let snowRaf = null, flakes = [], bokehs = [], flurryBoost = 0;
@@ -5138,31 +5092,13 @@
       }
       ctx.restore();
     }
-    let __snowTickFn = null;
-    function updateSnowLoop() {
-      const canvas = document.getElementById('snowCanvas');
-      if (!canvas || !__snowTickFn) return;
-      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const shouldRun = Boolean(state.xmasMode && !state.f1Mode && !document.hidden && !reduced);
-      if (shouldRun) {
-        if (!snowRaf) snowRaf = requestAnimationFrame(__snowTickFn);
-      } else {
-        if (snowRaf) { cancelAnimationFrame(snowRaf); snowRaf = null; }
-        const ctx = canvas.getContext('2d');
-        if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
-      }
-    }
     function initSnow() {
       const canvas = document.getElementById('snowCanvas');
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
       function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
-      if (!window.__snowResizeBound) {
-        window.__snowResizeBound = true;
-        window.addEventListener('resize', resize);
-        document.addEventListener('visibilitychange', updateSnowLoop);
-      }
       resize();
+      window.addEventListener('resize', resize);
       flakes = Array.from({ length: 58 }, (_, idx) => ({
         x: Math.random() * canvas.width,
         y: Math.random() * canvas.height,
@@ -5217,20 +5153,14 @@
             }
           });
         }
-        const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (state.xmasMode && !state.f1Mode && !document.hidden && !reduced) {
-          snowRaf = requestAnimationFrame(tick);
-        } else {
-          snowRaf = null;
-        }
+        snowRaf = requestAnimationFrame(tick);
       }
-      __snowTickFn = tick;
-      if (snowRaf) { cancelAnimationFrame(snowRaf); snowRaf = null; }
-      updateSnowLoop();
+      cancelAnimationFrame(snowRaf);
+      tick();
     }
 
     function spawnXmasSparkles(x, y) {
-      if (!state.xmasMode || state.f1Mode) return;
+      if (!state.xmasMode) return;
       const icons = ['✦', '❄', '✧', '★'];
       const colors = ['#f59e0b', '#fde68a', '#dc2626', '#10b981'];
       for (let i = 0; i < 7; i++) {
@@ -5289,13 +5219,7 @@
           if (!window.indexedDB) return res(null);
           const req = indexedDB.open('LearningMallV4_DB', 1);
           req.onupgradeneeded = e => { if (!e.target.result.objectStoreNames.contains('files')) e.target.result.createObjectStore('files', { keyPath: 'id' }); };
-          req.onsuccess = e => {
-            dbInst = e.target.result;
-            dbInst.onclose = () => { dbInst = null; };
-            dbInst.onversionchange = () => { try { dbInst.close(); } catch (_) {} dbInst = null; };
-            res(dbInst);
-          };
-          req.onblocked = () => res(null);
+          req.onsuccess = e => { dbInst = e.target.result; res(dbInst); };
           req.onerror = () => res(null);
         } catch (e) { res(null); }
       });
@@ -5357,14 +5281,14 @@
 
     function renderMath(el) { if (el && typeof renderMathInElement === 'function') { try { renderMathInElement(el, { delimiters: [{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}], throwOnError: false }); } catch (e) {} } }
     function refreshIcons() { if (window.lucide && window.lucide.createIcons) window.lucide.createIcons(); }
-    function escapeHtml(s) { return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
-    function formatBytes(b) { if (!b || b < 0) return '0 B'; if (b < 1) return b + ' B'; const u=['B','KB','MB','GB']; const i=Math.min(Math.floor(Math.log(b)/Math.log(1024)),3); return (b/Math.pow(1024,i)).toFixed(i?1:0)+' '+u[i]; }
+    function escapeHtml(s) { return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+    function formatBytes(b) { if (!b) return '0 B'; const u=['B','KB','MB','GB']; const i=Math.min(Math.floor(Math.log(b)/Math.log(1024)),3); return (b/Math.pow(1024,i)).toFixed(i?1:0)+' '+u[i]; }
 
     let toastT = null;
     function showToast(msg, kind='info') {
       const el = document.getElementById('toast');
       if (!el) return;
-      const cls = { info: 'bg-slate-900/92 text-white border-slate-700 dark:bg-white/95 dark:text-slate-900', success: 'bg-emerald-700/95 text-white border-emerald-400', warn: 'bg-amber-500/95 text-slate-950 border-amber-300', error: 'bg-rose-600/95 text-white border-rose-400' }[kind] || 'bg-slate-900/92 text-white border-slate-700';
+      const cls = { info: 'bg-slate-900/92 text-white border-slate-700 dark:bg-white/95 dark:text-slate-900', success: 'bg-emerald-700/95 text-white border-emerald-400', warn: 'bg-amber-500/95 text-slate-950 border-amber-300' }[kind] || 'bg-slate-900/92 text-white border-slate-700';
       el.className = `fixed bottom-6 left-1/2 -translate-x-1/2 z-50 max-w-[90vw] px-5 py-2.5 rounded-full text-xs font-semibold shadow-2xl border backdrop-blur-xl text-center ${cls}`;
       el.textContent = msg;
       el.classList.remove('hidden');
@@ -5386,7 +5310,20 @@
       return cid;
     }
 
+    function computeCountdown(iso) {
+      const diff = new Date(iso).getTime() - Date.now();
+      if (isNaN(diff)) return { label: '待定', cls: 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300' };
+      if (diff <= 0) return { label: '已开始/截止', cls: 'bg-slate-200 text-slate-600 dark:bg-slate-800 dark:text-slate-400' };
+      const hrs = Math.floor(diff / 3600000), days = Math.floor(hrs / 24), rh = hrs % 24;
+      if (days === 0) return { label: `仅剩 ${hrs} 小时`, cls: 'bg-rose-100 text-rose-700 dark:bg-rose-900/50 dark:text-rose-300' };
+      if (days <= 3) return { label: `剩 ${days} 天 ${rh} 时`, cls: 'bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300' };
+      return { label: `剩 ${days} 天`, cls: 'bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300' };
+    }
 
+    function progressRingSVG(pct, gradId, c1, c2, size = 56) {
+      const r = 22, circ = 2 * Math.PI * r, off = circ * (1 - Math.min(100, Math.max(0, pct)) / 100);
+      return `<svg width="${size}" height="${size}" viewBox="0 0 56 56" class="shrink-0"><defs><linearGradient id="${gradId}" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="${c1}" /><stop offset="100%" stop-color="${c2}" /></linearGradient></defs><circle cx="28" cy="28" r="${r}" fill="none" stroke="currentColor" stroke-width="5.5" class="text-slate-200/75 dark:text-slate-800" /><circle cx="28" cy="28" r="${r}" fill="none" stroke="url(#${gradId})" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" class="ring-arc" /><text x="28" y="32" text-anchor="middle" font-size="11" font-weight="800" fill="currentColor">${pct}%</text></svg>`;
+    }
 
     function watchDialSVG(secs, total) {
       const r = 60, circ = 2 * Math.PI * r;
@@ -5869,33 +5806,18 @@
       }
 
       trackEl.addEventListener('pointerup', finishDrag);
-      trackEl.addEventListener('pointercancel', () => {
-        if (!dragging) return;
-        dragging = false;
-        trackEl.classList.remove('is-dragging');
-        const prevActive = trackEl.querySelector('[data-glass-active="true"]');
-        if (prevActive) positionGlassLens(trackEl, lens, prevActive, true);
-      });
-      trackEl.addEventListener('click', (e) => {
-        const btn = e.target.closest('.glass-seg-btn');
-        if (!btn) return;
-        if (Date.now() - (window.__lastSliderDragAt || 0) < 80) return;
-        const prevActive = trackEl.querySelector('[data-glass-active="true"]');
-        const val = btn.dataset.dragVal;
-        const prevVal = prevActive ? prevActive.dataset.dragVal : undefined;
-        positionGlassLens(trackEl, lens, btn, false);
-        if (val !== undefined && val !== prevVal && typeof onCommit === 'function') {
-          onCommit(val);
-        }
-      });
+      trackEl.addEventListener('pointercancel', finishDrag);
     }
+
 
     let __glassSliderRO = null;
     function observeGlassSliders() {
       if (typeof ResizeObserver === 'undefined') return;
       if (__glassSliderRO) { try { __glassSliderRO.disconnect(); } catch (_) {} }
       __glassSliderRO = new ResizeObserver(() => {
-        requestAnimationFrame(() => syncAllGlassSliders(true));
+        syncAllGlassSliders(true); bindHorologyControls();
+      observeGlassSliders();
+      requestAnimationFrame(() => syncAllGlassSliders(true));
       });
       document.querySelectorAll('.glass-slider-track').forEach(tr => {
         try { __glassSliderRO.observe(tr); } catch (_) {}
@@ -5912,7 +5834,6 @@
         navTrack.querySelectorAll('.glass-seg-btn').forEach(b => {
           const act = b.dataset.view === state.view;
           b.dataset.glassActive = act ? 'true' : 'false';
-          b.setAttribute('aria-selected', act ? 'true' : 'false');
           b.style.color = act ? 'var(--accent)' : '';
           b.classList.toggle('font-bold', act);
           b.classList.toggle('text-slate-600', !act);
@@ -6142,7 +6063,6 @@
       const isF1 = !!state.f1Mode;
       const isXmas = !isF1 && !!state.xmasMode;
       document.body.classList.toggle('f1-theme', isF1);
-      if (typeof updateSnowLoop === 'function') updateSnowLoop();
       document.body.classList.toggle('xmas', isXmas);
 
       const btn = document.getElementById('xmasToggleBtn');
@@ -6283,7 +6203,7 @@
         day: 8, date: '12/11', wd: '周五', stage: 2, phase: '刷题 & 缓冲', hours: '6.5h',
         m26: '14:00–16:00 MTH026 全真 2h 闭卷模考 #2（冲刺 80+ 提速与卷面规范训练）+ 60m 高频雷区收口', m26Sec: 'm26-7-2',
         m26Check: 'A 部分 20 题控制在 55 分钟内，给 B 部分 3 道大题留足 65 分钟写满步骤',
-        m28: '上午 2.5h 线代 C 部分填空零失误特训 + D 部分组合大题（IMT / 对角化 / Col(A) & Nul(A)）', m28Sec: 'm28-2-3',
+        m28: '上午 2.5h 线代 C 部分填空零失误特训 + D 部分组合大题（IMT / 对角化 / Gram-Schmidt）', m28Sec: 'm28-2-3',
         m28Check: '攻克线代最容易整题丢分的 C 填空与 D 证明题，把前两次错题清零',
         drill: '21:00 前完成 MTH028 练习 Quiz 5 + 23:30 前提交 MTH028 作业 11（提交前双查 PDF 别交错！）'
       },
@@ -6299,7 +6219,7 @@
         day: 10, date: '12/13', wd: '周日', stage: 3, phase: '保温决战', hours: '5.5h',
         m26: '微积分考前 24h 终极保温（4h）：只刷错题本 + 默写公式速查表 10 卡 + 10 道轻量手感题', m26Sec: 'm26-2-1',
         m26Check: '不再钻偏题怪题，确保核心公式、洛必达前提与换元上下限 100% 肌肉记忆',
-        m28: '线代轻量保温（1.5h）：快速过一遍 IMT、Rank-Nullity、特征值与基/维数定理卡', m28Sec: 'm28-2-3',
+        m28: '线代轻量保温（1.5h）：快速过一遍 IMT、Rank-Nullity、特征值与 Gram-Schmidt 定理卡', m28Sec: 'm28-2-3',
         m28Check: '保持熟悉感即可，把主要脑力留给明天下午的微积分正考',
         drill: '提交 SMP 数理学院问卷（12/13 截止）；20:40 查 MTH026 座位号；22:30 前安心入睡'
       },
@@ -6315,7 +6235,7 @@
         day: 12, date: '12/15', wd: '周二', stage: 3, phase: '保温决战', hours: '线代决战',
         m26: '✅ MTH026 微积分已顺利收官！上午不再回想微积分，把全部精力留给线代', m26Sec: 'm26-1-1',
         m26Check: '轻装上阵，保持清醒愉悦的考场心态',
-        m28: '🔥 上午 1.5h 默写 IMT + 特征值 + 秩零度定理公式 → 13:30 入场 EE101 → 14:00–16:00 决战 MTH028（占 65%）！', m28Sec: 'm28-5-1',
+        m28: '🔥 上午 1.5h 默写 IMT + 特征值 + 正交化公式 → 13:30 入场 EE101 → 14:00–16:00 决战 MTH028（占 65%）！', m28Sec: 'm28-5-1',
         m28Check: '带齐学生证 + Casio fx82es 系列 + 黑笔（禁用红笔）；C 填空逐空复核，D 大题写全步骤',
         drill: '两门核心数学大考全部收官！今晚好好犒劳自己，明天起轻松切换 EAP045 模式'
       }
@@ -6347,7 +6267,6 @@
       const planDate = '2026-' + plan.date.replace('/', '-');
       const scheduleDate = live.postMathStage === 'math' ? planDate : todayKey;
       const liveAllForB3 = [...PRESET_DEADLINES, ...state.customDeadlines].map(d => computeLiveDdlItem(d, now));
-      const b3Overdue = liveAllForB3.filter(d => d.liveStatus === 'overdue').length;
       const b3NextCore = liveAllForB3.filter(d => d.liveStatus === "upcoming").sort((a, b) => a.dueMs - b.dueMs)[0];
 
       let scienceBlocks = live.postMathStage === 'eap' ? [
@@ -6523,7 +6442,7 @@
                     <span class="w-2 h-2 rounded-full ${b3Overdue > 0 ? 'bg-rose-500 shadow-[0_0_8px_#f43f5e]' : 'bg-amber-400 shadow-[0_0_8px_#fbbf24]'} shrink-0"></span>
                     <div class="min-w-0">
                       <div class="text-[10px] font-bold tracking-[0.16em] uppercase text-amber-400/90">NEXT CRITICAL TARGET · ${state.f1Laps || 0} LAPS LOGGED</div>
-                      <div class="text-xs sm:text-sm font-bold text-white truncate">${b3NextCore ? `${escapeHtml(b3NextCore.course)} · ${escapeHtml(b3NextCore.title)}（${escapeHtml(b3NextCore.countdownText || b3NextCore.date || '')}）` : '全部紧急节点已清空'}</div>
+                      <div class="text-xs sm:text-sm font-bold text-white truncate">${b3NextCore ? `${escapeHtml(b3NextCore.course)} · ${escapeHtml(b3NextCore.title)}（${escapeHtml(b3NextCore.dueText || '')}）` : '全部紧急节点已清空'}</div>
                     </div>
                   </div>
                   <div class="flex items-center gap-2 shrink-0">
@@ -6533,12 +6452,12 @@
 
                 <!-- Row 2: 2x3 High-Efficiency Quick-Action Matrix -->
                 <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                  <button type="button" ${reviewM26?.section ? `data-jump-sec="mth026:${escapeHtml(reviewM26.section.id)}"` : 'data-nav-go="mth026"'} class="f1-action-tile rounded-xl p-2.5 text-left">
+                  <button type="button" data-jump-sec="${reviewM26 ? 'mth026:' + reviewM26.section.id : ''}" data-nav-go="${reviewM26?.section ? '' : 'mth026'}" class="f1-action-tile rounded-xl p-2.5 text-left">
                     <div class="text-[10px] font-bold tracking-wider uppercase text-amber-400/90">SECTOR 1 · 微积分</div>
                     <div class="text-xs font-bold text-white mt-0.5 truncate">MTH026 今日精讲 →</div>
                     <div class="text-[10px] text-slate-400 truncate mt-0.5">${m26RangeLabel}</div>
                   </button>
-                  <button type="button" ${reviewM28?.section ? `data-jump-sec="mth028:${escapeHtml(reviewM28.section.id)}"` : 'data-nav-go="mth028"'} class="f1-action-tile rounded-xl p-2.5 text-left">
+                  <button type="button" data-jump-sec="${reviewM28 ? 'mth028:' + reviewM28.section.id : ''}" data-nav-go="${reviewM28?.section ? '' : 'mth028'}" class="f1-action-tile rounded-xl p-2.5 text-left">
                     <div class="text-[10px] font-bold tracking-wider uppercase text-amber-400/90">SECTOR 2 · 线代</div>
                     <div class="text-xs font-bold text-white mt-0.5 truncate">MTH028 今日精讲 →</div>
                     <div class="text-[10px] text-slate-400 truncate mt-0.5">${m28RangeLabel}</div>
@@ -6560,7 +6479,7 @@
                   </button>
                   <button type="button" onclick="scrollToSectionHeading('动态实时 DDL 主控')" class="f1-action-tile rounded-xl p-2.5 text-left">
                     <div class="text-[10px] font-bold tracking-wider uppercase text-amber-300">PIT BOARD · DDL</div>
-                    <div class="text-xs font-bold text-white mt-0.5 truncate">实时紧急 DDL 墙 →</div>
+                    <div class="text-xs font-bold text-white mt-0.5 truncate">12/04 紧急 DDL 墙 →</div>
                     <div class="text-[10px] text-slate-400 truncate mt-0.5">${b3Overdue > 0 ? `${b3Overdue} 项高风险待核查` : '全部节点准点推进'}</div>
                   </button>
                 </div>
@@ -6640,20 +6559,20 @@
               ${(() => {
                 const ripe = scienceBlocks.filter(b => state.completedTasks[b.id]).length;
                 const total = scienceBlocks.length;
-                if (!total) return `<p class="shrink-0 text-sm font-bold">今日进度 0/0</p>`;
-                const allDone = ripe >= total;
+                if (total !== 3) return `<p class="shrink-0 text-sm font-bold" data-plan-progress>${plan.date} 进度 ${ripe}/${total}</p>`;
+                if (total !== 3) return `<p class="shrink-0 text-sm font-bold">今日进度 ${ripe}/${total}</p>`;
                 if (state.f1Mode) {
                   return `
                     <div class="flex items-center gap-3 px-4 py-2.5 rounded-2xl border border-amber-400/45 shadow-md shrink-0" style="background:linear-gradient(135deg, rgba(16,18,28,0.95), rgba(44,12,18,0.95));">
                       <div class="flex items-center gap-1.5">
-                        ${Array.from({length: total}, (_, i) => `<div class="w-3.5 h-8 rounded-sm border ${i < ripe ? (allDone ? 'bg-gradient-to-t from-purple-600 to-fuchsia-400 border-fuchsia-300 shadow-[0_0_12px_rgba(192,132,252,0.8)]' : 'bg-gradient-to-t from-emerald-600 to-cyan-400 border-emerald-300 shadow-[0_0_10px_rgba(52,211,153,0.7)]') : 'bg-white/10 border-white/20'}"></div>`).join('')}
+                        ${[0,1,2].map(i => `<div class="w-3.5 h-8 rounded-sm border ${i < ripe ? (ripe===3 ? 'bg-gradient-to-t from-purple-600 to-fuchsia-400 border-fuchsia-300 shadow-[0_0_12px_rgba(192,132,252,0.8)]' : 'bg-gradient-to-t from-emerald-600 to-cyan-400 border-emerald-300 shadow-[0_0_10px_rgba(52,211,153,0.7)]') : 'bg-white/10 border-white/20'}"></div>`).join('')}
                       </div>
                       <div class="space-y-0.5 text-left">
-                        <div class="text-xs font-black tracking-wide ${allDone ? 'text-purple-300' : 'text-amber-300'}">
-                          ${allDone ? `🏆 POLE POSITION (${ripe}/${total})` : `🏎️ SECTOR ${ripe} / ${total} COMPLETE`}
+                        <div class="text-xs font-black tracking-wide ${ripe===3 ? 'text-purple-300' : 'text-amber-300'}">
+                          ${ripe===3 ? '🏆 POLE POSITION (3/3)' : `🏎️ SECTOR ${ripe} / 3 COMPLETE`}
                         </div>
                         <div class="text-[11px] text-slate-300 leading-snug max-w-[148px]">
-                          ${allDone ? `今日 ${total} 大冲刺段全部紫圈达标！` : '每打卡 1 个 90 分钟专注块，点亮 1 个赛段遥测灯'}
+                          ${ripe===3 ? '今日 3 大冲刺段全部紫圈达标！' : '每打卡 1 个 90 分钟专注块，点亮 1 个赛段遥测灯'}
                         </div>
                       </div>
                     </div>
@@ -6662,31 +6581,31 @@
                 if (state.xmasMode) {
                   return `
                     <div class="flex items-center gap-3 px-4 py-2 rounded-2xl bg-gradient-to-br from-emerald-50/90 via-amber-50/70 to-rose-50/80 dark:from-emerald-950/45 dark:via-slate-900 dark:to-rose-950/35 border border-emerald-200/80 dark:border-emerald-800/60 shadow-sm shrink-0">
-                      ${renderLivingMistletoeSVG(Math.min(3, ripe))}
+                      ${renderLivingMistletoeSVG(ripe)}
                       <div class="space-y-1 text-left">
-                        <div class="text-xs font-extrabold ${allDone ? 'text-rose-600 dark:text-rose-300' : 'text-emerald-800 dark:text-emerald-200'}">
-                          ${allDone ? `🎄 ${total}/${total} 圆满！` : ripe>0 ? `🍒 已结 ${ripe} / ${total} 颗红果` : `🌿 待结红果（0/${total}）`}
+                        <div class="text-xs font-extrabold ${ripe===3 ? 'text-rose-600 dark:text-rose-300' : 'text-emerald-800 dark:text-emerald-200'}">
+                          ${ripe===3 ? '🎄 三果圆满！' : ripe>0 ? `🍒 已结 ${ripe} / 3 颗红果` : '🌿 待结红果（0/3）'}
                         </div>
                         <div class="text-[11px] text-slate-600 dark:text-slate-300 leading-snug max-w-[130px]">
-                          ${allDone ? `今日 ${total} 大专注块全部达标！` : '每打卡完成 1 个专注块，槲寄生即长出 1 颗晶莹红果'}
+                          ${ripe===3 ? '今日 3 大专注块全部达标！' : '每打卡完成 1 个专注块，槲寄生即长出 1 颗晶莹红果'}
                         </div>
                       </div>
                     </div>
                   `;
                 }
-                const pct = Math.round((ripe / total) * 100);
+                const pct = Math.round((ripe / 3) * 100);
                 const circ = 2 * Math.PI * 18;
-                const off = (circ * (1 - ripe / total)).toFixed(1);
+                const off = (circ * (1 - ripe / 3)).toFixed(1);
                 return `
                   <div class="flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-slate-50/90 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 shadow-sm shrink-0">
-                    <svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true" class="shrink-0">
+                    <svg width="46" height="46" viewBox="0 0 46 46" class="shrink-0">
                       <circle cx="23" cy="23" r="18" fill="none" stroke="currentColor" stroke-width="5" class="text-slate-200 dark:text-slate-800" />
                       <circle cx="23" cy="23" r="18" fill="none" stroke="#2563eb" stroke-width="5" stroke-linecap="round" stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${off}" transform="rotate(-90 23 23)" />
-                      <text x="23" y="27" text-anchor="middle" font-size="11" font-weight="800" fill="currentColor" class="text-slate-900 dark:text-white">${ripe}/${total}</text>
+                      <text x="23" y="27" text-anchor="middle" font-size="11" font-weight="800" fill="currentColor" class="text-slate-900 dark:text-white">${ripe}/3</text>
                     </svg>
                     <div class="space-y-0.5 text-left">
-                      <div class="text-xs font-extrabold ${allDone ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-900 dark:text-white'}">
-                        ${allDone ? '✓ 今日专注闭环达成' : `今日专注进度 ${pct}%`}
+                      <div class="text-xs font-extrabold ${ripe===3 ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-900 dark:text-white'}">
+                        ${ripe===3 ? '✓ 今日专注闭环达成' : `今日专注进度 ${pct}%`}
                       </div>
                       <div class="text-[11px] text-slate-500 dark:text-slate-400 leading-snug max-w-[136px]">
                         ${ripe===3 ? '今日 3 大 90 分钟块全部完成' : '完成下方 3 个深度专注块即可点亮闭环'}
@@ -6922,7 +6841,6 @@
                           </div>
                           <div class="flex items-center gap-1.5 shrink-0">
                             <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full ${cdCls}">${d.countdownText}</span>
-                            ${String(d.id).startsWith('c-') ? `<button type="button" data-del-ddl="${escapeHtml(d.id)}" aria-label="删除自定义 DDL" class="px-2 py-0.5 rounded-full text-[10px] font-bold border border-rose-200 dark:border-rose-800 text-rose-600 dark:text-rose-300 hover:bg-rose-50 dark:hover:bg-rose-950/40">删除</button>` : ''}
                             ${!d.submissionStatus ? `<button type="button" data-toggle-ddl="${escapeHtml(d.id)}" title="${d.isUserDone ? '取消完成标记' : '标记为已完成'}" class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${d.isUserDone ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white/90 dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:border-emerald-500 hover:text-emerald-600'} transition-all">${d.isUserDone ? '✓ 已勾' : '打卡'}</button>` : ''}
                           </div>
                         </div>
@@ -7261,9 +7179,9 @@
                 </div>
                 ${courseScopeFilter !== 'extended' ? `
                   <div class="pt-1 flex flex-wrap items-center gap-1.5">
-                    <span class="text-[11px] font-bold text-white/90 mr-1">📅 首轮 5 天排期（12/04→12/08）：</span>
-                    <button type="button" data-day-filter="0" class="px-2.5 py-1 rounded-full text-[11px] font-bold m-ripple ${courseDayFilter===0 ? 'bg-amber-300 text-slate-900' : 'bg-white/15 text-white'}">全部 5 天</button>
-                    ${[1,2,3,4,5].map(d => `<button type="button" data-day-filter="${d}" class="px-2.5 py-1 rounded-full text-[11px] font-bold m-ripple ${courseDayFilter===d ? 'bg-amber-300 text-slate-900 shadow-sm' : 'bg-white/15 hover:bg-white/25 text-white'}">Day ${d}</button>`).join('')}
+                    <span class="text-[11px] font-bold text-white/90 mr-1">📅 考前1周排期（11/30→12/07）：</span>
+                    <button type="button" data-day-filter="0" class="px-2.5 py-1 rounded-full text-[11px] font-bold m-ripple ${courseDayFilter===0 ? 'bg-amber-300 text-slate-900' : 'bg-white/15 text-white'}">全部 8 天</button>
+                    ${[1,2,3,4,5,6,7,8].map(d => `<button type="button" data-day-filter="${d}" class="px-2.5 py-1 rounded-full text-[11px] font-bold m-ripple ${courseDayFilter===d ? 'bg-amber-300 text-slate-900 shadow-sm' : 'bg-white/15 hover:bg-white/25 text-white'}">Day ${d}</button>`).join('')}
                   </div>
                 ` : ''}
               </div>
@@ -7300,25 +7218,24 @@
               </div>
 
               <div class="space-y-6">
-                ${(() => {
-                  const chHtml = course.chapters.map(ch => {
-                    const isExtCh = ch.examScope === false;
-                    if (courseScopeFilter === 'exam' && isExtCh) return '';
-                    const matchedSecs = ch.sections.filter(s => {
-                      if (courseScopeFilter === 'exam' && s.examScope === false) return false;
-                      if (courseScopeFilter === 'extended' && s.examScope !== false) return false;
-                      if (courseDayFilter > 0 && s.dayNum !== courseDayFilter) return false;
-                      if (qFilter && !(s.code + ' ' + s.pages + ' ' + s.title + ' ' + s.enTitle + ' ' + (s.dayTag||'')).toLowerCase().includes(qFilter)) return false;
-                      return true;
-                    });
-                    if (!matchedSecs.length) return '';
-                    const examCnt = matchedSecs.filter(s => s.examScope !== false).length;
-                    return `
-                      <div class="space-y-3">
-                        <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-100 dark:border-slate-800">
-                          <h3 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">${escapeHtml(ch.code)} · ${escapeHtml(ch.title)}</h3>
-                          <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${isExtCh || examCnt === 0 ? 'bg-slate-100 dark:bg-slate-800 text-slate-500' : 'bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300'}">${isExtCh || examCnt === 0 ? '📖 原书拓展区 · ' + matchedSecs.length + ' 节' : '🎯 期末必考 · ' + examCnt + ' 节'}</span>
-                        </div>
+                ${course.chapters.map(ch => {
+                  const isExtCh = ch.examScope === false;
+                  if (courseScopeFilter === 'exam' && isExtCh) return '';
+                  if (courseScopeFilter === 'extended' && !isExtCh) return '';
+                  const matchedSecs = ch.sections.filter(s => {
+                    if (courseScopeFilter === 'exam' && s.examScope === false) return false;
+                    if (courseScopeFilter === 'extended' && s.examScope !== false) return false;
+                    if (courseDayFilter > 0 && s.dayNum !== courseDayFilter) return false;
+                    if (qFilter && !(s.code + ' ' + s.pages + ' ' + s.title + ' ' + s.enTitle + ' ' + (s.dayTag||'')).toLowerCase().includes(qFilter)) return false;
+                    return true;
+                  });
+                  if (!matchedSecs.length) return '';
+                  return `
+                    <div class="space-y-3">
+                      <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-100 dark:border-slate-800">
+                        <h3 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">${ch.code} · ${ch.title}</h3>
+                        <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${isExtCh ? 'bg-slate-100 dark:bg-slate-800 text-slate-500' : 'bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300'}">${isExtCh ? '📖 原书拓展区' : '🎯 期末必考 · ' + matchedSecs.length + ' 节'}</span>
+                      </div>
                       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                         ${matchedSecs.map(s => {
                           const st = state.mastery[s.id] || 'todo';
@@ -7357,9 +7274,7 @@
                       </div>
                     </div>
                   `;
-                  }).filter(Boolean);
-                  return chHtml.length ? chHtml.join('') : `<div class="p-6 text-center text-xs text-slate-500 rounded-2xl bg-slate-50 dark:bg-slate-950/40 border border-dashed border-slate-300 dark:border-slate-700">当前筛选条件暂无匹配小节，请切换排期或清空搜索词。</div>`;
-                })()}
+                }).join('')}
               </div>
             </section>
           </div>
@@ -7494,9 +7409,9 @@
                 <div class="text-sm font-extrabold text-amber-900 dark:text-amber-300">🎯 课后随堂小测 · Concepts Review（共 ${sec.checks.length} 题）</div>
                 ${sec.checks.map((ck, ci) => `
                   <div class="space-y-2 ${ci > 0 ? 'pt-3 border-t border-amber-200/60 dark:border-amber-900/40' : ''}">
-                    <div class="text-sm font-bold">${ci + 1}. ${escapeHtml(ck.q)}</div>
+                    <div class="text-sm font-bold">${ci + 1}. ${ck.q}</div>
                     <div class="flex flex-wrap gap-2">
-                      ${ck.opts.map((opt, oi) => `<button type="button" data-sec-check="${ci}:${oi}" class="xmas-pill-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 m-ripple">${escapeHtml(opt)}</button>`).join('')}
+                      ${ck.opts.map((opt, oi) => `<button type="button" data-sec-check="${ci}:${oi}" class="xmas-pill-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 m-ripple">${opt}</button>`).join('')}
                     </div>
                     <div id="secCheckFb_${ci}" class="hidden text-xs leading-relaxed p-3 rounded-xl"></div>
                   </div>
@@ -7597,8 +7512,8 @@
 
       return `
         <div class="space-y-5 min-w-0">
-          ${state.eapTab === 'scw1' ? `
-          <div id="eapFloatingClock" class="eap-floating-clock rounded-2xl px-3 py-2 flex items-center gap-2 select-none" style="${state.eapClockPos ? `left:${Math.max(8, Math.min((window.innerWidth||400) - 220, Number(state.eapClockPos.left)||8))}px;top:${Math.max(8, Math.min((window.innerHeight||600) - 64, Number(state.eapClockPos.top)||8))}px;bottom:auto;right:auto;` : ''}" title="按住可拖拽到屏幕任意位置">
+          <!-- Floating Mini-Clock Widget (Exclusive to EAP045 Speaking Test View) -->
+          <div id="eapFloatingClock" class="eap-floating-clock rounded-2xl px-3 py-2 flex items-center gap-2 select-none" style="${state.eapClockPos ? `left:${state.eapClockPos.left}px;top:${state.eapClockPos.top}px;bottom:auto;right:auto;` : ''}" title="按住可拖拽到屏幕任意位置">
             <span class="text-slate-400 dark:text-slate-500 text-xs leading-none pr-0.5 select-none" aria-hidden="true">⠿</span>
             ${miniWatchDialSVG()}
             <div class="min-w-[78px]">
@@ -7609,7 +7524,7 @@
               <button id="eapFloatToggleBtn" type="button" title="${(scwTimerRunning || scwTimerPhase==='prep10') ? '暂停' : '开始/继续'}" class="w-7 h-7 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-[11px] font-extrabold flex items-center justify-center shadow-sm hover:scale-105 transition-transform">${(scwTimerRunning || scwTimerPhase==='prep10') ? '⏸' : '▶'}</button>
               <button id="eapFloatResetBtn" type="button" title="重置计时" class="w-7 h-7 rounded-full bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-extrabold flex items-center justify-center hover:bg-slate-300/80 transition-colors">↺</button>
             </div>
-          </div>` : ''}
+          </div>
 
           <section class="hero-eap hero-festive-shell rounded-[28px] p-5 sm:p-7 text-white">${SNOWFLAKE_WM_SVG}
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -7668,7 +7583,7 @@
                     </div>
                   </div>
                   <div class="flex gap-2 w-full">
-                    <button id="scwStartPauseBtn" type="button" class="flex-1 py-2.5 rounded-full text-xs font-bold bg-slate-900 dark:bg-white text-white dark:text-slate-900 m-ripple">${(scwTimerRunning || scwTimerPhase === 'prep10') ? '暂停计时' : '开始计时'}</button>
+                    <button id="scwStartPauseBtn" type="button" class="flex-1 py-2.5 rounded-full text-xs font-bold bg-slate-900 dark:bg-white text-white dark:text-slate-900 m-ripple">${scwTimerRunning ? '暂停计时' : '开始计时'}</button>
                     <button id="scwResetBtn" type="button" class="px-4 py-2.5 rounded-full text-xs font-bold border border-slate-200 dark:border-slate-700 m-ripple">重置</button>
                   </div>
                 </div>
@@ -7857,8 +7772,8 @@
                         <div>
                           <div class="text-xs font-bold text-rose-700 dark:text-rose-300">本轮综合预估档位（已自动写入练习记忆）</div>
                           <div class="flex items-baseline gap-2.5 mt-0.5">
-                            <span class="text-3xl font-extrabold text-rose-600 dark:text-amber-300">${escapeHtml(rev.band || '')}</span>
-                            <span class="text-xs font-bold text-slate-600 dark:text-slate-300">${Number(rev.score) || 0} 分 · Part 1 (${Number(rev.w1) || 0} 词) + Part 2 (${Number(rev.w2) || 0} 词)</span>
+                            <span class="text-3xl font-extrabold text-rose-600 dark:text-amber-300">${rev.band}</span>
+                            <span class="text-xs font-bold text-slate-600 dark:text-slate-300">${Number(rev.score) || 0} 分 · Part 1 (${rev.w1||0} 词) + Part 2 (${rev.w2||0} 词)</span>
                           </div>
                         </div>
                       </div>
@@ -8029,7 +7944,6 @@
 
     function getPracticeSessionKey() {
       if (state.mockExamEndsAt) return 'mock-' + state.mockExamEndsAt;
-      if (state.practiceSession?.mode === 'review') return 'review-' + (state.practiceSetSeed || 0);
       return `${getTodayDateKey()}-${state.practiceFilter.course}-${state.practiceSetSeed || 0}-${state.practiceFilter.wrongOnly ? 'w' : (state.practiceFilter.showAllBank ? 'a' : 'd8')}`;
     }
 
@@ -8058,7 +7972,7 @@
         const candidates = sess.mode === 'review' ? bank : base;
         const byId = new Map(candidates.map(q => [q.id, q]));
         const frozen = sess.qIds.map(id => byId.get(id)).filter(Boolean);
-        if (frozen.length && (sess.mode === 'mock' || sess.mode === 'review' || frozen.length === sess.qIds.length)) return frozen;
+        if (frozen.length && frozen.length === sess.qIds.length) return frozen;
       }
 
       if (base.length <= DAILY_LIMIT) {
@@ -8088,21 +8002,9 @@
           .replace(/[\uFF10-\uFF19]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0))
           .replace(/\s+/g, '')
           .toLowerCase();
-      const toNum = s => {
-        if (!/^[+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:\/[+-]?[1-9]\d*)?$/.test(s)) return NaN;
-        if (s.includes('/')) { const [n, d] = s.split('/'); return Number(n) / Number(d); }
-        return Number(s);
-      };
       return question.blanks.length > 0 && question.blanks.every((blank, i) => {
         const value = normalize(answer[i]);
-        if (value === '') return false;
-        const vNum = toNum(value);
-        return blank.answer.some(expected => {
-          const exp = normalize(expected);
-          if (exp === value) return true;
-          const eNum = toNum(exp);
-          return Number.isFinite(vNum) && Number.isFinite(eNum) && Math.abs(vNum - eNum) <= 1e-9;
-        });
+        return value !== '' && blank.answer.some(expected => normalize(expected) === value);
       });
     }
 
@@ -8231,8 +8133,6 @@
                         </div>
                         <div class="text-sm font-bold text-slate-900 dark:text-white leading-relaxed">${wq.prompt}</div>
                         ${wq.type === 'mcq' && wq.options ? `<div class="text-xs font-extrabold text-emerald-700 dark:text-emerald-300">正确答案：${String.fromCharCode(65 + wq.answer)}. ${wq.options[wq.answer]}</div>` : ''}
-                        ${wq.type === 'tf' ? `<div class="text-xs font-extrabold text-emerald-700 dark:text-emerald-300">正确答案：${wq.answer ? 'True' : 'False'}</div>` : ''}
-                        ${wq.type === 'fill' && Array.isArray(wq.blanks) ? `<div class="text-xs font-extrabold text-emerald-700 dark:text-emerald-300">正确答案：${wq.blanks.map(b => `${escapeHtml(b.label)}: ${escapeHtml((b.answer||[])[0] || '')}`).join(' ｜ ')}</div>` : ''}
                         <div class="text-xs text-slate-600 dark:text-slate-300 bg-white/85 dark:bg-slate-900/80 rounded-xl p-3 border border-slate-200/70 dark:border-slate-800 leading-relaxed"><strong>解析回顾：</strong>${wq.explanation || ''}</div>
                       </div>
                     `).join('')}
@@ -8305,10 +8205,10 @@
                       <ol class="list-decimal pl-5 my-2">${q.rubric.map(r => `<li>${r}</li>`).join('')}</ol>
                       <div>${q.explanation}</div>
                     </details>
-                    <form id="mockLongGrade" class="flex flex-wrap items-center gap-2">
-                      <label>本题步骤自评（0–${paperItem.max} 分${saved?.answer ? '' : ' · 可对照草稿纸打分'}） <input class="border rounded p-1 w-20" name="points" type="number" min="0" max="${paperItem.max}" step="1" value="${saved?.points ?? ''}" required></label>
+                    ${saved?.answer ? `<form id="mockLongGrade" class="flex flex-wrap items-center gap-2">
+                      <label>本题步骤自评（0–${paperItem.max} 分） <input class="border rounded p-1 w-20" name="points" type="number" min="0" max="${paperItem.max}" step="1" value="${saved.points ?? ''}" required></label>
                       <button type="submit" class="border rounded-full px-3 py-1 font-bold">保存自评分</button>
-                    </form>
+                    </form>` : '<p class="text-xs">本题未作答，计 0 分。</p>'}
                   ` : `<div class="space-y-3">
                   ${q.rubric.map(r => `<label class="flex items-start gap-2.5 p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-sm cursor-pointer"><input type="checkbox" class="long-rubric-cb mt-0.5 shrink-0" /><span>${r}</span></label>`).join('')}
                   <div class="flex flex-wrap gap-2">
@@ -8324,7 +8224,7 @@
               <div id="pracFeedbackBox" class="hidden p-4 rounded-2xl border text-sm leading-relaxed overflow-x-auto"></div>
 
               <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
-                <button id="pracPrevBtn" type="button" ${state.practiceIndex === 0 ? 'disabled' : ''} class="px-4 py-2 rounded-full text-xs font-bold border border-slate-200 dark:border-slate-700 disabled:opacity-40 disabled:pointer-events-none m-ripple">← 上一题</button>
+                <button id="pracPrevBtn" type="button" class="px-4 py-2 rounded-full text-xs font-bold border border-slate-200 dark:border-slate-700 m-ripple">← 上一题</button>
                 <div class="flex items-center gap-2">
                   <span class="text-[11px] font-bold text-slate-500">本组进度 ${answeredCount}/${list.length}</span>
                   ${(answeredCount > 0 || mock) && !state.mockExamActive ? `<button id="openPracSummaryBtn" type="button" class="px-3.5 py-2 rounded-full text-xs font-bold border border-emerald-300 text-emerald-700 dark:text-emerald-300 m-ripple">📊 结算复盘</button>` : ''}
@@ -8430,8 +8330,7 @@
                   {k:'ALL', l:'全部科目'},
                   {k:'mth026', l:'MTH026'},
                   {k:'mth028', l:'MTH028'},
-                  {k:'eap045', l:'EAP045'},
-                  {k:'other', l:'其他'}
+                  {k:'eap045', l:'EAP045'}
                 ].map(c => `<button type="button" data-lib-course="${c.k}" class="px-3 py-1.5 rounded-full text-xs font-bold m-ripple border ${curCourse===c.k ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'}">${c.l}</button>`).join('')}
                 <span class="mx-1 text-slate-300">|</span>
                 ${[
@@ -8531,25 +8430,8 @@
       `;
     }
 
-    function syncUrlHash() {
-      try {
-        if (location.search.includes('source=')) return;
-        const h = '#view=' + encodeURIComponent(state.view);
-        if (location.hash !== h) history.replaceState({ view: state.view }, '', h);
-      } catch (_) {}
-    }
-    window.addEventListener('popstate', () => {
-      const m = location.hash.match(/view=([a-z0-9]+)/i);
-      if (m && ['dashboard','mth026','mth028','eap045','practice','library'].includes(m[1]) && state.view !== m[1]) {
-        state.view = m[1];
-        renderApp();
-      }
-    });
-
     function renderApp() {
       if (scwIsRecording && (state.view !== 'eap045' || state.eapTab !== 'scw1')) stopScwVoice(true);
-      if ((scwTimerRunning || scwTimerPhase === 'prep10') && (state.view !== 'eap045' || state.eapTab !== 'scw1')) resetScwChronometer();
-      syncUrlHash();
       const viewChanged = lastRenderedView !== state.view;
       lastRenderedView = state.view;
       document.body.setAttribute('data-page', state.view);
@@ -8723,25 +8605,22 @@
       }));
     }
 
-    if (!window.__rippleDelegated) {
-      window.__rippleDelegated = true;
-      document.addEventListener('pointerdown', (e) => {
-        const btn = e.target.closest('.m-ripple');
-        if (!btn) return;
-        const rect = btn.getBoundingClientRect();
-        const dot = document.createElement('span');
-        const size = Math.max(rect.width, rect.height);
-        const isLight = btn.classList.contains('bg-white') || btn.classList.contains('bg-slate-100') || btn.classList.contains('bg-blue-50') || btn.classList.contains('bg-indigo-50') || btn.classList.contains('bg-emerald-50');
-        dot.className = `ripple-dot ${isLight ? 'ripple-dot-dark' : ''}`;
-        dot.style.width = dot.style.height = `${size}px`;
-        dot.style.left = `${e.clientX - rect.left - size / 2}px`;
-        dot.style.top = `${e.clientY - rect.top - size / 2}px`;
-        btn.appendChild(dot);
-        setTimeout(() => dot.remove(), 520);
-      });
-    }
-
     function bindEvents() {
+      // Material Ripple
+      document.querySelectorAll('.m-ripple').forEach(btn => {
+        btn.addEventListener('pointerdown', (e) => {
+          const rect = btn.getBoundingClientRect();
+          const dot = document.createElement('span');
+          const size = Math.max(rect.width, rect.height);
+          const isLight = btn.classList.contains('bg-white') || btn.classList.contains('bg-slate-100') || btn.classList.contains('bg-blue-50') || btn.classList.contains('bg-indigo-50') || btn.classList.contains('bg-emerald-50');
+          dot.className = `ripple-dot ${isLight ? 'ripple-dot-dark' : ''}`;
+          dot.style.width = dot.style.height = `${size}px`;
+          dot.style.left = `${e.clientX - rect.left - size / 2}px`;
+          dot.style.top = `${e.clientY - rect.top - size / 2}px`;
+          btn.appendChild(dot);
+          setTimeout(() => dot.remove(), 520);
+        });
+      });
 
       // Attach TRUE DRAGGABLE Liquid Glass Sliders inside page
       const minTrack = document.querySelector('[data-draggable-slider="minutes"]');
@@ -8764,23 +8643,22 @@
       const scwModeTrack = document.querySelector('[data-draggable-slider="scwMode"]');
       if (scwModeTrack) attachDraggableSlider(scwModeTrack, (val) => {
         if (scwTimerMode !== val) {
+          clearInterval(scwTimerInterval); scwTimerRunning = false;
           scwTimerMode = val;
           scwTimerTotal = val === 'prep' ? 60 : val === 'part1' ? 120 : 240;
-          resetScwChronometer();
-          renderApp();
+          scwTimerSeconds = scwTimerTotal; renderApp();
         }
       });
 
       const p1OptTrack = document.querySelector('[data-draggable-slider="p1Opt"]');
       if (p1OptTrack) attachDraggableSlider(p1OptTrack, (val) => {
         const idx = Number(val);
-        if (state.eapPart1Idx !== idx) {
-          state.eapPart1Idx = idx;
-          const chosen = (state.eapOptionPair || [])[idx];
-          if (chosen) state.eapTopicIdx = chosen.topicIdx;
-          persistState();
-          renderApp();
-        }
+        if (state.eapPart1Idx !== idx) { state.eapPart1Idx = idx; persistState(); renderApp(); }
+      });
+
+      const evalPartTrack = document.querySelector('[data-draggable-slider="evalPart"]');
+      if (evalPartTrack) attachDraggableSlider(evalPartTrack, (val) => {
+        if (state.scwPracticePart !== val) { state.scwPracticePart = val; persistState(); renderApp(); }
       });
 
       // Standard Click Controls
@@ -8902,7 +8780,6 @@
       }));
 
       document.querySelectorAll('[data-del-file]').forEach(btn => btn.addEventListener('click', async () => {
-        if (!window.confirm('确定删除该本地上传文件吗？')) return;
         const fid = btn.dataset.delFile;
         await delFile(fid);
         libraryFiles = await getAllFiles();
@@ -9009,21 +8886,19 @@
       const libSearchEl = document.getElementById('libSearchInput');
       if (libSearchEl && !libSearchEl.dataset.v22Bound) {
         libSearchEl.dataset.v22Bound = '1';
-        let libComposing = false, libTimer = null;
+        let libComposing = false;
         const commitLibSearch = () => {
-          clearTimeout(libTimer);
           state.libraryFilter.search = libSearchEl.value;
           const pos = libSearchEl.selectionStart;
           renderApp();
           const el2 = document.getElementById('libSearchInput');
-          if (el2) { el2.focus({ preventScroll: true }); try { el2.setSelectionRange(pos, pos); } catch (_) {} }
+          if (el2) { el2.focus(); try { el2.setSelectionRange(pos, pos); } catch (_) {} }
         };
         libSearchEl.addEventListener('compositionstart', () => { libComposing = true; });
         libSearchEl.addEventListener('compositionend', () => { libComposing = false; commitLibSearch(); });
         libSearchEl.addEventListener('input', (e) => {
           if (libComposing || e.isComposing) return;
-          clearTimeout(libTimer);
-          libTimer = setTimeout(commitLibSearch, 160);
+          commitLibSearch();
         });
       }
       document.querySelectorAll('[data-open-section]').forEach(btn => btn.addEventListener('click', () => {
@@ -9048,8 +8923,7 @@
         startFullMockExam(button.dataset.planMock);
       }));
       document.querySelectorAll('[data-jump-sec]').forEach(btn => btn.addEventListener('click', () => {
-        const [ck, sid] = (btn.dataset.jumpSec || '').split(':');
-        if (!ck || !COURSES[ck]) return;
+        const [ck, sid] = btn.dataset.jumpSec.split(':');
         state.view = ck;
         state.activeChapter[ck] = sid;
         courseSubView[ck] = 'reader';
@@ -9073,21 +8947,19 @@
             const tocSearch = document.getElementById('tocSearchInput');
       if (tocSearch && !tocSearch.dataset.imeBound) {
         tocSearch.dataset.imeBound = '1';
-        let tocComposing = false, tocTimer = null;
+        let tocComposing = false;
         const commitTocSearch = () => {
-          clearTimeout(tocTimer);
           tocFilter = tocSearch.value;
           const pos = tocSearch.selectionStart;
           renderApp();
           const el = document.getElementById('tocSearchInput');
-          if (el) { el.focus({ preventScroll: true }); try { el.setSelectionRange(pos, pos); } catch (_) {} }
+          if (el) { el.focus(); try { el.setSelectionRange(pos, pos); } catch (_) {} }
         };
         tocSearch.addEventListener('compositionstart', () => { tocComposing = true; });
         tocSearch.addEventListener('compositionend', () => { tocComposing = false; commitTocSearch(); });
         tocSearch.addEventListener('input', (e) => {
           if (tocComposing || e.isComposing) return;
-          clearTimeout(tocTimer);
-          tocTimer = setTimeout(commitTocSearch, 160);
+          commitTocSearch();
         });
       }
             document.querySelectorAll('[data-sec-check]').forEach(btn => {
@@ -9103,7 +8975,7 @@
           const fb = document.getElementById('secCheckFb_' + ci);
           if (fb) {
             fb.className = `text-xs leading-relaxed p-3 rounded-xl border ${ok ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-300 text-emerald-900 dark:text-emerald-200' : 'bg-rose-50 dark:bg-rose-950/40 border-rose-300 text-rose-900 dark:text-rose-200'}`;
-            fb.innerHTML = `<strong>${ok ? '✓ 理解到位！' : '✗ 再核对一下：'}</strong>${escapeHtml(ck.exp)}`;
+            fb.innerHTML = `<strong>${ok ? '✓ 理解到位！' : '✗ 再核对一下：'}</strong>${ck.exp}`;
             fb.classList.remove('hidden');
             renderMath(fb);
           }
@@ -9134,7 +9006,6 @@
       });
       const ffeBtn = document.getElementById('freshFinalEssayBtn');
       if (ffeBtn) ffeBtn.addEventListener('click', () => {
-        if ((state.eapEssayText || '').trim().length > 0 && !window.confirm('当前作文草稿将被清空，确定换一道新题吗？')) return;
         const cur = state.eapFinalPromptIdx % FINAL1_PROMPTS.length;
         let nxt = Math.floor(Math.random() * FINAL1_PROMPTS.length);
         if (nxt === cur) nxt = (cur + 1) % FINAL1_PROMPTS.length;
@@ -9168,7 +9039,7 @@
       if (vGain) vGain.addEventListener('input', () => { state.voiceGain = Number(vGain.value); const gv = document.getElementById('scwGainVal'); if (gv) gv.textContent = state.voiceGain.toFixed(1) + 'x'; persistState(); });
       const vGate = document.getElementById('scwGateSlider');
       if (vGate) vGate.addEventListener('input', () => { state.voiceNoiseGate = Number(vGate.value); const el = document.getElementById('scwGateVal'); if (el) el.textContent = state.voiceNoiseGate + ' dB'; persistState(); });
-      if (vKey) vKey.addEventListener('input', () => { state.voiceKeys[keyFieldProvider()] = vKey.value.trim(); persistSessionVoiceKeys(state.voiceKeys); });
+      if (vKey) vKey.addEventListener('input', () => { state.voiceKeys[keyFieldProvider()] = vKey.value.trim(); persistState(); });
       if (spkBtn) spkBtn.addEventListener('click', () => {
         const opt = (state.eapOptionPair || [])[state.eapPart1Idx === 1 ? 1 : 0];
         const tObj = opt ? (SCW1_TOPICS[opt.topicIdx] || SCW1_TOPICS[0]) : SCW1_TOPICS[0];
@@ -9228,10 +9099,7 @@
         persistState();
         renderApp();
       });
-      if (clrT) clrT.addEventListener('click', () => {
-        if (((state.scwP1Transcript || '').trim() || (state.scwP2Transcript || '').trim()) && !window.confirm('确定清空当前口语作答内容吗？')) return;
-        invalidateVoiceAnswers(); state.scwP1Transcript = ''; state.scwP2Transcript = ''; state.scwTranscript = ''; state.scwLastReview = null; persistState(); renderApp();
-      });
+      if (clrT) clrT.addEventListener('click', () => { invalidateVoiceAnswers(); state.scwP1Transcript = ''; state.scwP2Transcript = ''; state.scwTranscript = ''; state.scwLastReview = null; persistState(); renderApp(); });
       document.querySelectorAll('[data-restore-history]').forEach(btn => btn.addEventListener('click', () => {
         const item = (state.scwHistory || [])[Number(btn.dataset.restoreHistory)];
         if (!validScwQuestions(item?.questionSet)) return;
@@ -9255,10 +9123,7 @@
         renderApp();
       }));
       const clrHistBtn = document.getElementById('scwClearHistoryBtn');
-      if (clrHistBtn) clrHistBtn.addEventListener('click', () => {
-        if ((state.scwHistory || []).length && !window.confirm('确定清空全部口语练习历史吗？')) return;
-        state.scwHistory = []; persistState(); renderApp();
-      });
+      if (clrHistBtn) clrHistBtn.addEventListener('click', () => { state.scwHistory = []; persistState(); renderApp(); });
 
       const eInp = document.getElementById('eapEssayInput');
       if (eInp) eInp.addEventListener('input', () => {
@@ -9280,19 +9145,11 @@
           event.preventDefault();
           const session = ensurePracticeSession();
           const item = session.paper.find(entry => entry.id === curQ.id);
-          const result = session.results[curQ.id] || { answer: '' };
+          const result = session.results[curQ.id];
           const points = gradeForm.elements.points.valueAsNumber;
-          if (state.mockExamActive || !Number.isInteger(points) || points < 0 || points > item.max) return;
-          const isFull = points === item.max;
-          session.results[curQ.id] = { ...result, pending: false, points, ok: isFull };
-          if (result.ok !== isFull) {
-            if (isFull && state.ebbinghaus?.[curQ.id]?.stage === 0) {
-              delete state.ebbinghaus[curQ.id];
-              state.wrongIds = (state.wrongIds || []).filter(id => id !== curQ.id);
-            } else {
-              recordEbbinghausResult(curQ.id, isFull);
-            }
-          }
+          if (state.mockExamActive || !result?.answer || !Number.isInteger(points) || points < 0 || points > item.max) return;
+          session.results[curQ.id] = { ...result, pending: false, points, ok: points === item.max };
+          if (result.ok !== (points === item.max)) recordEbbinghausResult(curQ.id, points === item.max);
           persistState();
           renderApp();
         });
@@ -9308,18 +9165,14 @@
           const sess = ensurePracticeSession();
           if (sess.mode === 'mock' && !state.mockExamActive && curQ.type !== 'long') return;
           if (state.mockExamActive && Date.now() >= state.mockExamEndsAt) { stopFullMockExam(); return; }
-          const prev = sess.results[curQ.id];
+          sess.results[curQ.id] = { ok: !!ok, answer: answer ?? sess.results[curQ.id]?.answer, at: Date.now() };
           if (state.mockExamActive) {
-            sess.results[curQ.id] = { ok: !!ok, answer: answer ?? prev?.answer, at: Date.now() };
             persistState();
             renderApp();
             showToast('已记录作答，交卷后查看结果。', 'info');
             return;
           }
-          if (!prev) {
-            sess.results[curQ.id] = { ok: !!ok, answer: answer ?? prev?.answer, at: Date.now() };
-            recordEbbinghausResult(curQ.id, ok);
-          }
+          recordEbbinghausResult(curQ.id, ok);
           if (ok) spawnXmasSparkles(window.innerWidth * 0.5, window.innerHeight * 0.45);
           const bx = document.getElementById('pracFeedbackBox');
           if (bx) { bx.className = `p-4 rounded-2xl border text-sm leading-relaxed overflow-x-auto ${ok?'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-900':'bg-rose-50 dark:bg-rose-950/30 border-rose-200 dark:border-rose-900'}`; bx.innerHTML = `<div class="font-bold mb-1">${head}</div><div>${curQ.explanation}</div>`; bx.classList.remove('hidden'); renderMath(bx); }
@@ -9351,10 +9204,6 @@
           } else {
             const sess = ensurePracticeSession();
             if (sess.mode === 'mock' && state.mockExamActive) return;
-            if (!sess.results[curQ.id]) {
-              sess.results[curQ.id] = { ok: false, at: Date.now() };
-              recordEbbinghausResult(curQ.id, false);
-            }
             const bx = document.getElementById('pracFeedbackBox');
             if (bx) {
               bx.className = 'p-4 rounded-2xl border text-sm leading-relaxed overflow-x-auto bg-amber-50 dark:bg-amber-950/30 border-amber-200 dark:border-amber-900';
@@ -9398,9 +9247,9 @@
       const retryWBtn = document.getElementById('retryWrongFromSummaryBtn');
       if (retryWBtn) retryWBtn.addEventListener('click', () => {
         clearMockSession();
+        ensurePracticeSession().showSummary = false;
         state.practiceFilter.wrongOnly = true;
         state.practiceIndex = 0;
-        state.practiceSession = null;
         persistState();
         renderApp();
       });
@@ -9418,34 +9267,30 @@
       });
 
       // Library
-      const lc = document.getElementById('libUploadCourse'), lch = document.getElementById('libUploadChapter'), lfi = document.getElementById('libFileInput');
+      const lc = document.getElementById('libUploadCourse'), lch = document.getElementById('libUploadChapter'), lfi = document.getElementById('libFileInput'), lsi = document.getElementById('libSearchInput'), lfc = document.getElementById('libFilterCourse');
       if (lc) lc.addEventListener('change', () => { state.uploadTarget.course = lc.value; state.uploadTarget.chapterId = getChapterOpts(lc.value)[0].id; persistState(); renderApp(); });
       if (lch) lch.addEventListener('change', () => { state.uploadTarget.chapterId = lch.value; persistState(); });
-      if (lfi) lfi.addEventListener('change', async e => {
-        const chId = lch?.value || state.uploadTarget.chapterId;
-        try { await handleUpload(e.target.files, state.uploadTarget.course, chId); }
-        finally { e.target.value = ''; }
-      });
+      if (lfi) lfi.addEventListener('change', async e => await handleUpload(e.target.files, state.uploadTarget.course, state.uploadTarget.chapterId));
+
+      if (lfc) lfc.addEventListener('change', () => { state.libraryFilter.course = lfc.value; renderApp(); });
     }
 
     // Real In-Browser Uploaded Courseware Body-Text Extractor (.pptx / .docx / .pdf / .txt / .md)
-    async function inflateRawBytes(bytes, format = 'deflate-raw', maxBytes = 32 * 1024 * 1024) {
+    async function inflateRawBytes(bytes, format = 'deflate-raw') {
       if (typeof DecompressionStream === 'undefined') return null;
       try {
         const ds = new DecompressionStream(format);
         const writer = ds.writable.getWriter();
-        writer.write(bytes).catch(() => {});
-        writer.close().catch(() => {});
+        writer.write(bytes);
+        writer.close();
         const chunks = [];
-        let total = 0;
         const reader = ds.readable.getReader();
         while (true) {
           const { done, value } = await reader.read();
           if (done) break;
-          total += value.length;
-          if (total > maxBytes) { await reader.cancel().catch(() => {}); return null; }
           chunks.push(value);
         }
+        const total = chunks.reduce((s, c) => s + c.length, 0);
         const out = new Uint8Array(total);
         let off = 0;
         for (const c of chunks) { out.set(c, off); off += c.length; }
@@ -9544,7 +9389,7 @@
 
     async function readPresentation(file, pages) {
       const entries = await extractZipEntriesByPrefix(await file.arrayBuffer(), /^ppt\/(?:presentation\.xml|_rels\/presentation\.xml\.rels|slides\/[^/]+\.xml)$/i);
-      const files = new Map(entries.map(e => [e.name.toLowerCase(), e.text]));
+      const files = new Map(entries.map(e => [e.name, e.text]));
       const manifest = coursewareXml(files.get('ppt/presentation.xml') || '');
       const relDoc = coursewareXml(files.get('ppt/_rels/presentation.xml.rels') || '');
       const rels = new Map(Array.from(relDoc.getElementsByTagNameNS('*','Relationship'), el => [el.getAttribute('Id'), el.getAttribute('Target')]));
@@ -9553,7 +9398,7 @@
         const relId = Array.from(item.attributes).find(a => a.localName === 'id' && a.namespaceURI)?.value;
         const target = rels.get(relId);
         if (!target) throw new Error('缺少第 ' + (idx+1) + ' 张幻灯片的引用');
-        const part = new URL(target, 'https://package.invalid/ppt/presentation.xml').pathname.slice(1).toLowerCase();
+        const part = new URL(target, 'https://package.invalid/ppt/presentation.xml').pathname.slice(1);
         if (!files.has(part)) throw new Error('无法读取第 ' + (idx+1) + ' 张幻灯片');
         const slide = coursewareXml(files.get(part));
         const paragraphs = Array.from(slide.getElementsByTagNameNS('*','p')).filter(p => /drawingml/.test(p.namespaceURI || ''));
@@ -9770,7 +9615,7 @@
     async function openPreview(id, activeTab = 'analysis', sectionId = '') {
       const request = ++libraryPreviewRequest;
       let f = libraryFiles.find(x => x.id === id);
-      if (!f || !f.blob) return;
+      if (!f) return;
       if (activeTab === 'analysis' && f.blob && f.analysisVersion !== COURSEWARE_ANALYSIS_VERSION) {
         showToast('正在按原件的实际页序读取已保存的课件…', 'info');
         f = await upgradeCourseware(f);
@@ -9779,7 +9624,6 @@
       const section = sectionId && COURSES[f.course] ? getAllSections(f.course).find(item => item.id === sectionId) : null;
       const point = findUploadSourcePage(f,section);
       if (f.blob && (/\.pdf$/i.test(f.name) || f.type === 'application/pdf') && (activeTab === 'raw' || sectionId)) {
-        if (typeof closePreviewModal === 'function') closePreviewModal();
         openUploadedPdf(f,point?.page || 1);
         return;
       }
@@ -9965,12 +9809,12 @@
       activeChapter: 'object', completedBlocks: 'array', completedTasks: 'object',
       eapEssayText: 'string', eapFinalPromptIdx: 'number', eapTab: 'string', eapTopicIdx: 'number',
       eapMockRound: 'number', eapOptionPair: 'array', eapPart1Idx: 'number', eapPart2Items: 'array',
-      eapSeenP1: 'array', eapSeenP2: 'array', scwHistory: 'array', scwLastReview: 'nullableObject',
+      eapSeenP1: 'array', eapSeenP2: 'array', scwHistory: 'array', scwLastReview: 'object',
       scwP1Transcript: 'string', scwP2Transcript: 'string', scwTranscript: 'string',
-      scwPracticePart: 'string', practiceSession: 'nullableObject', practiceFilter: 'object',
+      scwPracticePart: 'string', practiceSession: 'object', practiceFilter: 'object',
       practiceIndex: 'number', practiceSetSeed: 'number', mockExamActive: 'string', mockExamEndsAt: 'number', ebbinghaus: 'object', errorReasons: 'object',
       examSeats: 'object', examPackChecks: 'object', finMilestones: 'object',
-      gradeAppeals: 'object', gradeTracker: 'object', f1Laps: 'number', homeDistillTab: 'string', clockTimezone: 'string'
+      gradeAppeals: 'object', gradeTracker: 'object', f1Laps: 'number', homeDistillTab: 'string'
     };
     const backupExport = document.getElementById('exportBackupBtn');
     const backupImport = document.getElementById('importBackupBtn');
@@ -9982,8 +9826,7 @@
       return Object.fromEntries(Object.entries(BACKUP_FIELDS).flatMap(([key, type]) => {
         const value = data[key];
         const valid = type === 'array' ? Array.isArray(value)
-          : type === 'nullableObject' ? value === null || (value && typeof value === 'object' && !Array.isArray(value))
-          : type === 'object' ? Boolean(value && typeof value === 'object' && !Array.isArray(value))
+          : type === 'object' ? value === null || (value && typeof value === 'object' && !Array.isArray(value))
           : typeof value === type;
         return Object.hasOwn(data, key) && valid ? [[key, value]] : [];
       }));
@@ -10020,12 +9863,9 @@
         || !['mth026', 'mth028', 'eap045', 'other'].includes(file.course) || typeof file.chapterId !== 'string' || typeof file.data !== 'string') {
         throw new Error('备份含有无效的课件记录。');
       }
-      const SAFE_MIMES = new Set(['application/pdf','text/plain','text/markdown','image/png','image/jpeg','image/webp','application/vnd.openxmlformats-officedocument.presentationml.presentation','application/vnd.openxmlformats-officedocument.wordprocessingml.document','application/vnd.ms-powerpoint']);
-      const safeMime = SAFE_MIMES.has(file.type) ? file.type : 'application/octet-stream';
       const raw = atob(file.data);
-      const bytes = new Uint8Array(raw.length);
-      for (let i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
-      const blob = new Blob([bytes], { type: safeMime });
+      const bytes = Uint8Array.from(raw, ch => ch.charCodeAt(0));
+      const blob = new Blob([bytes], { type: file.type });
       return {
         id: file.id, name: file.name, type: blob.type, size: blob.size, course: file.course,
         chapterId: file.chapterId, blob, storageStatus: 'persisted', storageError: ''
@@ -10068,17 +9908,7 @@
           questionSet: validScwQuestions(h.questionSet) ? h.questionSet : undefined
         }));
       }
-      if (progress.scwLastReview) {
-        const sr = progress.scwLastReview;
-        if (typeof sr.band !== 'string' || !Array.isArray(sr.dims)) {
-          delete progress.scwLastReview;
-        } else {
-          sr.dims = sr.dims.filter(d => d && typeof d.n === 'string');
-          sr.vocabUpgrades = Array.isArray(sr.vocabUpgrades) ? sr.vocabUpgrades.filter(v => v && typeof v.raw === 'string') : [];
-          sr.fixes = Array.isArray(sr.fixes) ? sr.fixes.filter(x => typeof x === 'string') : [];
-          sr.drills = Array.isArray(sr.drills) ? sr.drills.filter(dr => dr && typeof dr.title === 'string') : [];
-        }
-      }
+      if (progress.scwLastReview && !Array.isArray(progress.scwLastReview.dims)) delete progress.scwLastReview;
       if (progress.gradeTracker) {
         const imported = Array.isArray(progress.gradeTracker.courses) ? progress.gradeTracker.courses : [];
         progress.gradeTracker = {
@@ -10095,12 +9925,9 @@
         };
       }
       // IDs used as inline action arguments must belong to the shipped question bank.
-      const knownQIds = new Set(getAllPracticeQuestions().map(q => q.id));
       if (progress.ebbinghaus) {
-        progress.ebbinghaus = Object.fromEntries(Object.entries(progress.ebbinghaus).filter(([id, item]) => knownQIds.has(id) && item && typeof item === 'object'));
-      }
-      if (progress.wrongIds) {
-        progress.wrongIds = progress.wrongIds.filter(id => typeof id === 'string' && knownQIds.has(id));
+        const known = new Set(getAllPracticeQuestions().map(q => q.id));
+        progress.ebbinghaus = Object.fromEntries(Object.entries(progress.ebbinghaus).filter(([id, item]) => known.has(id) && item && typeof item === 'object'));
       }
       if (!Object.keys(progress).length && !records.length) throw new Error('备份中没有可恢复的数据。');
       if (!window.confirm(`恢复 ${Object.keys(progress).length} 类进度与 ${records.length} 份课件？备份里的进度将覆盖此浏览器对应的项目。`)) return false;
@@ -10115,8 +9942,7 @@
       }
       localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
       try {
-        const uniqueRecords = [...new Map(records.map(r => [r.id, r])).values()];
-        if (uniqueRecords.length) {
+        if (records.length) {
           const db = await openDB();
           if (!db) throw new Error('浏览器拒绝写入课件存储。');
           await new Promise((resolve, reject) => {
@@ -10124,7 +9950,7 @@
             tx.oncomplete = resolve;
             tx.onabort = () => reject(tx.error || new Error('课件存储写入失败。'));
             const store = tx.objectStore('files');
-            for (const record of uniqueRecords) {
+            for (const record of records) {
               const request = store.getKey(record.id);
               request.onsuccess = () => {
                 if (request.result === undefined) store.add(record);
@@ -10179,19 +10005,9 @@
         return '已恢复学习记录并合并课件。';
       });
     });
-    function closePreviewModal() {
-      libraryPreviewRequest++;
-      const pm = document.getElementById('previewModal');
-      if (pm) pm.classList.add('hidden');
-      const pb = document.getElementById('previewBody');
-      if (pb) pb.innerHTML = '';
-      if (currentPreviewUrl) { try { URL.revokeObjectURL(currentPreviewUrl); } catch (_) {} currentPreviewUrl = null; }
-    }
-    document.getElementById('closePreviewBtn').addEventListener('click', closePreviewModal);
-    document.getElementById('previewModal').addEventListener('click', (e) => { if (e.target.id === 'previewModal') closePreviewModal(); });
+    document.getElementById('closePreviewBtn').addEventListener('click', () => { libraryPreviewRequest++; document.getElementById('previewModal').classList.add('hidden'); });
     document.getElementById('closeDdlModalBtn').addEventListener('click', () => document.getElementById('ddlModal').classList.add('hidden'));
     document.getElementById('cancelDdlBtn').addEventListener('click', () => document.getElementById('ddlModal').classList.add('hidden'));
-    document.getElementById('ddlModal').addEventListener('click', (e) => { if (e.target.id === 'ddlModal') document.getElementById('ddlModal').classList.add('hidden'); });
     document.getElementById('ddlForm').addEventListener('submit', e => {
       e.preventDefault();
       const title = document.getElementById('ddlTitleInput').value.trim();
@@ -10208,10 +10024,10 @@
           updateDynamicIsland();
           const daysToXmas = Math.max(0, Math.ceil((new Date('2026-12-25T00:00:00+08:00').getTime() - Date.now()) / 86400000));
           const xLbl = document.getElementById('xmasDaysLabel');
-          if (xLbl) xLbl.textContent = daysToXmas > 0 ? `Winter Atelier · 距圣诞 ${daysToXmas} 天` : 'Winter Atelier · 期末收官冲刺';
+          if (xLbl) xLbl.textContent = daysToXmas > 0 ? `Winter Atelier · 距圣诞 ${daysToXmas} 天` : 'Merry Christmas · 圣诞快乐';
           const ae = document.activeElement;
           const isTyping = ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA' || ae.tagName === 'SELECT');
-          if (state && state.view === 'dashboard' && !isTyping) renderApp();
+          if (state && (state.view === 'dashboard' || state.view === 'practice') && !isTyping) renderApp();
         } catch (_) {}
       }, 60000);
     }
@@ -10220,54 +10036,31 @@
     if (!window.__pracArrowKeysBound) {
       window.__pracArrowKeysBound = true;
       window.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') {
-          const pm = document.getElementById('previewModal');
-          if (pm && !pm.classList.contains('hidden')) { closePreviewModal(); return; }
-          const dm = document.getElementById('ddlModal');
-          if (dm && !dm.classList.contains('hidden')) { dm.classList.add('hidden'); return; }
-          const hl = document.getElementById('horologyLoupeModal');
-          if (hl && !hl.classList.contains('hidden')) { hl.classList.add('hidden'); hl.classList.remove('flex'); return; }
-        }
         if (state.view !== 'practice') return;
-        if (document.querySelector('#formulaGlossaryModal:not(.hidden), #previewModal:not(.hidden), #ddlModal:not(.hidden), #horologyLoupeModal:not(.hidden), dialog[open]')) return;
         const ae = document.activeElement;
         if (ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA' || ae.tagName === 'SELECT' || ae.isContentEditable)) return;
         if (e.key === 'ArrowLeft') {
           const pb = document.getElementById('pracPrevBtn');
-          if (pb && !pb.disabled) { e.preventDefault(); pb.click(); }
+          if (pb) { e.preventDefault(); pb.click(); }
         } else if (e.key === 'ArrowRight') {
-          const nb = document.getElementById('pracNextBtn');
+          const nb = document.getElementById('pracNextBtn') || document.getElementById('finishPracSetBtn');
           if (nb) { e.preventDefault(); nb.click(); }
         }
       });
     }
 
-    async function initAppShell() {
-      if (window.__appShellInitialized) return;
-      window.__appShellInitialized = true;
+    window.addEventListener('load', async () => {
       document.documentElement.classList.toggle('dark', state.theme === 'dark');
       document.getElementById('themeIcon').setAttribute('data-lucide', state.theme === 'dark' ? 'sun' : 'moon');
+      libraryFiles = await getAllFiles();
       initSnow();
       renderApp();
       syncAllGlassSliders(true);
-      try {
-        libraryFiles = await getAllFiles();
-        if (state.view === 'library' || state.view === 'mth026' || state.view === 'mth028') renderApp();
-      } catch (_) {}
       if (document.fonts && document.fonts.ready) {
         document.fonts.ready.then(() => syncAllGlassSliders(true));
       }
       setTimeout(() => syncAllGlassSliders(true), 120);
-    }
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', initAppShell);
-    } else {
-      initAppShell();
-    }
-    window.addEventListener('load', () => {
-      refreshIcons();
-      renderMath(document.getElementById('appMain'));
-      syncAllGlassSliders(true);
+      setTimeout(() => syncAllGlassSliders(true), 350);
     });
 
 
@@ -10291,20 +10084,15 @@
       return (state && state.clockTimezone) || 'Asia/Shanghai';
     }
 
-    const __horologyFmtCache = new Map();
     function getZonedTimeParts(date, tz) {
       try {
-        let fmt = __horologyFmtCache.get(tz);
-        if (!fmt) {
-          fmt = new Intl.DateTimeFormat('en-GB', {
-            timeZone: tz,
-            year: 'numeric', month: '2-digit', day: '2-digit',
-            weekday: 'short',
-            hour: '2-digit', minute: '2-digit', second: '2-digit',
-            hour12: false
-          });
-          __horologyFmtCache.set(tz, fmt);
-        }
+        const fmt = new Intl.DateTimeFormat('en-GB', {
+          timeZone: tz,
+          year: 'numeric', month: '2-digit', day: '2-digit',
+          weekday: 'short',
+          hour: '2-digit', minute: '2-digit', second: '2-digit',
+          hour12: false
+        });
         const parts = {};
         fmt.formatToParts(date).forEach(p => { parts[p.type] = p.value; });
         const h = parseInt(parts.hour, 10) % 24;
@@ -10575,18 +10363,7 @@
     let __horologyRafId = null;
     function startHorologyLoop() {
       if (__horologyRafId) cancelAnimationFrame(__horologyRafId);
-      if (!window.__horologyVisBound) {
-        window.__horologyVisBound = true;
-        document.addEventListener('visibilitychange', () => {
-          if (document.hidden) {
-            if (__horologyRafId) { cancelAnimationFrame(__horologyRafId); __horologyRafId = null; }
-          } else {
-            startHorologyLoop();
-          }
-        });
-      }
       const tick = () => {
-        if (document.hidden) { __horologyRafId = null; return; }
         const now = new Date();
         const tz = getHorologyTz();
         const p = getZonedTimeParts(now, tz);
@@ -10756,7 +10533,7 @@
       } else if (state.ebbinghaus[qid] && state.ebbinghaus[qid].nextDueAt <= Date.now()) {
         const rec = state.ebbinghaus[qid];
         rec.streak = (rec.streak || 0) + 1;
-        if (rec.streak >= 2) {
+        if (rec.streak >= 3) {
           delete state.ebbinghaus[qid];
           state.wrongIds = (state.wrongIds || []).filter(id => id !== qid);
         } else {
@@ -10791,7 +10568,7 @@
         return `
           <div class="space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-2xl bg-amber-50/70 dark:bg-amber-950/25 border border-amber-200/80 dark:border-amber-900/50">
-              <div class="text-xs font-bold text-amber-900 dark:text-amber-200">队列共 <strong>${entries.length}</strong> 道错题（今日到期需回炉 <strong>${dueEntries.length}</strong> 道）· 连续两次到期复习答对即出队</div>
+              <div class="text-xs font-bold text-amber-900 dark:text-amber-200">队列共 <strong>${entries.length}</strong> 道错题（今日到期需回炉 <strong>${dueEntries.length}</strong> 道）· 连续三次到期复习答对即出队</div>
               <button type="button" onclick="startEbbinghausReview()" class="px-3.5 py-1.5 rounded-full bg-amber-500 text-slate-950 text-xs font-extrabold hover:opacity-90">🔥 立刻回炉攻克 →</button>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
@@ -10986,7 +10763,6 @@
       clearInterval(mockTimer);
       mockTimer = null;
       state.mockExamActive = '';
-      state.mockExamEndsAt = 0;
       session.showSummary = true;
       for (const [qid, result] of Object.entries(session.results)) {
         if (typeof result.ok === 'boolean') recordEbbinghausResult(qid, result.ok);
@@ -11004,18 +10780,11 @@
       if (state.mockExamActive) { showToast('请先交当前试卷。', 'info'); return; }
       ensureWarRoomState();
       const bank = new Set(getAllPracticeQuestions().map(q => q.id));
-      let dueIds = Object.entries(state.ebbinghaus)
+      const dueIds = Object.entries(state.ebbinghaus)
         .filter(([id, record]) => bank.has(id) && record.nextDueAt <= Date.now())
         .sort((a, b) => a[1].nextDueAt - b[1].nextDueAt)
         .slice(0, 12).map(([id]) => id);
-      if (!dueIds.length) {
-        dueIds = Object.entries(state.ebbinghaus)
-          .filter(([id]) => bank.has(id))
-          .sort((a, b) => (a[1].nextDueAt || 0) - (b[1].nextDueAt || 0))
-          .slice(0, 12).map(([id]) => id);
-        if (!dueIds.length) { showToast('当前错题队列为空。', 'info'); return; }
-        showToast('今日暂无到期错题，已为你提前调出最近错题攻克。', 'info');
-      }
+      if (!dueIds.length) { showToast('今天没有到期的错题。', 'info'); return; }
       clearMockSession();
       state.practiceFilter = { course: 'ALL', type: 'ALL', wrongOnly: false };
       state.practiceIndex = 0;
@@ -11026,11 +10795,11 @@
       renderApp();
     };
 
-    const REFERENCE_FORMULAS = {"m26-1-1":["P\\Rightarrow Q\\iff\\neg Q\\Rightarrow\\neg P","否定全称命题时，改为存在量词并否定谓词。"],"m26-1-2":["|x-a|\\le r\\iff a-r\\le x\\le a+r\\quad(r\\ge0)","分式不等式先标分母零点，再逐区间判断正负。"],"m26-1-3":["(x-h)^2+(y-k)^2=r^2,\\qquad y-y_0=m(x-x_0)","竖直直线写成 x 等于常数，斜率无定义。"],"m26-1-4":["f(-x)=f(x)\\quad\\text{or}\\quad f(-x)=-f(x)","分别检验偶、奇对称，定义域须关于原点对称。"],"m26-1-5":["\\operatorname{dom}\\sqrt{g(x)}=\\{x:g(x)\\ge0\\}","分母还须非零，对数自变量须为正。"],"m26-1-6":["(f\\circ g)(x)=f(g(x))","先检查 g 有定义，再检查其值落入 f 的定义域。"],"m26-1-7":["\\sin^2x+\\cos^2x=1,\\quad \\sin(a+b)=\\sin a\\cos b+\\cos a\\sin b","三角极限与求导使用弧度。"],"m26-1-8":["f^{-1}(f(x))=x,\\qquad \\arcsin x\\in[-\\pi/2,\\pi/2]","反函数要先确定一一对应的区间；反正切主值为开区间。"],"m26-1-9":["a^x=e^{x\\ln a},\\qquad \\ln(uv)=\\ln u+\\ln v","实数范围取 a>0，u,v>0。"],"m26-2-1":["\\lim_{x\\to a}f(x)=L\\iff\\lim_{x\\to a^-}f(x)=\\lim_{x\\to a^+}f(x)=L","点上的函数值与极限分别计算。"],"m26-2-2":["\\forall\\varepsilon>0\\ \\exists\\delta>0:\\ 0<|x-a|<\\delta\\Rightarrow |f(x)-L|<\\varepsilon","先限制 x 在 a 附近，再给随 x 变化的因子找上界。"],"m26-2-3":["g(x)\\le f(x)\\le h(x),\\quad\\lim g=\\lim h=L\\ \\Rightarrow\\ \\lim f=L","商法则要求分母极限不为零。"],"m26-2-4":["\\lim_{x\\to0}\\frac{\\sin x}{x}=1,\\qquad\\lim_{x\\to0}\\frac{1-\\cos x}{x^2}=\\frac12","先把自变量配成同一个量，别直接抹去系数。"],"m26-2-5":["\\lim_{x\\to\\pm\\infty}f(x)=L\\ \\Rightarrow\\ y=L","垂直渐近线可由任一侧趋于无穷得到。根式提出平方因子时用绝对值。"],"m26-2-6":["\\lim_{x\\to a}f(x)=f(a)","介值定理要先验闭区间连续，再比较目标值和两端函数值。"],"m26-2-7":["\\lim_{n\\to\\infty}(1+1/n)^n=e,\\qquad\\cosh^2 x-\\sinh^2x=1","底数未必为正；用对数处理可取实对数的幂式。"],"m26-3-1":["v(t)=s'(t),\\qquad y-f(a)=f'(a)(x-a)","切线先验点在曲线上，再计算斜率。"],"m26-3-2":["f'(a)=\\lim_{h\\to0}\\frac{f(a+h)-f(a)}h","可导必连续。尖点可能连续而不可导。"],"m26-3-3":["(fg)'=f'g+fg',\\qquad (f/g)'=(f'g-fg')/g^2","商法则要求分母不为零。"],"m26-3-4":["(\\sin x)'=\\cos x,\\quad (\\cos x)'=-\\sin x,\\quad(\\tan x)'=\\sec^2x","余割导数有负号；正割导数为 sec x tan x。"],"m26-3-5":["(f\\circ g)'(x)=f'(g(x))g'(x)","标出内层函数，最后乘内导数。"],"m26-3-6":["v=s',\\qquad a=s'',\\qquad\\text{speed}=|v|","速度、速率与加速度单位不同。"],"m26-3-7":["F(x,y)=0\\quad\\Rightarrow\\quad y'=-F_x/F_y\\quad(F_y\\ne0)","或直接对 x 求导，所有含 y 的项使用链式法则。"],"m26-3-8":["\\frac{dV}{dt}=4\\pi r^2\\frac{dr}{dt}\\quad\\bigl(V=4\\pi r^3/3\\bigr)","先列变量关系，再对时间求导，最后代时刻值。"],"m26-3-9":["L(x)=f(a)+f'(a)(x-a),\\qquad dy=f'(x)\\,dx","近似点选容易算且离目标近的点。"],"m26-3-10":["(a^x)'=a^x\\ln a,\\qquad(\\ln|u|)'=u'/u","对数求导先确认区间以及原表达式有定义。"],"m26-3-11":["(f^{-1})'(b)=1/f'(f^{-1}(b)),\\qquad (\\arcsin x)'=1/\\sqrt{1-x^2}","反函数导数的分母取原函数的对应输入点，须非零。"],"m26-4-1":["f'(c)=0\\quad\\text{or}\\quad f'(c)\\text{ undefined}","c 应在定义域；闭区间全局极值还要比较端点。"],"m26-4-2":["f'>0\\Rightarrow f\\text{ increasing},\\qquad f''>0\\Rightarrow f\\text{ concave up}","以区间为单位判断；拐点要求凹凸性变化。"],"m26-4-3":["f'(c)=0,\\ f''(c)>0\\quad\\Rightarrow\\quad\\text{local minimum}","若二阶导为零，改用一阶导符号变化。"],"m26-4-4":["F_{\\min},F_{\\max}\\quad\\text{on the feasible domain}","消去约束后先写可行域，再查临界点和边界。"],"m26-4-5":["m=\\lim_{x\\to\\infty}\\frac{f(x)}x,\\qquad b=\\lim_{x\\to\\infty}[f(x)-mx]","两个极限有限且 m 非零时得到斜渐近线。正、负无穷分别检验。"],"m26-4-6":["f'(c)=\\frac{f(b)-f(a)}{b-a},\\qquad c\\in(a,b)","闭区间连续、开区间可导；罗尔定理另要求 f(a)=f(b)。"],"m26-4-7":["\\lim\\frac fg=\\lim\\frac{f'}{g'}","确认为 0/0 或 ∞/∞ 型，并核对定理条件和导数比极限；其他型先改写。"],"m26-4-8":["x_{n+1}=x_n-\\frac{f(x_n)}{f'(x_n)}","分母不能为零，收敛依赖初始值。"],"m26-4-10":["\\int x^p\\,dx=\\frac{x^{p+1}}{p+1}+C\\ (p\\ne-1),\\quad\\int\\frac{dx}{x}=\\ln|x|+C","每个连通区间分别处理，最后求导验算。"],"m26-4-11":["y'=g(x)h(y)\\quad\\Longrightarrow\\quad\\int\\frac{dy}{h(y)}=\\int g(x)\\,dx","除以 h(y) 前单独检查平衡解，再用初值确定常数。"],"m26-4-12":["y'=ky\\Rightarrow y=y_0e^{kt},\\qquad T=T_a+(T_0-T_a)e^{-kt}","冷却式取常值环境温度 Tₐ、k>0。半衰期为 ln 2/|k|（衰减）。"],"m26-5-1":["\\sum_{i=1}^ni=\\frac{n(n+1)}2,\\qquad\\sum_{i=1}^ni^2=\\frac{n(n+1)(2n+1)}6","出现等距分割时先写每段宽度与取样点。"],"m26-5-2":["\\int_a^b f(x)\\,dx=\\lim_{n\\to\\infty}\\sum_{i=1}^nf(x_i^*)\\Delta x_i","分割网格趋于零；定积分是带符号的累积。"],"m26-5-3":["\\frac d{dx}\\int_{u(x)}^{v(x)}f(t)\\,dt=f(v)v'-f(u)u'","被积函数连续。上下限分别应用链式法则。"],"m26-5-4":["\\int_a^b f(x)\\,dx=F(b)-F(a),\\qquad \\int_a^b f(g(x))g'(x)\\,dx=\\int_{g(a)}^{g(b)}f(u)\\,du","换元后上下限也换，或最后返回原变量。"],"m26-5-5":["f_{\\mathrm{avg}}=\\frac1{b-a}\\int_a^b f(x)\\,dx","对称区间奇函数积分为零；偶函数为半区间积分的两倍。"],"m26-7-1":["\\int e^{ax}\\,dx=\\frac{e^{ax}}a+C,\\qquad \\int\\frac{dx}{x^2+a^2}=\\frac1a\\arctan(x/a)+C","第一式 a≠0，第二式 a>0；整理成已知形式再积分。"],"m26-7-2":["\\int_a^b u\\,dv=[uv]_a^b-\\int_a^b v\\,du","选让 du 变简单的 u，dv 须便于积分；循环情形把原积分移项求解。"],"m28-1-1":["[A\\mid b]\\ \\xrightarrow{\\text{row operations}}\\ [R\\mid c]","初等行变换保解集；逐行写清变换。"],"m28-1-2":["[0\\ \\cdots\\ 0\\mid c]\\quad(c\\ne0)","此行表示无解；相容时无自由变量则唯一，有自由变量则无穷多。"],"m28-1-3":["\\operatorname{span}(v_1,\\dots,v_k)=\\{c_1v_1+\\cdots+c_kv_k\\}","求 b 是否在张成中，等价于解对应向量方程。"],"m28-1-4":["Ax=x_1a_1+\\cdots+x_na_n","对每个 b 都有解等价于 A 每行都有主元。"],"m28-1-5":["x=x_p+x_h,\\qquad Ax_h=0","相容非齐次系统有一个特解加齐次通解。"],"m28-1-7":["c_1v_1+\\cdots+c_kv_k=0\\quad\\Longrightarrow\\quad c_1=\\cdots=c_k=0","这是线性无关的判据；非零系数解即相关。"],"m28-1-8":["T(cu+dv)=cT(u)+dT(v)","若 T(0) 不为零，立即可判不是线性变换。"],"m28-1-9":["A=[T(e_1)\\ \\cdots\\ T(e_n)]","每列有主元等价单射；每行有主元等价满射。"],"m28-2-1":["(AB)^T=B^TA^T,\\qquad (AB)_{ij}=\\sum_k a_{ik}b_{kj}","矩阵乘法一般不交换，先核对尺寸。"],"m28-2-2":["[A\\mid I]\\to[I\\mid A^{-1}],\\qquad (AB)^{-1}=B^{-1}A^{-1}","左块无法化为 I 时方阵不可逆。"],"m28-2-3":["A\\text{ invertible}\\iff\\operatorname{rank}A=n\\iff\\det A\\ne0\\iff\\ker A=\\{0\\}","等价链用于 n×n 方阵。"],"m28-2-8":["\\operatorname{Col}A\\subseteq\\mathbb R^m,\\quad\\operatorname{Nul}A\\subseteq\\mathbb R^n","列空间的基取原矩阵主元列，零空间基来自参数向量。"],"m28-2-9":["\\operatorname{rank}A+\\dim\\operatorname{Nul}A=n","右边是列数。坐标向量的分量是有序基下的系数。"],"m28-3-1":["\\det A=\\sum_j a_{ij}(-1)^{i+j}\\det A_{ij}","余子式展开选零多的行或列；三角矩阵取对角乘积。"],"m28-3-2":["\\det(AB)=\\det A\\det B,\\quad \\det(A^T)=\\det A,\\quad\\det(kA)=k^n\\det A","换行变号，单行乘 k 则行列式乘 k，加另一行的倍数不变。"],"m28-5-1":["E_\\lambda=\\ker(A-\\lambda I),\\qquad Av=\\lambda v\\ (v\\ne0)","零向量属于特征空间，但不是特征向量。"],"m28-5-2":["\\det(A-\\lambda I)=0,\\qquad B=P^{-1}AP","相似矩阵的特征多项式相同；特征值相同不足以推出相似。"],"m28-5-3":["A=PDP^{-1},\\qquad A^k=PD^kP^{-1}","P 的列与 D 的对角元对应；在所用数域必须有 n 个线性无关特征向量。"],"m26-6-1":["A=\\int_a^b(f(x)-g(x))\\,dx\\quad(f\\ge g)","交点可能改变上下关系，必要时分段。"],"m26-6-2":["V=\\pi\\int_a^b(R^2-r^2)\\,dx","截面方向垂直旋转轴，半径是到轴的距离。"],"m26-6-3":["V=2\\pi\\int_a^b(\\text{radius})(\\text{height})\\,dx","竖直圆柱壳对应竖直旋转轴；避免重复计算重叠壳。"],"m26-6-4":["L=\\int_a^b\\sqrt{1+(f')^2}\\,dx,\\qquad W=\\int_a^b F(x)\\,dx","质心按密度加权，变力做功须写出力与位移的关系。"],"m26-7-3":["x=a\\sin\\theta,\\quad x=a\\tan\\theta,\\quad x=a\\sec\\theta","分别对应根式 a²−x²、a²+x²、x²−a²。部分分式先确认是真分式。"],"m26-8-1":["\\int_1^\\infty x^{-p}\\,dx\\text{ converges iff }p>1","在 (0,1] 相反，要求 p<1。内点有奇点须分别取两个单侧极限。"],"m26-9-1":["\\sum_{n=0}^\\infty a_n(x-c)^n,\\qquad a_n=\\frac{f^{(n)}(c)}{n!}","比值或根值判别结果为 1 时无结论；求收敛区间时独立检查端点。泰勒级数等于函数还须余项趋零。"],"m26-10-12":["A=\\tfrac12\\int_\\alpha^\\beta r^2\\,d\\theta,\\qquad D_{\\mathbf u}f=\\nabla f\\cdot\\mathbf u","极坐标范围须避免重复描迹；方向向量取单位向量。"],"m28-2-4":["(AB)_{ij}=\\sum_k A_{ik}B_{kj}\\quad\\text{(blocks)}","分块要匹配；这里的乘积仍是矩阵乘法。"],"m28-3-3":["x_i=\\frac{\\det A_i(b)}{\\det A}","仅适用于可逆方阵。"],"m28-4-all":["[v]_{\\mathcal B}=P_{\\mathcal B\\leftarrow\\mathcal C}[v]_{\\mathcal C}","换基矩阵的各列是旧基向量在新基下的坐标；先写明方向。"],"m28-6-all":["\\operatorname{proj}_u v=\\frac{v^Tu}{u^Tu}u,\\qquad A^TA\\hat x=A^Tb","投影方向非零；最小二乘的残差正交于列空间。"],"m28-7-all":["A=QDQ^T\\ (A=A^T\\in\\mathbb R^{n\\times n}),\\qquad A=U\\Sigma V^T","前者适用于实对称矩阵；SVD 的奇异值非负，适用于任意实矩阵。"]};
+    const REFERENCE_FORMULAS = {"m26-1-1":["P\\Rightarrow Q\\iff\\neg Q\\Rightarrow\\neg P","否定全称命题时，改为存在量词并否定谓词。"],"m26-1-2":["|x-a|\\le r\\iff a-r\\le x\\le a+r\\quad(r\\ge0)","分式不等式先标分母零点，再逐区间判断正负。"],"m26-1-3":["(x-h)^2+(y-k)^2=r^2,\\qquad y-y_0=m(x-x_0)","竖直直线写成 x 等于常数，斜率无定义。"],"m26-1-4":["f(-x)=f(x)\\quad\\text{or}\\quad f(-x)=-f(x)","分别检验偶、奇对称，定义域须关于原点对称。"],"m26-1-5":["\\operatorname{dom}\\sqrt{g(x)}=\\{x:g(x)\\ge0\\}","分母还须非零，对数自变量须为正。"],"m26-1-6":["(f\\circ g)(x)=f(g(x))","先检查 g 有定义，再检查其值落入 f 的定义域。"],"m26-1-7":["\\sin^2x+\\cos^2x=1,\\quad \\sin(a+b)=\\sin a\\cos b+\\cos a\\sin b","三角极限与求导使用弧度。"],"m26-1-8":["f^{-1}(f(x))=x,\\qquad \\arcsin x\\in[-\\pi/2,\\pi/2]","反函数要先确定一一对应的区间；反正切主值为开区间。"],"m26-1-9":["a^x=e^{x\\ln a},\\qquad \\ln(uv)=\\ln u+\\ln v","实数范围取 a>0，u,v>0。"],"m26-2-1":["\\lim_{x\\to a}f(x)=L\\iff\\lim_{x\\to a^-}f(x)=\\lim_{x\\to a^+}f(x)=L","点上的函数值与极限分别计算。"],"m26-2-2":["\\forall\\varepsilon>0\\ \\exists\\delta>0:\\ 0<|x-a|<\\delta\\Rightarrow |f(x)-L|<\\varepsilon","先限制 x 在 a 附近，再给随 x 变化的因子找上界。"],"m26-2-3":["g(x)\\le f(x)\\le h(x),\\quad\\lim g=\\lim h=L\\ \\Rightarrow\\ \\lim f=L","商法则要求分母极限不为零。"],"m26-2-4":["\\lim_{x\\to0}\\frac{\\sin x}{x}=1,\\qquad\\lim_{x\\to0}\\frac{1-\\cos x}{x^2}=\\frac12","先把自变量配成同一个量，别直接抹去系数。"],"m26-2-5":["\\lim_{x\\to\\pm\\infty}f(x)=L\\ \\Rightarrow\\ y=L","垂直渐近线可由任一侧趋于无穷得到。根式提出平方因子时用绝对值。"],"m26-2-6":["\\lim_{x\\to a}f(x)=f(a)","介值定理要先验闭区间连续，再比较目标值和两端函数值。"],"m26-2-7":["\\lim_{n\\to\\infty}(1+1/n)^n=e,\\qquad\\cosh^2 x-\\sinh^2x=1","底数未必为正；用对数处理可取实对数的幂式。"],"m26-3-1":["v(t)=s'(t),\\qquad y-f(a)=f'(a)(x-a)","切线先验点在曲线上，再计算斜率。"],"m26-3-2":["f'(a)=\\lim_{h\\to0}\\frac{f(a+h)-f(a)}h","可导必连续。尖点可能连续而不可导。"],"m26-3-3":["(fg)'=f'g+fg',\\qquad (f/g)'=(f'g-fg')/g^2","商法则要求分母不为零。"],"m26-3-4":["(\\sin x)'=\\cos x,\\quad (\\cos x)'=-\\sin x,\\quad(\\tan x)'=\\sec^2x","余割导数有负号；正割导数为 sec x tan x。"],"m26-3-5":["(f\\circ g)'(x)=f'(g(x))g'(x)","标出内层函数，最后乘内导数。"],"m26-3-6":["v=s',\\qquad a=s'',\\qquad\\text{speed}=|v|","速度、速率与加速度单位不同。"],"m26-3-7":["F(x,y)=0\\quad\\Rightarrow\\quad y'=-F_x/F_y\\quad(F_y\\ne0)","或直接对 x 求导，所有含 y 的项使用链式法则。"],"m26-3-8":["\\frac{dV}{dt}=4\\pi r^2\\frac{dr}{dt}\\quad\\bigl(V=4\\pi r^3/3\\bigr)","先列变量关系，再对时间求导，最后代时刻值。"],"m26-3-9":["L(x)=f(a)+f'(a)(x-a),\\qquad dy=f'(x)\\,dx","近似点选容易算且离目标近的点。"],"m26-3-10":["(a^x)'=a^x\\ln a,\\qquad(\\ln|u|)'=u'/u","对数求导先确认区间以及原表达式有定义。"],"m26-3-11":["(f^{-1})'(b)=1/f'(f^{-1}(b)),\\qquad (\\arcsin x)'=1/\\sqrt{1-x^2}","反函数导数的分母取原函数的对应输入点，须非零。"],"m26-4-1":["f'(c)=0\\quad\\text{or}\\quad f'(c)\\text{ undefined}","c 应在定义域；闭区间全局极值还要比较端点。"],"m26-4-2":["f'>0\\Rightarrow f\\text{ increasing},\\qquad f''>0\\Rightarrow f\\text{ concave up}","以区间为单位判断；拐点要求凹凸性变化。"],"m26-4-3":["f'(c)=0,\\ f''(c)>0\\quad\\Rightarrow\\quad\\text{local minimum}","若二阶导为零，改用一阶导符号变化。"],"m26-4-4":["F_{\\min},F_{\\max}\\quad\\text{on the feasible domain}","消去约束后先写可行域，再查临界点和边界。"],"m26-4-5":["m=\\lim_{x\\to\\infty}\\frac{f(x)}x,\\qquad b=\\lim_{x\\to\\infty}[f(x)-mx]","两个极限有限且 m 非零时得到斜渐近线。正、负无穷分别检验。"],"m26-4-6":["f'(c)=\\frac{f(b)-f(a)}{b-a},\\qquad c\\in(a,b)","闭区间连续、开区间可导；罗尔定理另要求 f(a)=f(b)。"],"m26-4-7":["\\lim\\frac fg=\\lim\\frac{f'}{g'}","确认为 0/0 或 ∞/∞ 型，并核对定理条件和导数比极限；其他型先改写。"],"m26-4-8":["x_{n+1}=x_n-\\frac{f(x_n)}{f'(x_n)}","分母不能为零，收敛依赖初始值。"],"m26-4-10":["\\int x^p\\,dx=\\frac{x^{p+1}}{p+1}+C\\ (p\\ne-1),\\quad\\int\\frac{dx}{x}=\\ln|x|+C","每个连通区间分别处理，最后求导验算。"],"m26-4-11":["y'=g(x)h(y)\\quad\\Longrightarrow\\quad\\int\\frac{dy}{h(y)}=\\int g(x)\\,dx","除以 h(y) 前单独检查平衡解，再用初值确定常数。"],"m26-4-12":["y'=ky\\Rightarrow y=y_0e^{kt},\\qquad T=T_a+(T_0-T_a)e^{-kt}|冷却式取常值环境温度 Tₐ、k>0。半衰期为 ln 2/|k","（衰减）。"],"m26-5-1":["\\sum_{i=1}^ni=\\frac{n(n+1)}2,\\qquad\\sum_{i=1}^ni^2=\\frac{n(n+1)(2n+1)}6","出现等距分割时先写每段宽度与取样点。"],"m26-5-2":["\\int_a^b f(x)\\,dx=\\lim_{n\\to\\infty}\\sum_{i=1}^nf(x_i^*)\\Delta x_i","分割网格趋于零；定积分是带符号的累积。"],"m26-5-3":["\\frac d{dx}\\int_{u(x)}^{v(x)}f(t)\\,dt=f(v)v'-f(u)u'","被积函数连续。上下限分别应用链式法则。"],"m26-5-4":["\\int_a^b f(x)\\,dx=F(b)-F(a),\\qquad \\int_a^b f(g(x))g'(x)\\,dx=\\int_{g(a)}^{g(b)}f(u)\\,du","换元后上下限也换，或最后返回原变量。"],"m26-5-5":["f_{\\mathrm{avg}}=\\frac1{b-a}\\int_a^b f(x)\\,dx","对称区间奇函数积分为零；偶函数为半区间积分的两倍。"],"m26-7-1":["\\int e^{ax}\\,dx=\\frac{e^{ax}}a+C,\\qquad \\int\\frac{dx}{x^2+a^2}=\\frac1a\\arctan(x/a)+C","第一式 a≠0，第二式 a>0；整理成已知形式再积分。"],"m26-7-2":["\\int_a^b u\\,dv=[uv]_a^b-\\int_a^b v\\,du","选让 du 变简单的 u，dv 须便于积分；循环情形把原积分移项求解。"],"m28-1-1":["[A\\mid b]\\ \\xrightarrow{\\text{row operations}}\\ [R\\mid c]","初等行变换保解集；逐行写清变换。"],"m28-1-2":["[0\\ \\cdots\\ 0\\mid c]\\quad(c\\ne0)","此行表示无解；相容时无自由变量则唯一，有自由变量则无穷多。"],"m28-1-3":["\\operatorname{span}(v_1,\\dots,v_k)=\\{c_1v_1+\\cdots+c_kv_k\\}","求 b 是否在张成中，等价于解对应向量方程。"],"m28-1-4":["Ax=x_1a_1+\\cdots+x_na_n","对每个 b 都有解等价于 A 每行都有主元。"],"m28-1-5":["x=x_p+x_h,\\qquad Ax_h=0","相容非齐次系统有一个特解加齐次通解。"],"m28-1-7":["c_1v_1+\\cdots+c_kv_k=0\\quad\\Longrightarrow\\quad c_1=\\cdots=c_k=0","这是线性无关的判据；非零系数解即相关。"],"m28-1-8":["T(cu+dv)=cT(u)+dT(v)","若 T(0) 不为零，立即可判不是线性变换。"],"m28-1-9":["A=[T(e_1)\\ \\cdots\\ T(e_n)]","每列有主元等价单射；每行有主元等价满射。"],"m28-2-1":["(AB)^T=B^TA^T,\\qquad (AB)_{ij}=\\sum_k a_{ik}b_{kj}","矩阵乘法一般不交换，先核对尺寸。"],"m28-2-2":["[A\\mid I]\\to[I\\mid A^{-1}],\\qquad (AB)^{-1}=B^{-1}A^{-1}","左块无法化为 I 时方阵不可逆。"],"m28-2-3":["A\\text{ invertible}\\iff\\operatorname{rank}A=n\\iff\\det A\\ne0\\iff\\ker A=\\{0\\}","等价链用于 n×n 方阵。"],"m28-2-8":["\\operatorname{Col}A\\subseteq\\mathbb R^m,\\quad\\operatorname{Nul}A\\subseteq\\mathbb R^n","列空间的基取原矩阵主元列，零空间基来自参数向量。"],"m28-2-9":["\\operatorname{rank}A+\\dim\\operatorname{Nul}A=n","右边是列数。坐标向量的分量是有序基下的系数。"],"m28-3-1":["\\det A=\\sum_j a_{ij}(-1)^{i+j}\\det A_{ij}","余子式展开选零多的行或列；三角矩阵取对角乘积。"],"m28-3-2":["\\det(AB)=\\det A\\det B,\\quad \\det(A^T)=\\det A,\\quad\\det(kA)=k^n\\det A","换行变号，单行乘 k 则行列式乘 k，加另一行的倍数不变。"],"m28-5-1":["E_\\lambda=\\ker(A-\\lambda I),\\qquad Av=\\lambda v\\ (v\\ne0)","零向量属于特征空间，但不是特征向量。"],"m28-5-2":["\\det(A-\\lambda I)=0,\\qquad B=P^{-1}AP","相似矩阵的特征多项式相同；特征值相同不足以推出相似。"],"m28-5-3":["A=PDP^{-1},\\qquad A^k=PD^kP^{-1}","P 的列与 D 的对角元对应；在所用数域必须有 n 个线性无关特征向量。"],"m26-6-1":["A=\\int_a^b(f(x)-g(x))\\,dx\\quad(f\\ge g)","交点可能改变上下关系，必要时分段。"],"m26-6-2":["V=\\pi\\int_a^b(R^2-r^2)\\,dx","截面方向垂直旋转轴，半径是到轴的距离。"],"m26-6-3":["V=2\\pi\\int_a^b(\\text{radius})(\\text{height})\\,dx","竖直圆柱壳对应竖直旋转轴；避免重复计算重叠壳。"],"m26-6-4":["L=\\int_a^b\\sqrt{1+(f')^2}\\,dx,\\qquad W=\\int_a^b F(x)\\,dx","质心按密度加权，变力做功须写出力与位移的关系。"],"m26-7-3":["x=a\\sin\\theta,\\quad x=a\\tan\\theta,\\quad x=a\\sec\\theta","分别对应根式 a²−x²、a²+x²、x²−a²。部分分式先确认是真分式。"],"m26-8-1":["\\int_1^\\infty x^{-p}\\,dx\\text{ converges iff }p>1","在 (0,1] 相反，要求 p<1。内点有奇点须分别取两个单侧极限。"],"m26-9-1":["\\sum_{n=0}^\\infty a_n(x-c)^n,\\qquad a_n=\\frac{f^{(n)}(c)}{n!}","比值或根值判别结果为 1 时无结论；求收敛区间时独立检查端点。泰勒级数等于函数还须余项趋零。"],"m26-10-12":["A=\\tfrac12\\int_\\alpha^\\beta r^2\\,d\\theta,\\qquad D_{\\mathbf u}f=\\nabla f\\cdot\\mathbf u","极坐标范围须避免重复描迹；方向向量取单位向量。"],"m28-2-4":["(AB)_{ij}=\\sum_k A_{ik}B_{kj}\\quad\\text{(blocks)}","分块要匹配；这里的乘积仍是矩阵乘法。"],"m28-3-3":["x_i=\\frac{\\det A_i(b)}{\\det A}","仅适用于可逆方阵。"],"m28-4-all":["[v]_{\\mathcal B}=P_{\\mathcal B\\leftarrow\\mathcal C}[v]_{\\mathcal C}","换基矩阵的各列是旧基向量在新基下的坐标；先写明方向。"],"m28-6-all":["\\operatorname{proj}_u v=\\frac{v^Tu}{u^Tu}u,\\qquad A^TA\\hat x=A^Tb","投影方向非零；最小二乘的残差正交于列空间。"],"m28-7-all":["A=QDQ^T\\ (A=A^T\\in\\mathbb R^{n\\times n}),\\qquad A=U\\Sigma V^T","前者适用于实对称矩阵；SVD 的奇异值非负，适用于任意实矩阵。"]};
     const REFERENCE_EAP = [{"number":1,"title":"University 大学学习","pages":"Academic Reading & Listening p.3，Academic Writing & Speaking p.12","focus":"先根据标题预测内容，速读找中心意思，再扫读定位细节。听时分清主旨、例子和信号词。把口语化表述改写成具体、客观的学术句。","exercise":"读一段教材文本，用一句话概括，再指出两处支持该概括的证据。将一条口语观点改写为更客观的陈述。","terms":[{"en":"strategy","zh":"策略，常用 reading strategy","detail":"策略，方法（a plan of action designed to achieve an academic or long-term goal）","ipa":"/ˈstrætədʒi/","pos":"n."},{"en":"structure","zh":"结构，常用 paragraph structure","detail":"结构；组织架构（the arrangement of and relations between parts of a text or essay）","ipa":"/ˈstrʌktʃə(r)/","pos":"n./v."},{"en":"predict","zh":"预测","detail":"预测（reading/listening strategy: anticipate content using titles, headings, and visuals）","ipa":"/prɪˈdɪkt/","pos":"v."},{"en":"context","zh":"语境，线索用 contextual clues","detail":"语境，上下文（surrounding text or background situation used to infer unfamiliar meaning）","ipa":"/ˈkɒntekst/","pos":"n."},{"en":"comprehension","zh":"理解","detail":"理解力（the ability to understand spoken or written academic material）","ipa":"/ˌkɒmprɪˈhenʃn/","pos":"n."},{"en":"academic","zh":"学术的"},{"en":"expand","zh":"扩充，常与 vocabulary 搭配","detail":"扩展，详述（give a fuller version or develop an idea in greater detail）","ipa":"/ɪkˈspænd/","pos":"v."},{"en":"cue","zh":"提示信号","detail":"提示信号，线索（a verbal or structural signal in a lecture indicating a shift or key point）","ipa":"/kjuː/","pos":"n."},{"en":"gist","zh":"大意","detail":"大意，主旨（the general meaning or main point of a passage or lecture without every detail）","ipa":"/dʒɪst/","pos":"n."},{"en":"retention","zh":"保持或记忆留存","detail":"记忆保持，留存（the continued possession or recall of learned information）","ipa":"/rɪˈtenʃn/","pos":"n."},{"en":"vary","zh":"变化，常用 vary across"},{"en":"skimming","zh":"略读找大意"},{"en":"scanning","zh":"扫读找特定信息"},{"en":"scholarly","zh":"学术研究的"},{"en":"register","zh":"语域"},{"en":"contraction","zh":"缩约形式","detail":"缩略形式（如 don't / it's；Unit 1 规则 5 明确禁止在正式学术写作中使用）","ipa":"/kənˈtrækʃn/","pos":"n."},{"en":"proverb","zh":"谚语"},{"en":"objective","zh":"客观的"},{"en":"vague","zh":"含糊的","detail":"模糊的，不明确的（Academic Style 禁区：避免使用 things / stuff / a lot 等模糊词）","ipa":"/veɪɡ/","pos":"adj."},{"en":"signposting","zh":"提示篇章结构"},{"en":"absolute","zh":"绝对的","detail":"绝对的（如 always / never / prove；学术写作应改用 hedging 谨慎措辞）","ipa":"/ˈæbsəluːt/","pos":"adj."},{"en":"audio","zh":"听觉或音频"},{"en":"efficient","zh":"高效的","detail":"高效的（achieving maximum productivity with minimum wasted effort）","ipa":"/ɪˈfɪʃnt/","pos":"adj."},{"en":"engaged","zh":"积极参与的"},{"en":"subjective","zh":"主观的"},{"en":"objective / subjective","zh":"客观的（基于证据而非个人情感）vs 主观的（学术写作须保持 objective）","ipa":"/əbˈdʒektɪv/","pos":"adj."},{"en":"cliché / proverb","zh":"陈词滥调 / 谚语（Unit 1 规则 9 明确禁止在学术写作中使用）","ipa":"/ˈkliːʃeɪ/","pos":"n."}]},{"number":2,"title":"Communication 沟通","pages":"Communication Skills p.19，Social Media p.25，Topic Sentences p.29","focus":"先区分信息内容与交流方式，听辨说话人态度。用主题句写清主旨和限定角度，再为每个段落保留一个中心。","exercise":"以一个社交平台的用途为题写主题句，然后检查后续例子能否真正支持它。","terms":[{"en":"distraction","zh":"分心因素","detail":"分心物，干扰（something that prevents someone from concentrating）","ipa":"/dɪˈstrækʃn/","pos":"n."},{"en":"collaborate","zh":"协作，常用 collaborate with","detail":"合作，协作（work jointly with others on a shared academic or professional task）","ipa":"/kəˈlæbəreɪt/","pos":"v."},{"en":"platform","zh":"平台"},{"en":"concentration","zh":"注意力"},{"en":"cyberbullying","zh":"网络霸凌","detail":"网络霸凌（use of electronic communication to harass or intimidate a person）","ipa":"/ˈsaɪbəbʊliɪŋ/","pos":"n."},{"en":"perspective","zh":"视角"},{"en":"maintain contact","zh":"保持联系"},{"en":"interpersonal communication","zh":"人际沟通"},{"en":"nonverbal cues","zh":"非语言线索"},{"en":"active listening","zh":"主动倾听"},{"en":"clarify","zh":"澄清"},{"en":"misunderstanding","zh":"误解"},{"en":"social media","zh":"社交媒体"},{"en":"topic sentence","zh":"主题句"},{"en":"controlling idea","zh":"限定段落论点"},{"en":"support an argument","zh":"支持论点"},{"en":"productive","zh":"富有成效的","detail":"富有成效的，高产的（achieving or producing a significant amount or result）","ipa":"/prəˈdʌktɪv/","pos":"adj."},{"en":"characteristic","zh":"特征，特点（a typical or noticeable quality of someone or something）","ipa":"/ˌkærəktəˈrɪstɪk/","pos":"n./adj."},{"en":"convey","zh":"传达，表达（communicate an idea, message, or meaning clearly）","ipa":"/kənˈveɪ/","pos":"v."},{"en":"engage","zh":"参与；吸引（participate actively or hold someone's attention）","ipa":"/ɪnˈɡeɪdʒ/","pos":"v."},{"en":"utilise","zh":"有效利用（formal academic synonym for 'use'）","ipa":"/ˈjuːtəlaɪz/","pos":"v."},{"en":"initiative","zh":"主动性；新举措（the ability to act independently or a new plan to solve a problem）","ipa":"/ɪˈnɪʃətɪv/","pos":"n."},{"en":"circumstance","zh":"情况，境况（a fact or condition connected with an event or action）","ipa":"/ˈsɜːkəmstəns/","pos":"n."},{"en":"dismiss","zh":"不予考虑，驳回（treat an idea or argument as unworthy of serious consideration）","ipa":"/dɪsˈmɪs/","pos":"v."},{"en":"viewpoint / perspective","zh":"观点，视角（a particular attitude towards or way of regarding an issue）","ipa":"/ˈvjuːpɔɪnt/","pos":"n."}]},{"number":3,"title":"Health 健康","pages":"Students’ Health p.35，Supporting Ideas p.43，Health p.49","focus":"区别健康主张、原因和支持证据。写作时为主题句补出解释、示例或数据。口语先表态，再说明对学生群体的实际影响。","exercise":"选一条校园饮食建议，分别写出理由和可验证的证据，并加一句限制条件。","terms":[{"en":"enhance","zh":"改善或增强","detail":"提高，增强（intensify, increase, or further improve quality, value, or performance）","ipa":"/ɪnˈhɑːns/","pos":"v."},{"en":"vegan","zh":"纯素的或纯素者"},{"en":"hydration","zh":"水分补给"},{"en":"fibre","zh":"膳食纤维"},{"en":"consume","zh":"摄入","detail":"消耗；摄入（formal synonym for eat/drink or use up a resource）","ipa":"/kənˈsjuːm/","pos":"v."},{"en":"processed foods","zh":"加工食品","detail":"加工食品（food items altered from their natural state for safety or convenience）","ipa":"/ˈprəʊsest fuːdz/","pos":"n. phr."},{"en":"ingredients","zh":"配料"},{"en":"balanced diet","zh":"均衡饮食"},{"en":"dietary habits","zh":"饮食习惯"},{"en":"physical activity","zh":"身体活动"},{"en":"sleep deprivation","zh":"睡眠不足"},{"en":"mental well-being","zh":"心理健康"},{"en":"supporting detail","zh":"支撑细节"},{"en":"nutritional value","zh":"营养价值"},{"en":"risk factor","zh":"风险因素"},{"en":"prevent","zh":"预防"},{"en":"hydrated","zh":"水分充足的"},{"en":"nutrition","zh":"营养（the process of providing or obtaining the food necessary for health and growth）","ipa":"/njuˈtrɪʃn/","pos":"n."},{"en":"priority","zh":"优先事项（a thing regarded as more important than others）","ipa":"/praɪˈɒrəti/","pos":"n."},{"en":"awareness","zh":"意识，认知（knowledge or perception of a situation, risk, or fact）","ipa":"/əˈweənəs/","pos":"n."},{"en":"counselling","zh":"心理咨询，辅导（professional guidance to resolve personal or psychological difficulties）","ipa":"/ˈkaʊnsəlɪŋ/","pos":"n."},{"en":"beneficial","zh":"有益的，有利的（resulting in good; favourable or advantageous — 替代 good for）","ipa":"/ˌbenɪˈfɪʃl/","pos":"adj."},{"en":"promote","zh":"促进，提倡（support or actively encourage a cause, habit, or development）","ipa":"/prəˈməʊt/","pos":"v."}]},{"number":4,"title":"Jobs 职业","pages":"Entrepreneurship p.54，Careers p.59，Introduction to Essays p.68","focus":"从创业和职业材料里区分案例、观点和数据。引言从背景收窄到题目并给出论文立场。","exercise":"比较两条职业路径，写一个包含立场的引言，再用具体经验支持一个理由。","terms":[{"en":"entrepreneur","zh":"创业者"},{"en":"entrepreneurship","zh":"创业"},{"en":"career path","zh":"职业发展路径"},{"en":"employability","zh":"就业能力"},{"en":"transferable skills","zh":"可迁移技能"},{"en":"recruitment","zh":"招聘"},{"en":"workplace","zh":"工作场所"},{"en":"professional development","zh":"职业发展"},{"en":"initiative","zh":"主动性或行动方案"},{"en":"business venture","zh":"商业项目"},{"en":"demonstrate","zh":"通过证据显示","detail":"证明，展示（clearly show the existence or truth of something by giving evidence）","ipa":"/ˈdemənstreɪt/","pos":"v."},{"en":"focused","zh":"聚焦的"},{"en":"survey","zh":"调查"},{"en":"instance","zh":"实例"},{"en":"significant","zh":"显著或重要的","detail":"显著的，重要的（sufficiently great or important to be worthy of attention — 替代 big）","ipa":"/sɪɡˈnɪfɪkənt/","pos":"adj."},{"en":"restrict","zh":"限制","detail":"限制，约束（put a limit on; keep under control）","ipa":"/rɪˈstrɪkt/","pos":"v."},{"en":"alternative","zh":"替代方案","detail":"替代方案；可供选择的（one of two or more available possibilities）","ipa":"/ɔːlˈtɜːnətɪv/","pos":"n./adj."},{"en":"thesis statement","zh":"论文主旨句"},{"en":"objective","zh":"客观的"},{"en":"invest","zh":"投资；投入时间/资源（put money, effort, or time into something expecting future benefit）","ipa":"/ɪnˈvest/","pos":"v."},{"en":"capital","zh":"资本，资金（wealth or financial resources used to start or expand a business）","ipa":"/ˈkæpɪtl/","pos":"n."},{"en":"emerging","zh":"新兴的，初露头角的（becoming apparent, important, or prominent, e.g. emerging markets/tech）","ipa":"/ɪˈmɜːdʒɪŋ/","pos":"adj."},{"en":"work ethic","zh":"职业道德，敬业精神（the principle that hard work is intrinsically valuable）","ipa":"/ˈwɜːk eθɪk/","pos":"n. phr."},{"en":"relentless","zh":"不懈的，持续不断的（continuing without becoming weaker or less intense）","ipa":"/rɪˈlentləs/","pos":"adj."},{"en":"initial","zh":"最初的，初期的（existing or occurring at the beginning — 替代 first）","ipa":"/ɪˈnɪʃl/","pos":"adj."},{"en":"overcome","zh":"克服，战胜（succeed in dealing with a problem, barrier, or difficulty）","ipa":"/ˌəʊvəˈkʌm/","pos":"v."},{"en":"innovate / revolutionary","zh":"创新 / 革命性的（introduce new methods or ideas; causing dramatic, complete change）","ipa":"/ˈɪnəveɪt/","pos":"v./adj."}]},{"number":5,"title":"People 人与社会","pages":"Migration p.74，Describing People p.79，Essay Cohesion & Coherence p.86","focus":"用迁移方向区分 immigration 与 emigration。介绍人物时用可观察行为支撑形容词。复核代词指向、段内连接和段落顺序。","exercise":"用一小段比较迁移的推力和拉力，圈出所有指代词，并写清它们分别指什么。","terms":[{"en":"migrate","zh":"迁移","detail":"迁移，移居（move from one region or country to another to settle or work）","ipa":"/maɪˈɡreɪt/","pos":"v."},{"en":"immigration","zh":"移入"},{"en":"emigration","zh":"移出"},{"en":"consensus","zh":"共识，常用 reach a consensus","detail":"共识，一致意见（a general agreement among a group of scholars or people）","ipa":"/kənˈsensəs/","pos":"n."},{"en":"availability","zh":"可获得性","detail":"可得性，可用性（the quality of being able to be used or obtained）","ipa":"/əˌveɪləˈbɪləti/","pos":"n."},{"en":"flow","zh":"流动，常用 migration flows"},{"en":"destination","zh":"目的地"},{"en":"stable","zh":"稳定的","detail":"稳定的（not likely to change or fail; firmly established）","ipa":"/ˈsteɪbl/","pos":"adj."},{"en":"push factor","zh":"推力因素"},{"en":"pull factor","zh":"拉力因素"},{"en":"skilled worker","zh":"技术人员"},{"en":"cultural diversity","zh":"文化多样性"},{"en":"cohesion","zh":"衔接，语言层面"},{"en":"coherence","zh":"连贯，逻辑层面"},{"en":"reference word","zh":"指代词"},{"en":"transition","zh":"过渡"},{"en":"adjective","zh":"形容词"},{"en":"prior","zh":"在先的","detail":"先前的，在……之前（existing or coming before in time or order; prior to = before）","ipa":"/ˈpraɪə(r)/","pos":"adj."},{"en":"selective","zh":"有选择的","detail":"有选择性的，挑剔的（tending to choose carefully）","ipa":"/sɪˈlektɪv/","pos":"adj."},{"en":"conscientious","zh":"尽责的，一丝不苟的（wishing to do one's work or duty thoroughly and carefully）","ipa":"/ˌkɒnʃiˈenʃəs/","pos":"adj."},{"en":"impulsive","zh":"冲动的（acting or done without forethought）","ipa":"/ɪmˈpʌlsɪv/","pos":"adj."},{"en":"compassionate","zh":"有同情心的（feeling or showing sympathy and concern for others）","ipa":"/kəmˈpæʃənət/","pos":"adj."}]},{"number":6,"title":"Environment 环境","pages":"Describing Environmental Issues p.3，Sustainable Living p.10，Developing Ideas p.18","focus":"分清环境问题、原因和政策选择。听环保流程时记动作和先后顺序。写作时把例子接回段落论点。","exercise":"选一个校园减废方案，写出步骤及适用条件，再说明它的一项成本。","terms":[{"en":"preserve","zh":"保护或保存"},{"en":"advance","zh":"推进"},{"en":"conservation","zh":"保护，常指自然资源"},{"en":"biodiversity","zh":"生物多样性","detail":"生物多样性（the variety of plant and animal life in a particular habitat or ecosystem）","ipa":"/ˌbaɪəʊdaɪˈvɜːsəti/","pos":"n."},{"en":"habitat","zh":"栖息地","detail":"栖息地（the natural home or environment of an animal, plant, or organism）","ipa":"/ˈhæbɪtæt/","pos":"n."},{"en":"economy","zh":"经济"},{"en":"requirement","zh":"要求"},{"en":"cooperation","zh":"合作"},{"en":"packaging","zh":"包装"},{"en":"single-use item","zh":"一次性用品","detail":"一次性物品（designed to be used once and then disposed of, e.g. plastic packaging）","ipa":"/ˌsɪŋɡl ˈjuːs/","pos":"n. phr."},{"en":"lifespan","zh":"使用寿命","detail":"使用寿命，生命周期（the length of time for which a product or organism functions）","ipa":"/ˈlaɪfspæn/","pos":"n."},{"en":"process","zh":"过程"},{"en":"recyclable","zh":"可回收的"},{"en":"decomposition","zh":"分解","detail":"分解，腐烂（the process of decaying or breaking down into simpler organic matter）","ipa":"/ˌdiːkɒmpəˈzɪʃn/","pos":"n."},{"en":"contamination","zh":"污染","detail":"污染，玷污（the action or state of making something impure by exposure to pollutants）","ipa":"/kənˌtæmɪˈneɪʃn/","pos":"n."},{"en":"sustainable","zh":"可持续的","detail":"可持续的（able to be maintained at a certain rate without depleting natural resources）","ipa":"/səˈsteɪnəbl/","pos":"adj."},{"en":"carbon footprint","zh":"碳足迹"},{"en":"waste reduction","zh":"减废"},{"en":"preserve / conservation","zh":"保护，维护 / 生态保护（maintain something in its original state; protection of natural environment）","ipa":"/prɪˈzɜːv/","pos":"v./n."}]},{"number":7,"title":"Technology 技术","pages":"Using Generative AI p.25，Explaining Cybersecurity p.31，Esports p.39","focus":"核查生成式 AI 的来源和局限。解释账号防护时按风险、操作和作用组织步骤。讨论电竞时区分认定标准与个人偏好。","exercise":"用英语解释怎样保护账号，再写一个可用于电竞论证的判断标准和反例。","terms":[{"en":"aspect","zh":"方面"},{"en":"conventional","zh":"常规的","detail":"传统的，常规的（based on or in accordance with what is generally done or believed）","ipa":"/kənˈvenʃənl/","pos":"adj."},{"en":"maintain","zh":"维持","detail":"维持；主张（keep at the same level; or assert strongly in an argument）","ipa":"/meɪnˈteɪn/","pos":"v."},{"en":"locate","zh":"定位"},{"en":"generative AI","zh":"生成式人工智能"},{"en":"cybersecurity","zh":"网络安全"},{"en":"security","zh":"安全防护"},{"en":"account","zh":"账户"},{"en":"code","zh":"代码或验证码"},{"en":"settings","zh":"设置"},{"en":"backup","zh":"备份"},{"en":"access","zh":"访问或权限"},{"en":"two-factor authentication","zh":"双因素认证","alias":"two-factor authentication (2FA)","detail":"双重身份验证（security process requiring two distinct forms of identification）","ipa":"/ɔːˌθentɪˈkeɪʃn/","pos":"n. phr."},{"en":"phishing","zh":"网络钓鱼"},{"en":"privacy","zh":"隐私"},{"en":"esports","zh":"电子竞技"},{"en":"verify a source","zh":"核实来源"},{"en":"bias","zh":"偏误"},{"en":"potentially","zh":"可能地","detail":"潜在地，可能地（高分 Hedging 副词：with the capacity to develop or happen in the future）","ipa":"/pəˈtenʃəli/","pos":"adv."},{"en":"aspects","zh":"方面，层面（particular parts or features of a complex issue or technology）","ipa":"/ˈæspekts/","pos":"n."},{"en":"stakeholder","zh":"利益相关者（a person, group, or institution with an interest or concern in an issue — 写建议必点名）","ipa":"/ˈsteɪkhəʊldə(r)/","pos":"n."}]},{"number":8,"title":"Education 教育","pages":"University Life p.44，Study Habits p.52，Suggesting p.57","focus":"读大学生活材料时比较挑战与可用资源。听学习习惯信息时记下方法和适用条件。提出建议用合适的语气，并说明理由。","exercise":"把一条泛泛的建议改写为有具体行动、适用场景和原因的建议，并口头说出来。","terms":[{"en":"study habits","zh":"学习习惯"},{"en":"academic support","zh":"学业支持"},{"en":"seek feedback","zh":"寻求反馈"},{"en":"effective strategy","zh":"有效策略"},{"en":"revise","zh":"复习或修改"},{"en":"workload","zh":"课业量"},{"en":"prioritise","zh":"优先处理"},{"en":"distraction","zh":"分心因素"},{"en":"schedule","zh":"安排"},{"en":"collaboration","zh":"协作"},{"en":"independent learning","zh":"自主学习"},{"en":"self-discipline","zh":"自律"},{"en":"note-taking","zh":"记笔记"},{"en":"retain","zh":"记住或保留"},{"en":"suggest","zh":"建议，后接动名词或 that 从句"},{"en":"recommend","zh":"推荐或建议"},{"en":"feasible","zh":"可行的"},{"en":"proficient","zh":"熟练的，常用 proficient in","detail":"熟练的，精通的（competent or skilled in doing or using something, e.g. English proficiency）","ipa":"/prəˈfɪʃnt/","pos":"adj."},{"en":"tuition","zh":"学费或教学","detail":"学费；教学指导（a sum of money charged for teaching by a university）","ipa":"/tjuˈɪʃn/","pos":"n."},{"en":"destination","zh":"目的地"},{"en":"accessible","zh":"可获取、可到达的","detail":"可获得的，易接近的（able to be reached, entered, or easily understood）","ipa":"/əkˈsesəbl/","pos":"adj."},{"en":"domestic","zh":"国内的","detail":"国内的；家庭的（existing or occurring inside a particular country, vs international）","ipa":"/dəˈmestɪk/","pos":"adj."},{"en":"internship","zh":"实习","detail":"实习（a period of work experience offered by an organisation to students）","ipa":"/ˈɪntɜːnʃɪp/","pos":"n."},{"en":"recall","zh":"回忆并提取信息"},{"en":"summarise","zh":"概括"},{"en":"rehearse","zh":"排练、演练"},{"en":"integrate","zh":"整合，常用 integrate A into B"},{"en":"recall / retain","zh":"回忆提取 / 保持记忆（Prof. Karpicke retrieval practice 核心动词）","ipa":"/rɪˈkɔːl/","pos":"v."},{"en":"summarise / integrate","zh":"概括总结 / 整合文献（give a brief statement of main points; combine sources smoothly into an essay）","ipa":"/ˈsʌməraɪz/","pos":"v."}]},{"number":9,"title":"Places 地方与城市","pages":"Cities of the World p.62，Transportation p.72，Arguing and Speculating p.78","focus":"阅读城市案例先找人口、区位和出行问题。用可比的标准评价交通方案，区分事实与推测。","exercise":"用成本、可达性和环境三项标准比较两个交通方案，并用 may 限定一条推测。","terms":[{"en":"suburb","zh":"郊区","detail":"郊区（an outlying residential district of a city）","ipa":"/ˈsʌbɜːb/","pos":"n."},{"en":"restriction","zh":"限制","detail":"限制条件，管控（a limiting condition or measure, especially a legal or urban policy one）","ipa":"/rɪˈstrɪkʃn/","pos":"n."},{"en":"immigration","zh":"移民迁入","detail":"移民入境（the action of coming to live permanently in a foreign country）","ipa":"/ˌɪmɪˈɡreɪʃn/","pos":"n."},{"en":"landmark","zh":"地标"},{"en":"expansion","zh":"扩张"},{"en":"funding","zh":"资金","detail":"资金资助，拨款（money provided by an organisation or government for a particular purpose）","ipa":"/ˈfʌndɪŋ/","pos":"n."},{"en":"pier","zh":"码头"},{"en":"vein","zh":"静脉，亦可比喻网络支线"},{"en":"discrepancy","zh":"差异或不一致","detail":"差异，不一致（an illogical or surprising lack of compatibility between two or more facts）","ipa":"/dɪˈskrepənsi/","pos":"n."},{"en":"locomotive","zh":"机车"},{"en":"demographic","zh":"人口统计的","detail":"人口统计学的；特定人群（relating to the structure of populations）","ipa":"/ˌdeməˈɡræfɪk/","pos":"adj./n."},{"en":"acceleration","zh":"加速","detail":"加速，加快（increase in the rate or speed of a process or urban change）","ipa":"/əkˌseləˈreɪʃn/","pos":"n."},{"en":"public transport","zh":"公共交通"},{"en":"congestion","zh":"拥堵"},{"en":"accessibility","zh":"可达性"},{"en":"infrastructure","zh":"基础设施"},{"en":"speculate","zh":"推测"},{"en":"urban planning","zh":"城市规划"},{"en":"situated","zh":"位于，常用 be situated in","detail":"位于，坐落于（located in a particular place — 正式学术替代 located in）","ipa":"/ˈsɪtʃueɪtɪd/","pos":"adj."}]},{"number":10,"title":"Change 变化","pages":"Skills for the Future p.83，Change in Technology p.93，Listing and Defining p.99","focus":"读技能变化材料时分清趋势、归因和证据。听技术演变时按时间顺序记节点。定义用类别加区别特征，并给简短例子。","exercise":"选择一种技术变化，说明观察到的趋势和可能原因，再定义一个相关术语。","terms":[{"en":"exposure","zh":"接触或暴露"},{"en":"advance","zh":"推进"},{"en":"attribute to","zh":"归因于"},{"en":"empathise","zh":"换位理解，常接 with","detail":"共情，感同身受（understand and share the feelings of another — AI 难以替代的未来技能）","ipa":"/ˈempəθaɪz/","pos":"v."},{"en":"distribution","zh":"分发","detail":"分发，分布（the action of sharing or supplying goods/content across a market or population）","ipa":"/ˌdɪstrɪˈbjuːʃn/","pos":"n."},{"en":"subscriber","zh":"订阅者"},{"en":"evolution","zh":"演变"},{"en":"revolutionise","zh":"彻底改变"},{"en":"incentive","zh":"激励因素","detail":"激励机制，诱因（a thing that motivates or encourages someone to do something）","ipa":"/ɪnˈsentɪv/","pos":"n."},{"en":"routine","zh":"常规做法"},{"en":"adapt","zh":"适应，常接 to"},{"en":"automation","zh":"自动化"},{"en":"digital literacy","zh":"数字素养"},{"en":"upskill","zh":"提升技能"},{"en":"transition","zh":"过渡"},{"en":"emerging trend","zh":"正在出现的趋势"},{"en":"define","zh":"定义"},{"en":"implication","zh":"潜在影响"},{"en":"adaptable","zh":"适应力强的","detail":"适应力强的（able to adjust to new conditions or rapid technological change）","ipa":"/əˈdæptəbl/","pos":"adj."},{"en":"competent","zh":"有能力的","detail":"有能力的，胜任的（having the necessary ability, knowledge, or skill to do something successfully）","ipa":"/ˈkɒmpɪtənt/","pos":"adj."},{"en":"competitive","zh":"有竞争力的"},{"en":"constantly","zh":"不断地"},{"en":"innovative","zh":"有创新性的"},{"en":"productive","zh":"有成效的"},{"en":"attribute","zh":"归因于（attribute A to B）；特质（a quality or feature regarded as characteristic）","ipa":"/əˈtrɪbjuːt/","pos":"v./n."},{"en":"evolution / revolutionise","zh":"渐进演变 / 彻底变革（gradual development vs changing something radically）","ipa":"/ˌiːvəˈluːʃn/","pos":"n./v."},{"en":"state / note / mention / claim","zh":"四大转述动词：state（客观事实）、note（简明指出）、mention（简略提及）、claim（尚未证实的主张）","ipa":"Reporting Verbs","pos":"v."}]}];
     const REFERENCE_ACADEMIC = [{"en":"claim","zh":"主张"},{"en":"evidence","zh":"证据"},{"en":"reason","zh":"理由"},{"en":"warrant","zh":"连接证据与结论的推理"},{"en":"counterargument","zh":"反方论点"},{"en":"rebuttal","zh":"反驳"},{"en":"concession","zh":"承认对方部分观点"},{"en":"qualify a claim","zh":"限定主张"},{"en":"limitation","zh":"局限"},{"en":"implication","zh":"潜在含义或影响"},{"en":"evaluate","zh":"依据标准作判断"},{"en":"analyse","zh":"拆分并解释关系"},{"en":"compare","zh":"比较异同"},{"en":"contrast","zh":"突出差异"},{"en":"infer","zh":"由证据推断"},{"en":"justify","zh":"给出支持理由"},{"en":"substantiate","zh":"以证据证实"},{"en":"synthesise","zh":"综合多个来源"},{"en":"paraphrase","zh":"保留原义并改写句式"},{"en":"summarise","zh":"概括要点"},{"en":"quotation","zh":"直接引语"},{"en":"citation","zh":"引文标注"},{"en":"reference list","zh":"参考文献表"},{"en":"source credibility","zh":"来源可信度"},{"en":"authorial stance","zh":"作者立场"},{"en":"bias","zh":"偏向"},{"en":"main idea","zh":"主旨"},{"en":"supporting evidence","zh":"支撑证据"},{"en":"distractor","zh":"干扰选项"},{"en":"linking device","zh":"衔接手段"},{"en":"topic sentence","zh":"主题句"},{"en":"cohesion","zh":"语言衔接"},{"en":"coherence","zh":"逻辑连贯"},{"en":"hedge","zh":"使用谨慎措辞"},{"en":"tentative","zh":"暂定或不确定的"},{"en":"nevertheless","zh":"尽管如此"},{"en":"whereas","zh":"用于对比"},{"en":"account for","zh":"解释成因"},{"en":"consistent with","zh":"与……相符"},{"en":"contribute to","zh":"促成或有助于"},{"en":"associated with","zh":"与……相关"},{"en":"causal relationship","zh":"因果关系"},{"en":"proportion","zh":"比例"},{"en":"significant","zh":"显著或重要，视语境区分"},{"en":"corroborate","zh":"从独立来源印证"},{"en":"acknowledge","zh":"承认或说明"},{"en":"distinguish between","zh":"区分"},{"en":"to what extent","zh":"判断程度和条件"},{"en":"discuss","zh":"从多个角度论述"},{"en":"define","zh":"给出边界清楚的定义"},{"en":"illustrate","zh":"用例子阐明"}];
     const MATH_REFERENCE_TERMS = [{"en":"Show that / Prove that","zh":"证明给出的命题。用定义、已知条件或适用定理给出完整理由。","course":"通用指令","usage":["Prove that the sum of two even integers is even.","证明任意两个偶整数的和是偶数。","把两个偶整数写成 2m 和 2n，提出公因子 2。用任意整数代数推导即能说明一般情形。"],"supplement":"严格证明（必须写出完整逻辑推导与定理依据，不能只举特例或画图说明）"},{"en":"Determine whether ... converges","zh":"判断敛散性。写明适用的判别法和条件，再给出结论。","course":"MTH026","usage":["Determine whether the series $\\sum_{n=1}^{\\infty}1/n^2$ converges.","判断该级数是否收敛。","这是 p 级数，核对 p=2>1，再写收敛结论。"],"supplement":null},{"en":"Hence / Deduce that","zh":"由此推出。利用已有条件或上一步结论继续推导。","course":"通用指令","usage":["Given that $A^2=I$, hence deduce that $A^{-1}=A$.","已知 $A^2=I$，由此推出 $A^{-1}=A$。","直接利用上一问的矩阵乘积。AA 等于单位阵，所以 A 自己就是其逆。"],"supplement":null},{"en":"Critical point vs Inflection point","zh":"临界点（函数有定义且导数为零或不存在）与拐点（图像在该点两侧改变凹凸性）。","course":"MTH026","usage":["Find the critical points and inflection points of $f(x)=x^4$.","求函数的临界点与拐点。","导数在 0 为零，所以 0 是临界点。二阶导在两侧均为正，凹凸性未变，因此没有拐点。"],"supplement":null},{"en":"Converge absolutely / conditionally","zh":"绝对收敛（$\\sum |a_n|$ 收敛）或条件收敛（$\\sum a_n$ 收敛但 $\\sum |a_n|$ 发散）。","course":"MTH026","usage":["Does $\\sum_{n=1}^{\\infty}(-1)^{n-1}/n$ converge absolutely or conditionally?","该交错级数是绝对收敛还是条件收敛？","原级数满足交错级数判别法，取绝对值后是发散的调和级数，因此为条件收敛。"],"supplement":null},{"en":"Improper integral","zh":"反常积分。有无穷区间或无界被积函数时，用单侧极限定义。","course":"MTH026","usage":["Evaluate $\\int_1^\\infty x^{-2}\\,dx$.","计算此无穷区间上的反常积分。","上限先写成 b，算出 1−1/b 后取极限，得到 1。无穷不能直接当作端点代入。"],"supplement":"反常/广义积分：区间无穷或被积函数有无穷间断点，必须改写为单侧极限判断收敛（convergent）或发散（divergent）"},{"en":"Linearly independent / dependent","zh":"线性无关（仅零解 c₁=…=cₖ=0）/ 线性相关（存在非全零系数）","course":"MTH028","usage":["Are $(1,2)$ and $(2,4)$ linearly independent?","向量 $(1,2)$ 和 $(2,4)$ 线性无关吗？","第二个是第一个的两倍，存在非零系数使线性组合为零，故相关。"],"supplement":"线性无关（$c_1 v_1+\\cdots+c_p v_p=0$ 仅有零解 $c_1=\\cdots=c_p=0$）/ 线性相关（存在不全为零的系数）"},{"en":"Row Echelon Form (REF) vs RREF","zh":"行阶梯形 vs 简化行阶梯形（主元为 1 且主元列其余全为 0）","course":"MTH028","usage":["Reduce the augmented matrix to RREF.","将增广矩阵化为简化行阶梯形。","主元化为 1 且上下都要清零。仅把主元下方清零一般只到 REF。"],"supplement":"行阶梯形 vs 简化行阶梯形（每个主元为 $1$，且主元所在列其余元素全为 $0$，唯一！）"},{"en":"Span / Basis / Dimension","zh":"张成空间 / 基（线性无关且张成全空间）/ 维数（基中向量个数）","course":"MTH028","usage":["Find a basis for the span of $(1,0)$, $(0,1)$ and $(1,1)$.","求三个向量张成空间的一组基。","第三个等于前两个之和，可删除。保留的两个线性无关，所得空间维数为 2。"],"supplement":null},{"en":"Kernel (Null space) & Image (Column space)","zh":"核 $\\ker(T)=\\{x:Ax=0\\}$ 与像 $\\operatorname{im}(T)=\\operatorname{Col}(A)$。核与像的维数之和等于定义域维数。","course":"MTH028","usage":["Find the kernel and image of $T(x,y)=(x,0)$.","求线性变换的核与像。","令输出为零得到 y 轴，即核。观察所有可能输出得到 x 轴，即像。"],"supplement":null},{"en":"Invertible / Nonsingular matrix","zh":"可逆或非奇异方阵。对 $n\\times n$ 方阵，$\\det(A)\\ne0$、$\\operatorname{rank}(A)=n$、$Ax=0$ 只有零解三者等价。","course":"MTH028","usage":["Determine whether $\\begin{bmatrix}1&2\\\\2&4\\end{bmatrix}$ is invertible.","判断该矩阵是否可逆。","两行成比例，秩为 1，方阵不可逆。"],"supplement":"可逆 / 非奇异矩阵（$\\det(A)\\neq 0 \\Leftrightarrow \\operatorname{rank}(A)=n \\Leftrightarrow Ax=0$ 仅有零解 $\\Leftrightarrow$ RREF 为 $I_n$）"},{"en":"Eigenvalue / Eigenvector / Diagonalizable","zh":"特征值 / 特征向量（非零！）/ 可对角化（存在 n 个线性无关特征向量）","course":"MTH028","usage":["Find the eigenvalues and decide whether $\\operatorname{diag}(2,3)$ is diagonalizable.","求特征值，并判断矩阵能否对角化。","特征值为 2、3，标准基向量就是两条独立的特征向量。"],"supplement":null},{"en":"Orthogonal vs Orthonormal","zh":"正交（两两内积为 0）vs 标准正交（两两内积为 0 且每个向量模长为 1）","course":"MTH028","usage":["Are $(2,0)$ and $(0,3)$ orthonormal?","这组向量是标准正交的吗？","点积为零，只能确认正交。两条向量的长度都不为 1，归一化后才是标准正交。"],"supplement":null},{"en":"Particular solution vs Homogeneous solution","zh":"特解 x_p 与齐次通解 x_h，非齐次通解为 x = x_p + x_h","course":"MTH028","usage":["Describe the solution set of $x+y=3$ using a particular and a homogeneous solution.","用一个特解和齐次通解表示解集。","选特解 $(3,0)$，再加上 $t(-1,1)$。后者属于对应的齐次系统。"],"supplement":"特解 $x_p$（满足 $Ax_p=b$ 的任一解）与齐次通解 $x_h$（$Ax_h=0$ 的解集）"},{"en":"Hence or otherwise","zh":"可用上一小问结论，也可用其他等价方法求解","course":"通用指令","usage":["Given that the derivative is positive on $(0,1)$, hence or otherwise show that $f(1)>f(0)$.","已知导数在该区间上为正，由此或用其他方法证明两端函数值的大小关系。","在函数于闭区间连续、开区间可导的前提下，可以接着用中值定理，也可以给出其他有效证明。"],"supplement":null},{"en":"Evaluate / Compute / Find","zh":"求出具体数值或化简后的最终表达式（需展示关键中间步骤）","course":"通用指令","usage":["Evaluate $\\int_0^1 2x\\,dx$.","计算该定积分。","用原函数 $x^2$ 代入上下限，给出结果 1。审题中 Evaluate 要求具体值。"],"supplement":null},{"en":"Determine whether ...","zh":"判断命题/性质是否成立（必须先给明确结论，再写明所用定理并逐条验证条件）","course":"通用指令","usage":["Determine whether $x^2$ is injective on $\\mathbb R$.","判断平方函数在全体实数上是否为单射。","给明确结论。由于 $f(-1)=f(1)$ 而两个输入不同，所以不是单射。"],"supplement":null},{"en":"Verify / Justify your answer","zh":"验证并给出理由（例如把解代回原方程检验，或引用对应定理条件）","course":"通用指令","usage":["Verify that $(2,1)$ solves $x+y=3$ and $2x-y=3$.","验证 $(2,1)$ 是否为两个方程的共同解。","把两个坐标代入两条等式。两条都成立才是方程组的解。"],"supplement":null},{"en":"State (without proof)","zh":"直接准确写出定理/定义/结论，无需推导过程","course":"通用指令","usage":["State the rank–nullity theorem without proof.","写出秩–零化度定理，无需证明。","说明 n 是矩阵列数，然后写出秩与零空间维数之和为 n。"],"supplement":null},{"en":"Sketch the graph","zh":"根据函数的性质画出大致形状，按题目需要标出截距、渐近线或关键点。","course":"通用指令","usage":["Sketch the graph of $y=1/(x-1)$.","画出该函数的图像草图。","先标出两条渐近线，再检查左右两侧分支的符号和趋势。"],"supplement":null},{"en":"Express $y$ in terms of $x$","zh":"用 $x$ 表示 $y$（最终结果不得残留其他中间变量）","course":"通用指令","usage":["Express $y$ in terms of $x$ given $2y+x=6$.","已知方程，用 x 表示 y。","移项再除以 2，得到 $(6-x)/2$。"],"supplement":null},{"en":"If and only if (iff, $\\Leftrightarrow$)","zh":"当且仅当（充分必要条件；证明时必须同时证 $\\Rightarrow$ 与 $\\Leftarrow$ 两个方向）","course":"通用指令","usage":["Prove that $x^2=0$ if and only if $x=0$.","证明 x 的平方等于零当且仅当 x 等于零。","分别证正向和反向。反向可直接代入。"],"supplement":null},{"en":"Necessary vs Sufficient condition","zh":"必要条件（$A\\Rightarrow B$ 中的 $B$）vs 充分条件（$A\\Rightarrow B$ 中的 $A$）","course":"通用指令","usage":["Is $f'(c)=0$ sufficient for a local maximum?","导数在 c 处等于零是取局部最大值的充分条件吗？","不是，例如 $f(x)=x^2$ 在零点满足导数为零却取局部最小值。"],"supplement":null},{"en":"Counterexample","zh":"反例（MTH028 判断题/证明题证伪神器：举出一个满足前提但违背结论的具体矩阵或向量即可）","course":"通用指令","usage":["Give a counterexample to the claim that $AB=BA$ for all square matrices.","举例反驳任意两个同阶方阵都可交换。","选 $A=\\begin{bmatrix}0&1\\\\0&0\\end{bmatrix}$ 和 $B=\\begin{bmatrix}0&0\\\\1&0\\end{bmatrix}$，分别相乘，对角非零项的位置不同。"],"supplement":null},{"en":"Exact value vs Approximate value","zh":"精确值（保留 $\\pi, e, \\sqrt{2}, \\ln 3$ 等根式/常数）vs 近似值（按要求保留小数位）","course":"通用指令","usage":["Give both the exact value and a three-decimal approximation of $\\sqrt{2}$.","同时给出平方根的精确值和三位小数近似。","精确值保留根式，近似值为 1.414。"],"supplement":null},{"en":"Without loss of generality (WLOG)","zh":"不失一般性（利用对称性简化证明前提而不缩小结论适用范围）","course":"通用指令","usage":["Without loss of generality, suppose $a\\le b$ when comparing a symmetric expression in $a,b$.","在比较关于 a、b 对称的式子时，不失一般性设 a 不大于 b。","交换两个变量不会改变命题，证明一个顺序即可涵盖另一种。若题目不对称就不能这样假设。"],"supplement":null},{"en":"Limit / One-sided limit","zh":"极限 $\\lim_{x\\to a} f(x)=L$ / 单侧极限（存在充要条件：$\\lim_{x\\to a^-}f(x)=\\lim_{x\\to a^+}f(x)=L$）","course":"MTH026","usage":["Do the left- and right-hand limits of $|x|/x$ agree at zero?","函数在零点的左右极限相等吗？","左极限 −1、右极限 1，因此两侧极限不存在。"],"supplement":null},{"en":"Squeeze (Sandwich) Theorem","zh":"夹逼定理：若 $g(x)\\le f(x)\\le h(x)$ 且 $\\lim g = \\lim h = L$，则 $\\lim f = L$","course":"MTH026","usage":["Apply the squeeze theorem to $x^2\\cos(1/x)$ as $x\\to0$.","用夹逼定理求式子在零附近的极限。","用 $-x^2$ 与 $x^2$ 夹住它，两界都趋于零。"],"supplement":null},{"en":"Continuity & Discontinuity","zh":"连续性（$\\lim_{x\\to a}f(x)=f(a)$）；间断点分三类：可去（Removable）、跳跃（Jump）、无穷（Infinite）","course":"MTH026","usage":["Use the IVT to show that $x^3+x-1$ has a zero in $(0,1)$.","用介值定理证明给定区间内有零点。","多项式在闭区间连续，两端取值异号。介值定理给出存在性。"],"supplement":null},{"en":"Intermediate Value Theorem (IVT)","zh":"介值定理。若 $f$ 在 $[a,b]$ 连续且 $N$ 严格介于两端函数值之间，则某个 $c\\in(a,b)$ 满足 $f(c)=N$。","course":"MTH026","usage":["Use the IVT to show that $x^3+x-1$ has a zero in $(0,1)$.","用介值定理证明给定区间内有零点。","多项式在闭区间连续，两端取值异号。介值定理给出存在性。"],"supplement":null},{"en":"Derivative / Differentiable","zh":"导数 $f'(x)=\\lim_{h\\to 0}\\frac{f(x+h)-f(x)}{h}$ / 可导（可导必连续，连续未必可导，如 $|x|$ 在 $0$ 处）","course":"MTH026","usage":["Find the derivative of $x^2$ at $x=3$ from first principles.","用导数定义求指定点的导数。","展开差商消去 h，再取 h 趋于零，得到 6。"],"supplement":null},{"en":"Chain Rule","zh":"链式法则：$\\frac{d}{dx}[f(g(x))]=f'(g(x))g'(x)$（由外向内逐层求导）","course":"MTH026","usage":["Differentiate $\\cos(x^3)$.","用链式法则求导。","先对余弦外层求导，再乘内导数 $3x^2$。"],"supplement":null},{"en":"Implicit differentiation","zh":"隐函数求导：对等式两边关于 $x$ 求导，遇 $y$ 的函数乘以 $\\frac{dy}{dx}$，再解出 $\\frac{dy}{dx}$","course":"MTH026","usage":["Find $dy/dx$ on $x^2+y^2=25$ where $y\\ne0$.","对圆的方程作隐函数求导。","对 x 求导时，y² 给出 $2yy'$，从而 $y'=-x/y$。"],"supplement":null},{"en":"Logarithmic differentiation","zh":"对数求导法：处理 $y=f(x)^{g(x)}$ 或复杂乘除幂积时，先取 $\\ln y$ 再两边求导","course":"MTH026","usage":["Use logarithmic differentiation to find the derivative of $x^x$ for $x>0$.","在正实数范围内，用对数求导法求导。","先写 $\\ln y=x\\ln x$，再解出 $y'=x^x(\\ln x+1)$。"],"supplement":null},{"en":"Related rates","zh":"相关变化率：先列几何/物理关系方程，再对时间 $t$ 求隐函数导数，最后代入瞬时数值","course":"MTH026","usage":["A sphere expands at $dr/dt=2$. Find $dV/dt$ at $r=3$.","给定球半径的变化率，求指定半径时的体积变化率。","先对体积公式随时间求导，再代入半径与变化率，得到 $72\\pi$。"],"supplement":null},{"en":"Linear approximation / Differential","zh":"线性近似 $L(x)=f(a)+f'(a)(x-a)$ 与微分 $dy=f'(x)\\,dx$","course":"MTH026","usage":["Use linear approximation to estimate $\\sqrt{4.04}$.","用线性近似估算平方根。","选 x=4，函数值为 2，导数为 1/4，估计值为 2.01。"],"supplement":null},{"en":"Local vs Global (Absolute) extremum","zh":"局部极值（邻域内最大/小）vs 全局最值（闭区间 $[a,b]$ 只需比较所有临界点与端点 $a,b$ 的函数值）","course":"MTH026","usage":["Find the absolute extrema of $x^2$ on $[-1,2]$.","求闭区间上的绝对最大值与最小值。","比较两个端点和临界点 0，最小值为 0，最大值为 4。"],"supplement":null},{"en":"Mean Value Theorem (MVT) & Rolle's Theorem","zh":"拉格朗日中值定理：$[a,b]$ 连续、$(a,b)$ 可导 $\\Rightarrow \\exists c\\in(a,b)$ 使 $f'(c)=\\frac{f(b)-f(a)}{b-a}$；若 $f(a)=f(b)$ 即罗尔定理 $f'(c)=0$","course":"MTH026","usage":["Find a point satisfying the MVT for $x^2$ on $[0,4]$.","找出满足中值定理的点。","割线斜率为 4，令 $2c=4$，且 $c=2$ 位于开区间。"],"supplement":null},{"en":"Concave upward / downward","zh":"上凹（$f''(x)>0$，切线在曲线下方）vs 下凹（$f''(x)<0$，切线在曲线上方）","course":"MTH026","usage":["Determine where $x^3$ is concave up.","判断函数在哪个区间凹向上。","二阶导为 $6x$，所以正半轴凹向上。"],"supplement":null},{"en":"Asymptote (Horizontal / Vertical / Slant)","zh":"水平渐近线（$x\\to\\pm\\infty$ 极限为常数）、铅直渐近线（极限为 $\\pm\\infty$）、斜渐近线（多项式除法一次项）","course":"MTH026","usage":["Find the slant asymptote of $(x^2+1)/(x-1)$.","求该函数的斜渐近线。","做多项式除法得 $x+1+2/(x-1)$，剩余项趋零，渐近线为 $y=x+1$。"],"supplement":null},{"en":"Indeterminate form & L'Hôpital's Rule","zh":"未定式：仅 $\\frac{0}{0}$ 或 $\\frac{\\infty}{\\infty}$ 可直接用洛必达；$0\\cdot\\infty, \\infty-\\infty, 0^0, 1^\\infty, \\infty^0$ 须先化商或取 $\\ln$","course":"MTH026","usage":["Use L’Hôpital’s rule to evaluate $\\lim_{x\\to0}(e^x-1)/x$.","用洛必达法则求极限。","检查为 0/0 型，分子分母分别求导，导数之比趋于 1。"],"supplement":null},{"en":"Antiderivative / Indefinite integral","zh":"原函数 / 不定积分 $\\int f(x)\\,dx = F(x)+C$（千万别漏常数 $+C$！）","course":"MTH026","usage":["Find the general antiderivative of $1/x$ for $x>0$.","在正半轴上求一般原函数。","结果为 $\\ln x+C$。求导可验算。"],"supplement":null},{"en":"Riemann sum & Definite integral","zh":"黎曼和 $\\sum_{i=1}^n f(x_i^*)\\Delta x$ 取极限得定积分 $\\int_a^b f(x)\\,dx$（有向面积）","course":"MTH026","usage":["Explain why the definite integral of an odd function over $[-1,1]$ can be zero.","解释奇函数在对称区间的定积分为何为零。","定积分累计带符号的面积。左右两侧的贡献相消，几何面积可以不为零。"],"supplement":null},{"en":"Fundamental Theorem of Calculus (FTC)","zh":"微积分基本定理：FTC I $\\frac{d}{dx}\\int_a^x f(t)\\,dt=f(x)$；FTC II $\\int_a^b f(x)\\,dx=F(b)-F(a)$","course":"MTH026","usage":["Find $\\frac{d}{dx}\\int_x^{2x}e^{-t^2}\\,dt$.","求上下限同时变化的积分的导数。","分别计算上限项与下限项并相减，得 $2e^{-4x^2}-e^{-x^2}$。"],"supplement":null},{"en":"Substitution rule ($u$-substitution)","zh":"换元积分法：定积分换元时必须同步更换上下限 $u(a), u(b)$，否则最后要代回 $x$","course":"MTH026","usage":["Evaluate $\\int_0^1 2xe^{x^2}\\,dx$ by substitution.","用换元法计算定积分。","令 $u=x^2$，把微分和上下限一起替换，然后积分得到 $e-1$。"],"supplement":null},{"en":"Integration by parts (LIATE)","zh":"分部积分 $\\int u\\,dv = uv - \\int v\\,du$，选 $u$ 顺序：Log → Inverse trig → Algebraic → Trig → Exp","course":"MTH026","usage":["Evaluate $\\int_1^e\\ln x\\,dx$ by parts.","用分部积分计算给定积分。","取 $u=\\ln x$、$dv=dx$，得到 $[x\\ln x-x]_1^e=1$。"],"supplement":null},{"en":"Partial fraction decomposition","zh":"部分分式分解。先把有理函数化成真分式，再按分母的因子类型分解。","course":"MTH026","usage":["Decompose $1/[x(x+1)]$ into partial fractions.","把 $1/[x(x+1)]$ 分解为部分分式。","设为 $A/x+B/(x+1)$，通分后比较系数得到 $A=1,B=-1$；在积分前先作此化简。"],"supplement":null},{"en":"Disk / Washer & Cylindrical Shell method","zh":"旋转体体积：圆盘/垫圈法 $V=\\pi\\int(R^2-r^2)\\,dx$ vs 柱壳法 $V=2\\pi\\int x f(x)\\,dx$","course":"MTH026","usage":["Rotate $y=\\sqrt{x}$ and the region below it on $[0,4]$ about the x-axis.","将根号曲线下方区域绕 x 轴旋转，求体积。","半径为 $\\sqrt x$，截面积为 $\\pi x$。沿 x 积分得到 $8\\pi$。"],"supplement":null},{"en":"Consistent vs Inconsistent system","zh":"相容方程组（至少有一解）vs 不相容方程组（无解，RREF 出现 $[0\\;\\cdots\\;0\\mid b], b\\neq 0$）","course":"MTH028","usage":["Decide whether a system is consistent if its echelon form contains $[0\\;0\\mid1]$.","若阶梯形出现给定行，判断方程组是否相容。","该行表示 0=1，发生矛盾，所以无解。"],"supplement":null},{"en":"Augmented matrix & ERO","zh":"增广矩阵 $[A\\mid b]$ 与三种初等行变换（换行、某行乘非零常数、某行加另一行倍数）","course":"MTH028","usage":["Write an augmented matrix for $x+2y=3$, $2x+y=4$.","把线性方程组写成增广矩阵。","变量顺序始终为 x、y。右边常数抄到最后一列，两行分别为 1,2,3 和 2,1,4。"],"supplement":null},{"en":"Pivot position / Pivot column / Free variable","zh":"主元位置 / 主元列（对应基本变量）vs 非主元列（对应自由变量，有自由变量 $\\Rightarrow$ 无穷多解）","course":"MTH028","usage":["In RREF, columns 1 and 3 are pivot columns of the coefficient matrix. Which variable is free?","系数矩阵的第 1、3 列是主元列，哪个变量是自由变量？","若只有三列，第 2 列没有主元，所以 $x_2$ 是自由变量。不要把增广常数列当作变量。"],"supplement":null},{"en":"Linear combination & Span","zh":"线性组合 $c_1 v_1+\\cdots+c_p v_p$ 与张成空间 $\\operatorname{Span}\\{v_1,\\dots,v_p\\}$（所有线性组合的集合）","course":"MTH028","usage":["Is $(3,6)$ in the span of $(1,2)$?","判断一个向量是否在另一个向量的张成空间中。","检查能否写成所给向量的倍数。这里倍数为 3。"],"supplement":null},{"en":"Homogeneous vs Nonhomogeneous system","zh":"齐次方程组 $Ax=0$（必有零解 $x=0$）vs 非齐次方程组 $Ax=b$（通解 $x = x_p + x_h$）","course":"MTH028","usage":["Compare the solution sets of $x+y=0$ and $x+y=3$.","比较对应齐次方程和非齐次方程的解集。","前者经过原点。后者可用特解加齐次通解表示，几何上是平移。"],"supplement":null},{"en":"Linear transformation & Standard matrix","zh":"线性变换 $T(u+v)=T(u)+T(v),\\; T(cu)=cT(u)$；标准矩阵 $A=[T(e_1)\\;\\cdots\\;T(e_n)]$","course":"MTH028","usage":["Find the standard matrix for $T(x,y)=(2x+y,y)$.","求线性变换的标准矩阵。","分别计算 $T(1,0)$ 和 $T(0,1)$，按顺序作为矩阵两列。"],"supplement":null},{"en":"One-to-one (Injective) vs Onto (Surjective)","zh":"单射（$A$ 各列线性无关 $\\Leftrightarrow$ 每列有主元）vs 满射（$A$ 各列张成 $\\mathbb{R}^m \\Leftrightarrow$ 每行有主元）","course":"MTH028","usage":["Is $T(x,y)=x$ injective or surjective from $\\mathbb R^2$ to $\\mathbb R$?","给定线性变换是单射还是满射？","改变 y 不会改变输出，所以不是单射。任意实数都可选作 x，所以是满射。"],"supplement":null},{"en":"Elementary matrix","zh":"初等矩阵 $E$（对单位阵 $I$ 做一次初等行变换所得；左乘 $E$ 等价于对 $A$ 做该行变换，恒可逆）","course":"MTH028","usage":["Which elementary matrix interchanges the two rows of a $2\\times2$ matrix?","哪个初等矩阵可以交换二阶矩阵的两行？","对单位阵做同样的换行，得到 $\\begin{bmatrix}0&1\\\\1&0\\end{bmatrix}$。左乘即可交换行。"],"supplement":null},{"en":"Subspace","zh":"子空间 $H\\subseteq \\mathbb{R}^n$：满足三条件①含零向量 $0\\in H$、②加法封闭、③数乘封闭","course":"MTH028","usage":["Is $W=\\{(x,y):x+y=1\\}$ a subspace of $\\mathbb R^2$?","判断给定集合是否为二维实向量空间的子空间。","检验零向量。$(0,0)$ 不满足，所以无需再检查封闭性。"],"supplement":null},{"en":"Column space $\\operatorname{Col}(A)$ & Null space $\\operatorname{Nul}(A)$","zh":"列空间（$A$ 各列张成空间，基取原矩阵 $A$ 的主元列！）与零空间（$Ax=0$ 解空间，维数 = 自由变量数）","course":"MTH028","usage":["Find the kernel and image of $T(x,y)=(x,0)$.","求线性变换的核与像。","令输出为零得到 y 轴，即核。观察所有可能输出得到 x 轴，即像。"],"supplement":null},{"en":"Basis & Dimension","zh":"基（线性无关且张成该子空间的向量组）与维数 $\\dim(H)$（基中向量的个数）","course":"MTH028","usage":["Find a basis for the span of $(1,0)$, $(0,1)$ and $(1,1)$.","求三个向量张成空间的一组基。","第三个等于前两个之和，可删除。保留的两个线性无关，所得空间维数为 2。"],"supplement":null},{"en":"Rank & Nullity (Rank-Nullity Theorem)","zh":"秩 $\\operatorname{rank}(A)=\\dim\\operatorname{Col}(A)$（主元数）与零化度 $\\operatorname{nullity}(A)=\\dim\\operatorname{Nul}(A)$，恒有 $\\operatorname{rank}(A)+\\operatorname{nullity}(A)=n$","course":"MTH028","usage":["A $5\\times7$ matrix has nullity 3. Find its rank.","给定矩阵尺寸和零化度，求秩。","秩与零化度之和等于列数 7，所以秩为 4。"],"supplement":null},{"en":"Determinant & Cofactor expansion","zh":"行列式与余因子展开（沿任一行或列展开，通常优先选零多的行列）。","course":"MTH028","usage":["Expand the determinant along the row with the most zeros.","沿零元素最多的行展开行列式。","零项可直接略过。保留的每项按位置乘余因子符号 $(-1)^{i+j}$。"],"supplement":null},{"en":"Eigenvalue / Eigenvector / Eigenspace","zh":"特征值 $\\lambda$、特征向量 $v\\neq 0$（$Av=\\lambda v$）与特征空间 $\\operatorname{Nul}(A-\\lambda I)$","course":"MTH028","usage":["Find the eigenspace for $\\lambda=2$.","求特征值 2 的特征空间。","解 $(A-2I)v=0$，用零空间写出一组基。特征空间包括零向量。"],"supplement":null},{"en":"Characteristic polynomial","zh":"特征多项式 $p(\\lambda)=\\det(A-\\lambda I)$；性质：$\\operatorname{tr}(A)=\\sum\\lambda_i$，$\\det(A)=\\prod\\lambda_i$","course":"MTH028","usage":["Find the characteristic polynomial of $A=\\operatorname{diag}(2,2,3)$ using $\\det(\\lambda I-A)$.","按指定约定求对角矩阵的特征多项式。","把对角项相乘得 $(\\lambda-2)^2(\\lambda-3)$。特征值 2 的代数重数为 2。"],"supplement":null},{"en":"Algebraic vs Geometric multiplicity","zh":"代数重数（特征方程根的重数）vs 几何重数（$\\dim\\operatorname{Nul}(A-\\lambda I)$）；恒有 $1\\le \\text{GM}\\le \\text{AM}$","course":"MTH028","usage":["For $A=\\begin{bmatrix}2&1\\\\0&2\\end{bmatrix}$, compare the algebraic and geometric multiplicities of 2.","比较特征值 2 的代数重数与几何重数。","特征多项式有一个二重根，因此代数重数为 2。零空间只有一维，几何重数为 1。"],"supplement":null},{"en":"Diagonalizable & Similar matrices","zh":"可对角化（$A=PDP^{-1} \\Leftrightarrow$ 每个特征值 $\\text{GM}=\\text{AM}$）；相似矩阵 $B=P^{-1}AP$ 具有相同特征多项式、迹、行列式与秩","course":"MTH028","usage":["Does having the same eigenvalues guarantee that two matrices are similar?","具有相同的特征值能保证相似吗？","不能。例如 $I_2$ 只与自身相似，而 $\\begin{bmatrix}1&1\\\\0&1\\end{bmatrix}$ 与它特征值相同却与它不相似。"],"supplement":null},{"en":"Inner product / Norm / Orthogonal / Orthonormal","zh":"内积 $u\\cdot v=u^Tv$、模长 $\\|v\\|=\\sqrt{v\\cdot v}$；正交（两两内积为 $0$）vs 标准正交（正交且模长均为 $1$）","course":"MTH028","usage":["Are $(2,0)$ and $(0,3)$ orthonormal?","这组向量是标准正交的吗？","点积为零，只能确认正交。两条向量的长度都不为 1，归一化后才是标准正交。"],"supplement":null},{"en":"Orthogonal projection & Gram-Schmidt","zh":"正交投影 $\\operatorname{proj}_u(y)=\\frac{y\\cdot u}{u\\cdot u}u$ 与施密特正交化（将线性无关基转为正交/标准正交基）","course":"MTH028","usage":["After projecting $v$ onto the direction of $u$, what is the first subtraction in Gram–Schmidt?","在 Gram–Schmidt 中，把 v 投影到 u 的方向后应做哪一步减法？","构造 $v-\\operatorname{proj}_u(v)$，它与 u 正交。需要标准正交基时再把这个非零向量归一化。"],"supplement":null},{"en":"Orthogonal matrix & Symmetric matrix","zh":"正交矩阵 $Q^TQ=I \\Leftrightarrow Q^{-1}=Q^T$（保长度与夹角）；实对称矩阵 $A=A^T$ 必可正交对角化 $A=QDQ^T$","course":"MTH028","usage":["Explain why a real symmetric matrix can be orthogonally diagonalized.","解释实对称矩阵为何可以正交对角化。","用实对称矩阵的谱定理，取标准正交的特征向量作为 Q 的列。此时 $Q^{-1}=Q^T$。"],"supplement":null}];
-    const MATH_TERM_USAGE = {"m26-1-1":["Write the contrapositive of “If $n^2$ is odd, then $n$ is odd.”","写出该命题的逆否命题。","把结论与前提交换且分别否定，得到若 n 为偶数，则 n² 为偶数。"],"m26-1-2":["Solve $|2x-1|\\le3$.","求解绝对值不等式。","改写为 $-3\\le2x-1\\le3$，取两个边界共同满足的区间。"],"m26-1-3":["Find the equation of the circle centred at $(2,-1)$ with radius 3.","写出圆心 $(2,-1)$、半径 3 的圆的方程。","用点到圆心的距离等于半径，平方后为 $(x-2)^2+(y+1)^2=9$。"],"m26-1-4":["Find the intersections of $y=x^2$ and $y=x+2$.","求抛物线和直线的交点。","令两式相等，得 x 为 −1 或 2。再代入求出 y。"],"m26-1-5":["Find the domain of $\\sqrt{x+2}/(x-1)$.","求该函数的定义域。","根号内非负，且分母不为零。取两条件的交集。"],"m26-1-6":["Find the domain of $(f\\circ g)(x)$ if $f(x)=\\ln x$ and $g(x)=x^2-4$.","已知两函数，求复合函数的定义域。","对数输入必须为正，所以要求 $x^2-4>0$。"],"m26-1-7":["Give the period of $4\\cos(3x)$.","求余弦函数的最小正周期。","3 改变横向尺度，周期为 $2\\pi/3$。4 只改变振幅。"],"m26-1-8":["Evaluate $\\arctan(\\tan(3\\pi/4))$.","求反正切复合式的值。","反正切只取 $(-\\pi/2,\\pi/2)$ 内的角，答案为 $-\\pi/4$。"],"m26-1-9":["Solve $\\ln(x-1)=2$.","解对数方程。","先要求 $x>1$，再指数化得到 $x=1+e^2$。"],"m26-2-1":["Do the left- and right-hand limits of $|x|/x$ agree at zero?","函数在零点的左右极限相等吗？","左极限 −1、右极限 1，因此两侧极限不存在。"],"m26-2-2":["Prove $\\lim_{x\\to1}(5x+2)=7$ using the definition.","用极限的严格定义证明该式。","误差为 $5|x-1|$，给定 ε 后取 δ=ε/5。"],"m26-2-3":["Apply the squeeze theorem to $x^2\\cos(1/x)$ as $x\\to0$.","用夹逼定理求式子在零附近的极限。","用 $-x^2$ 与 $x^2$ 夹住它，两界都趋于零。"],"m26-2-4":["Evaluate $\\lim_{x\\to0}\\tan(4x)/(2x)$.","求该三角极限。","改写为 $2[\\sin(4x)/(4x)]/\\cos(4x)$，得到 2。"],"m26-2-5":["Find the horizontal asymptote of $(2x+1)/(x-3)$.","求有理函数的水平渐近线。","分子分母同除以 x，正负无穷处都趋于 2。"],"m26-2-6":["Use the IVT to show that $x^3+x-1$ has a zero in $(0,1)$.","用介值定理证明给定区间内有零点。","多项式在闭区间连续，两端取值异号。介值定理给出存在性。"],"m26-2-7":["Evaluate $\\lim_{x\\to-\\infty}e^x$.","求指数函数在负无穷处的极限。","令 $t=-x$，化为 $1/e^t$，得到零。"],"m26-3-1":["Find the tangent to $y=x^2$ at $x=2$.","求抛物线在指定点的切线。","接触点为 $(2,4)$，斜率为 4，再写点斜式。"],"m26-3-2":["Find the derivative of $x^2$ at $x=3$ from first principles.","用导数定义求指定点的导数。","展开差商消去 h，再取 h 趋于零，得到 6。"],"m26-3-3":["Differentiate $x^2/(x+1)$.","对该商函数求导。","用商法则，分母平方，分子为 $2x(x+1)-x^2$。"],"m26-3-4":["Differentiate $\\sec x$.","求正割函数的导数。","可从 $1/\\cos x$ 推出 $\\sec x\\tan x$，并保留原定义域限制。"],"m26-3-5":["Differentiate $\\cos(x^3)$.","用链式法则求导。","先对余弦外层求导，再乘内导数 $3x^2$。"],"m26-3-6":["Find the acceleration if $s(t)=t^3$.","已知位移函数，求加速度。","加速度是位移的二阶导，结果是 $6t$。"],"m26-3-7":["Find $dy/dx$ on $x^2+y^2=25$ where $y\\ne0$.","对圆的方程作隐函数求导。","对 x 求导时，y² 给出 $2yy'$，从而 $y'=-x/y$。"],"m26-3-8":["A sphere expands at $dr/dt=2$. Find $dV/dt$ at $r=3$.","给定球半径的变化率，求指定半径时的体积变化率。","先对体积公式随时间求导，再代入半径与变化率，得到 $72\\pi$。"],"m26-3-9":["Use linear approximation to estimate $\\sqrt{4.04}$.","用线性近似估算平方根。","选 x=4，函数值为 2，导数为 1/4，估计值为 2.01。"],"m26-3-10":["Use logarithmic differentiation to find the derivative of $x^x$ for $x>0$.","在正实数范围内，用对数求导法求导。","先写 $\\ln y=x\\ln x$，再解出 $y'=x^x(\\ln x+1)$。"],"m26-3-11":["Differentiate $\\arctan(3x)$.","对反正切复合函数求导。","公式分母为 $1+9x^2$，还需乘内导数 3。"],"m26-4-1":["Find the absolute extrema of $x^2$ on $[-1,2]$.","求闭区间上的绝对最大值与最小值。","比较两个端点和临界点 0，最小值为 0，最大值为 4。"],"m26-4-2":["Determine where $x^3$ is concave up.","判断函数在哪个区间凹向上。","二阶导为 $6x$，所以正半轴凹向上。"],"m26-4-3":["Classify a stationary point with $f''(c)<0$.","判断二阶导为负的驻点类型。","先确认 $f'(c)=0$，再用二阶导判别得局部最大值。"],"m26-4-4":["Maximise the area of a rectangle with perimeter 40.","求周长固定的矩形最大面积。","令边长为 x 与 20−x，在可行域最大化 $x(20-x)$，边长均为 10。"],"m26-4-5":["Find the slant asymptote of $(x^2+1)/(x-1)$.","求该函数的斜渐近线。","做多项式除法得 $x+1+2/(x-1)$，剩余项趋零，渐近线为 $y=x+1$。"],"m26-4-6":["Find a point satisfying the MVT for $x^2$ on $[0,4]$.","找出满足中值定理的点。","割线斜率为 4，令 $2c=4$，且 $c=2$ 位于开区间。"],"m26-4-7":["Use L’Hôpital’s rule to evaluate $\\lim_{x\\to0}(e^x-1)/x$.","用洛必达法则求极限。","检查为 0/0 型，分子分母分别求导，导数之比趋于 1。"],"m26-4-8":["Apply one Newton iteration to $x^3-2=0$ from $x_1=1$.","用牛顿法从给定初值迭代一次。","把函数值 −1 与斜率 3 代入公式，得到下一步 $4/3$。"],"m26-4-10":["Find the general antiderivative of $1/x$ for $x>0$.","在正半轴上求一般原函数。","结果为 $\\ln x+C$。求导可验算。"],"m26-4-11":["Solve $y'=2xy$ with $y(0)=3$.","用分离变量解初值问题。","先检查平衡解，再积分得到 $y=Ce^{x^2}$，代初值得 C=3。"],"m26-4-12":["Find the half-life if $y(t)=y_0e^{-0.2t}$.","求此指数衰减过程的半衰期。","令比例 $y(t)/y_0=1/2$，解得 $t=\\ln 2/0.2$。"],"m26-5-1":["Evaluate $\\sum_{i=1}^{10}(2i-1)$.","用求和记号计算前十项奇数之和。","拆成 $2\\sum i-10$，套入等差求和公式得到 100。"],"m26-5-2":["Explain why the definite integral of an odd function over $[-1,1]$ can be zero.","解释奇函数在对称区间的定积分为何为零。","定积分累计带符号的面积。左右两侧的贡献相消，几何面积可以不为零。"],"m26-5-3":["Find $\\frac{d}{dx}\\int_x^{2x}e^{-t^2}\\,dt$.","求上下限同时变化的积分的导数。","分别计算上限项与下限项并相减，得 $2e^{-4x^2}-e^{-x^2}$。"],"m26-5-4":["Evaluate $\\int_0^1 2xe^{x^2}\\,dx$ by substitution.","用换元法计算定积分。","令 $u=x^2$，把微分和上下限一起替换，然后积分得到 $e-1$。"],"m26-5-5":["Find the average value of $x^2$ on $[-1,1]$.","求函数在该区间上的平均值。","偶函数可把积分化成两倍半区间积分。再除以区间长度 2，得到 1/3。"],"m26-6-1":["Find the area between $y=x$ and $y=x^2$ on $[0,1]$.","求两条曲线在该区间围成的面积。","上方为 x，下方为 x²，因此积分 $x-x^2$，得到 1/6。"],"m26-6-2":["Rotate $y=\\sqrt{x}$ and the region below it on $[0,4]$ about the x-axis.","将根号曲线下方区域绕 x 轴旋转，求体积。","半径为 $\\sqrt x$，截面积为 $\\pi x$。沿 x 积分得到 $8\\pi$。"],"m26-6-3":["Use shells for the region below $y=x$ over $[0,1]$ rotated about the y-axis.","将直线下方区域绕 y 轴旋转，用圆柱壳法求体积。","壳半径和高度均为 x。积分 $2\\pi x^2$ 得 $2\\pi/3$。"],"m26-6-4":["Find the work required to stretch a spring by distance $d$ with $F(x)=kx$.","求把满足胡克定律的弹簧拉长指定距离所需的功。","力随位置变化，对力积分得到 $kd^2/2$。"],"m26-7-1":["Find $\\int dx/(x^2+9)$.","求该有理函数的不定积分。","识别反正切原函数，a=3，答案为 $\\arctan(x/3)/3+C$。"],"m26-7-2":["Evaluate $\\int_1^e\\ln x\\,dx$ by parts.","用分部积分计算给定积分。","取 $u=\\ln x$、$dv=dx$，得到 $[x\\ln x-x]_1^e=1$。"],"m26-7-3":["Choose a trigonometric substitution for $\\sqrt{a^2+x^2}$ with $a>0$.","给该根式选择三角代换。","令 $x=a\\tan\\theta$，在主值范围内可将根式化成 $a\\sec\\theta$。"],"m26-8-1":["Test convergence of $\\int_0^1 x^{-1/2}\\,dx$.","判断积分在零点是否收敛。","下限先写成正数 ε，再令 ε 趋零。极限有限且等于 2。"],"m26-9-1":["Write the first three nonzero Maclaurin terms for $e^x$.","写出指数函数的前三个非零麦克劳林项。","在零点用 $f^{(n)}(0)/n!$ 取系数，得到 $1+x+x^2/2$。"],"m26-10-12":["Find the area inside the polar curve $r=2$.","求极坐标曲线围成的面积。","从 0 到 $2\\pi$ 积分 $r^2/2$，角度只转一圈，得到 $4\\pi$。"],"m28-1-1":["Write an augmented matrix for $x+2y=3$, $2x+y=4$.","把线性方程组写成增广矩阵。","变量顺序始终为 x、y。右边常数抄到最后一列，两行分别为 1,2,3 和 2,1,4。"],"m28-1-2":["Decide whether a system is consistent if its echelon form contains $[0\\;0\\mid1]$.","若阶梯形出现给定行，判断方程组是否相容。","该行表示 0=1，发生矛盾，所以无解。"],"m28-1-3":["Is $(3,6)$ in the span of $(1,2)$?","判断一个向量是否在另一个向量的张成空间中。","检查能否写成所给向量的倍数。这里倍数为 3。"],"m28-1-4":["Write $Ax$ as a linear combination of the columns of $A$.","把矩阵乘积写为 A 的列向量线性组合。","x 的第 i 个分量是 A 第 i 列的系数。用来判断 $Ax=b$ 是否可解。"],"m28-1-5":["Give the solution set of $x_1+2x_2=4$ in parametric form.","将方程的解集写成参数形式。","取 $x_2=t$，则 $x_1=4-2t$。向量形式为 $(4,0)+t(-2,1)$。"],"m28-1-7":["Test whether $(1,0)$ and $(0,1)$ are linearly independent.","检验两个向量是否线性无关。","把它们作为列做齐次方程，两个系数都只能为零。"],"m28-1-8":["Is $T(x,y)=(x+1,y)$ linear?","判断给定变换是否线性。","线性变换必把零向量送到零向量。此映射不满足，因此非线性。"],"m28-1-9":["Find the standard matrix for $T(x,y)=(2x+y,y)$.","求线性变换的标准矩阵。","分别计算 $T(1,0)$ 和 $T(0,1)$，按顺序作为矩阵两列。"],"m28-2-1":["Simplify $(AB)^T$.","化简矩阵乘积的转置。","翻转矩阵次序得到 $B^TA^T$。当 A、B 为长方阵时也能用尺寸核对。"],"m28-2-2":["Use row reduction to find $A^{-1}$.","用行化简求矩阵的逆。","对 $[A\\mid I]$ 同时做行变换。左边变成 I 时，右边便是逆矩阵。"],"m28-2-3":["If an $n\\times n$ matrix has rank $n$, is it invertible?","一个 n 阶方阵若满秩，是否可逆？","满秩表示每列都有主元，即可用可逆矩阵定理判定。"],"m28-2-4":["Compute the top-left block of $AB$ for compatible 2-by-2 block partitions.","对相容的两行两列分块，求矩阵乘积的左上分块。","对分块也按行乘列，得 $A_{11}B_{11}+A_{12}B_{21}$，保持乘法顺序。"],"m28-2-8":["Find a basis for the column space from the pivot columns.","利用主元列求列空间的一组基。","化简定位主元列，再回原矩阵取对应的列。行变换可能改变列空间。"],"m28-2-9":["A $5\\times7$ matrix has nullity 3. Find its rank.","给定矩阵尺寸和零化度，求秩。","秩与零化度之和等于列数 7，所以秩为 4。"],"m28-3-1":["Expand the determinant along the row with the most zeros.","沿零元素最多的行展开行列式。","零项可直接略过。保留的每项按位置乘余因子符号 $(-1)^{i+j}$。"],"m28-3-2":["If $A$ is $4\\times4$ and $\\det A=3$, find $\\det(2A)$.","已知四阶矩阵的行列式，求整个矩阵倍乘后的行列式。","每一行都乘以 2，所以答案为 $2^4\\cdot 3=48$。"],"m28-3-3":["Use Cramer’s rule to find $x_1$ in $Ax=b$, given $\\det A\\ne0$.","用克拉默法则求第一个未知数。","仅将第 1 列换成 b，所得行列式除以原行列式。"],"m28-4-all":["Write the coordinate vector of $1+2x$ in the ordered basis $(1,x)$.","写出多项式在给定有序基下的坐标。","依给定顺序取系数，坐标是 $(1,2)$。交换基向量顺序会交换这两个坐标。"],"m28-5-1":["Find the eigenspace for $\\lambda=2$.","求特征值 2 的特征空间。","解 $(A-2I)v=0$，用零空间写出一组基。特征空间包括零向量。"],"m28-5-2":["Find the characteristic polynomial of $A=\\operatorname{diag}(2,2,3)$ using $\\det(\\lambda I-A)$.","按指定约定求对角矩阵的特征多项式。","把对角项相乘得 $(\\lambda-2)^2(\\lambda-3)$。特征值 2 的代数重数为 2。"],"m28-5-3":["Diagonalize $A$, then use the diagonal form to compute $A^4$.","将矩阵对角化，再利用对角形式求四次幂。","用独立特征向量组成 P，按相同列序排列 D。然后用 $PD^4P^{-1}$。"],"m28-6-all":["Project $(2,3)$ onto the line spanned by $(1,0)$.","把向量投影到水平直线上。","用点积公式求得 $(2,0)$，误差 $(0,3)$ 与投影方向正交。"],"m28-7-all":["Which diagonalization can be used for a real symmetric matrix?","实对称矩阵可以用哪种对角化？","可选一组标准正交的特征向量，得到 $A=QDQ^T$。此时逆矩阵等于转置。"]};
+    const MATH_TERM_USAGE = {"m26-1-1":["Write the contrapositive of “If $n^2$ is odd, then $n$ is odd.”","写出该命题的逆否命题。","把结论与前提交换且分别否定，得到若 n 为偶数，则 n² 为偶数。"],"m26-1-2":["Solve $|2x-1|\\le3$.","求解绝对值不等式。","改写为 $-3\\le2x-1\\le3$，取两个边界共同满足的区间。"],"m26-1-3":["Find the equation of the circle centred at $(2,-1)$ with radius 3.","写出圆心 $(2,-1)$、半径 3 的圆的方程。","用点到圆心的距离等于半径，平方后为 $(x-2)^2+(y+1)^2=9$。"],"m26-1-4":["Find the intersections of $y=x^2$ and $y=x+2$.","求抛物线和直线的交点。","令两式相等，得 x 为 −1 或 2。再代入求出 y。"],"m26-1-5":["Find the domain of $\\sqrt{x+2}/(x-1)$.","求该函数的定义域。","根号内非负，且分母不为零。取两条件的交集。"],"m26-1-6":["Find the domain of $(f\\circ g)(x)$ if $f(x)=\\ln x$ and $g(x)=x^2-4$.","已知两函数，求复合函数的定义域。","对数输入必须为正，所以要求 $x^2-4>0$。"],"m26-1-7":["Give the period of $4\\cos(3x)$.","求余弦函数的最小正周期。","3 改变横向尺度，周期为 $2\\pi/3$。4 只改变振幅。"],"m26-1-8":["Evaluate $\\arctan(\\tan(3\\pi/4))$.","求反正切复合式的值。","反正切只取 $(-\\pi/2,\\pi/2)$ 内的角，答案为 $-\\pi/4$。"],"m26-1-9":["Solve $\\ln(x-1)=2$.","解对数方程。","先要求 $x>1$，再指数化得到 $x=1+e^2$。"],"m26-2-1":["Do the left- and right-hand limits of $|x|/x$ agree at zero?","函数在零点的左右极限相等吗？","左极限 −1、右极限 1，因此两侧极限不存在。"],"m26-2-2":["Prove $\\lim_{x\\to1}(5x+2)=7$ using the definition.|用极限的严格定义证明该式。|误差为 $5","x-1","$，给定 ε 后取 δ=ε/5。"],"m26-2-3":["Apply the squeeze theorem to $x^2\\cos(1/x)$ as $x\\to0$.","用夹逼定理求式子在零附近的极限。","用 $-x^2$ 与 $x^2$ 夹住它，两界都趋于零。"],"m26-2-4":["Evaluate $\\lim_{x\\to0}\\tan(4x)/(2x)$.","求该三角极限。","改写为 $2[\\sin(4x)/(4x)]/\\cos(4x)$，得到 2。"],"m26-2-5":["Find the horizontal asymptote of $(2x+1)/(x-3)$.","求有理函数的水平渐近线。","分子分母同除以 x，正负无穷处都趋于 2。"],"m26-2-6":["Use the IVT to show that $x^3+x-1$ has a zero in $(0,1)$.","用介值定理证明给定区间内有零点。","多项式在闭区间连续，两端取值异号。介值定理给出存在性。"],"m26-2-7":["Evaluate $\\lim_{x\\to-\\infty}e^x$.","求指数函数在负无穷处的极限。","令 $t=-x$，化为 $1/e^t$，得到零。"],"m26-3-1":["Find the tangent to $y=x^2$ at $x=2$.","求抛物线在指定点的切线。","接触点为 $(2,4)$，斜率为 4，再写点斜式。"],"m26-3-2":["Find the derivative of $x^2$ at $x=3$ from first principles.","用导数定义求指定点的导数。","展开差商消去 h，再取 h 趋于零，得到 6。"],"m26-3-3":["Differentiate $x^2/(x+1)$.","对该商函数求导。","用商法则，分母平方，分子为 $2x(x+1)-x^2$。"],"m26-3-4":["Differentiate $\\sec x$.","求正割函数的导数。","可从 $1/\\cos x$ 推出 $\\sec x\\tan x$，并保留原定义域限制。"],"m26-3-5":["Differentiate $\\cos(x^3)$.","用链式法则求导。","先对余弦外层求导，再乘内导数 $3x^2$。"],"m26-3-6":["Find the acceleration if $s(t)=t^3$.","已知位移函数，求加速度。","加速度是位移的二阶导，结果是 $6t$。"],"m26-3-7":["Find $dy/dx$ on $x^2+y^2=25$ where $y\\ne0$.","对圆的方程作隐函数求导。","对 x 求导时，y² 给出 $2yy'$，从而 $y'=-x/y$。"],"m26-3-8":["A sphere expands at $dr/dt=2$. Find $dV/dt$ at $r=3$.","给定球半径的变化率，求指定半径时的体积变化率。","先对体积公式随时间求导，再代入半径与变化率，得到 $72\\pi$。"],"m26-3-9":["Use linear approximation to estimate $\\sqrt{4.04}$.","用线性近似估算平方根。","选 x=4，函数值为 2，导数为 1/4，估计值为 2.01。"],"m26-3-10":["Use logarithmic differentiation to find the derivative of $x^x$ for $x>0$.","在正实数范围内，用对数求导法求导。","先写 $\\ln y=x\\ln x$，再解出 $y'=x^x(\\ln x+1)$。"],"m26-3-11":["Differentiate $\\arctan(3x)$.","对反正切复合函数求导。","公式分母为 $1+9x^2$，还需乘内导数 3。"],"m26-4-1":["Find the absolute extrema of $x^2$ on $[-1,2]$.","求闭区间上的绝对最大值与最小值。","比较两个端点和临界点 0，最小值为 0，最大值为 4。"],"m26-4-2":["Determine where $x^3$ is concave up.","判断函数在哪个区间凹向上。","二阶导为 $6x$，所以正半轴凹向上。"],"m26-4-3":["Classify a stationary point with $f''(c)<0$.","判断二阶导为负的驻点类型。","先确认 $f'(c)=0$，再用二阶导判别得局部最大值。"],"m26-4-4":["Maximise the area of a rectangle with perimeter 40.","求周长固定的矩形最大面积。","令边长为 x 与 20−x，在可行域最大化 $x(20-x)$，边长均为 10。"],"m26-4-5":["Find the slant asymptote of $(x^2+1)/(x-1)$.","求该函数的斜渐近线。","做多项式除法得 $x+1+2/(x-1)$，剩余项趋零，渐近线为 $y=x+1$。"],"m26-4-6":["Find a point satisfying the MVT for $x^2$ on $[0,4]$.","找出满足中值定理的点。","割线斜率为 4，令 $2c=4$，且 $c=2$ 位于开区间。"],"m26-4-7":["Use L’Hôpital’s rule to evaluate $\\lim_{x\\to0}(e^x-1)/x$.","用洛必达法则求极限。","检查为 0/0 型，分子分母分别求导，导数之比趋于 1。"],"m26-4-8":["Apply one Newton iteration to $x^3-2=0$ from $x_1=1$.","用牛顿法从给定初值迭代一次。","把函数值 −1 与斜率 3 代入公式，得到下一步 $4/3$。"],"m26-4-10":["Find the general antiderivative of $1/x$ for $x>0$.","在正半轴上求一般原函数。","结果为 $\\ln x+C$。求导可验算。"],"m26-4-11":["Solve $y'=2xy$ with $y(0)=3$.","用分离变量解初值问题。","先检查平衡解，再积分得到 $y=Ce^{x^2}$，代初值得 C=3。"],"m26-4-12":["Find the half-life if $y(t)=y_0e^{-0.2t}$.","求此指数衰减过程的半衰期。","令比例 $y(t)/y_0=1/2$，解得 $t=\\ln 2/0.2$。"],"m26-5-1":["Evaluate $\\sum_{i=1}^{10}(2i-1)$.","用求和记号计算前十项奇数之和。","拆成 $2\\sum i-10$，套入等差求和公式得到 100。"],"m26-5-2":["Explain why the definite integral of an odd function over $[-1,1]$ can be zero.","解释奇函数在对称区间的定积分为何为零。","定积分累计带符号的面积。左右两侧的贡献相消，几何面积可以不为零。"],"m26-5-3":["Find $\\frac{d}{dx}\\int_x^{2x}e^{-t^2}\\,dt$.","求上下限同时变化的积分的导数。","分别计算上限项与下限项并相减，得 $2e^{-4x^2}-e^{-x^2}$。"],"m26-5-4":["Evaluate $\\int_0^1 2xe^{x^2}\\,dx$ by substitution.","用换元法计算定积分。","令 $u=x^2$，把微分和上下限一起替换，然后积分得到 $e-1$。"],"m26-5-5":["Find the average value of $x^2$ on $[-1,1]$.","求函数在该区间上的平均值。","偶函数可把积分化成两倍半区间积分。再除以区间长度 2，得到 1/3。"],"m26-6-1":["Find the area between $y=x$ and $y=x^2$ on $[0,1]$.","求两条曲线在该区间围成的面积。","上方为 x，下方为 x²，因此积分 $x-x^2$，得到 1/6。"],"m26-6-2":["Rotate $y=\\sqrt{x}$ and the region below it on $[0,4]$ about the x-axis.","将根号曲线下方区域绕 x 轴旋转，求体积。","半径为 $\\sqrt x$，截面积为 $\\pi x$。沿 x 积分得到 $8\\pi$。"],"m26-6-3":["Use shells for the region below $y=x$ over $[0,1]$ rotated about the y-axis.","将直线下方区域绕 y 轴旋转，用圆柱壳法求体积。","壳半径和高度均为 x。积分 $2\\pi x^2$ 得 $2\\pi/3$。"],"m26-6-4":["Find the work required to stretch a spring by distance $d$ with $F(x)=kx$.","求把满足胡克定律的弹簧拉长指定距离所需的功。","力随位置变化，对力积分得到 $kd^2/2$。"],"m26-7-1":["Find $\\int dx/(x^2+9)$.","求该有理函数的不定积分。","识别反正切原函数，a=3，答案为 $\\arctan(x/3)/3+C$。"],"m26-7-2":["Evaluate $\\int_1^e\\ln x\\,dx$ by parts.","用分部积分计算给定积分。","取 $u=\\ln x$、$dv=dx$，得到 $[x\\ln x-x]_1^e=1$。"],"m26-7-3":["Choose a trigonometric substitution for $\\sqrt{a^2+x^2}$ with $a>0$.","给该根式选择三角代换。","令 $x=a\\tan\\theta$，在主值范围内可将根式化成 $a\\sec\\theta$。"],"m26-8-1":["Test convergence of $\\int_0^1 x^{-1/2}\\,dx$.","判断积分在零点是否收敛。","下限先写成正数 ε，再令 ε 趋零。极限有限且等于 2。"],"m26-9-1":["Write the first three nonzero Maclaurin terms for $e^x$.","写出指数函数的前三个非零麦克劳林项。","在零点用 $f^{(n)}(0)/n!$ 取系数，得到 $1+x+x^2/2$。"],"m26-10-12":["Find the area inside the polar curve $r=2$.","求极坐标曲线围成的面积。","从 0 到 $2\\pi$ 积分 $r^2/2$，角度只转一圈，得到 $4\\pi$。"],"m28-1-1":["Write an augmented matrix for $x+2y=3$, $2x+y=4$.","把线性方程组写成增广矩阵。","变量顺序始终为 x、y。右边常数抄到最后一列，两行分别为 1,2,3 和 2,1,4。"],"m28-1-2":["Decide whether a system is consistent if its echelon form contains $[0\\;0\\mid1]$.","若阶梯形出现给定行，判断方程组是否相容。","该行表示 0=1，发生矛盾，所以无解。"],"m28-1-3":["Is $(3,6)$ in the span of $(1,2)$?","判断一个向量是否在另一个向量的张成空间中。","检查能否写成所给向量的倍数。这里倍数为 3。"],"m28-1-4":["Write $Ax$ as a linear combination of the columns of $A$.","把矩阵乘积写为 A 的列向量线性组合。","x 的第 i 个分量是 A 第 i 列的系数。用来判断 $Ax=b$ 是否可解。"],"m28-1-5":["Give the solution set of $x_1+2x_2=4$ in parametric form.","将方程的解集写成参数形式。","取 $x_2=t$，则 $x_1=4-2t$。向量形式为 $(4,0)+t(-2,1)$。"],"m28-1-7":["Test whether $(1,0)$ and $(0,1)$ are linearly independent.","检验两个向量是否线性无关。","把它们作为列做齐次方程，两个系数都只能为零。"],"m28-1-8":["Is $T(x,y)=(x+1,y)$ linear?","判断给定变换是否线性。","线性变换必把零向量送到零向量。此映射不满足，因此非线性。"],"m28-1-9":["Find the standard matrix for $T(x,y)=(2x+y,y)$.","求线性变换的标准矩阵。","分别计算 $T(1,0)$ 和 $T(0,1)$，按顺序作为矩阵两列。"],"m28-2-1":["Simplify $(AB)^T$.","化简矩阵乘积的转置。","翻转矩阵次序得到 $B^TA^T$。当 A、B 为长方阵时也能用尺寸核对。"],"m28-2-2":["Use row reduction to find $A^{-1}$.","用行化简求矩阵的逆。","对 $[A\\mid I]$ 同时做行变换。左边变成 I 时，右边便是逆矩阵。"],"m28-2-3":["If an $n\\times n$ matrix has rank $n$, is it invertible?","一个 n 阶方阵若满秩，是否可逆？","满秩表示每列都有主元，即可用可逆矩阵定理判定。"],"m28-2-4":["Compute the top-left block of $AB$ for compatible 2-by-2 block partitions.","对相容的两行两列分块，求矩阵乘积的左上分块。","对分块也按行乘列，得 $A_{11}B_{11}+A_{12}B_{21}$，保持乘法顺序。"],"m28-2-8":["Find a basis for the column space from the pivot columns.","利用主元列求列空间的一组基。","化简定位主元列，再回原矩阵取对应的列。行变换可能改变列空间。"],"m28-2-9":["A $5\\times7$ matrix has nullity 3. Find its rank.","给定矩阵尺寸和零化度，求秩。","秩与零化度之和等于列数 7，所以秩为 4。"],"m28-3-1":["Expand the determinant along the row with the most zeros.","沿零元素最多的行展开行列式。","零项可直接略过。保留的每项按位置乘余因子符号 $(-1)^{i+j}$。"],"m28-3-2":["If $A$ is $4\\times4$ and $\\det A=3$, find $\\det(2A)$.","已知四阶矩阵的行列式，求整个矩阵倍乘后的行列式。","每一行都乘以 2，所以答案为 $2^4\\cdot 3=48$。"],"m28-3-3":["Use Cramer’s rule to find $x_1$ in $Ax=b$, given $\\det A\\ne0$.","用克拉默法则求第一个未知数。","仅将第 1 列换成 b，所得行列式除以原行列式。"],"m28-4-all":["Write the coordinate vector of $1+2x$ in the ordered basis $(1,x)$.","写出多项式在给定有序基下的坐标。","依给定顺序取系数，坐标是 $(1,2)$。交换基向量顺序会交换这两个坐标。"],"m28-5-1":["Find the eigenspace for $\\lambda=2$.","求特征值 2 的特征空间。","解 $(A-2I)v=0$，用零空间写出一组基。特征空间包括零向量。"],"m28-5-2":["Find the characteristic polynomial of $A=\\operatorname{diag}(2,2,3)$ using $\\det(\\lambda I-A)$.","按指定约定求对角矩阵的特征多项式。","把对角项相乘得 $(\\lambda-2)^2(\\lambda-3)$。特征值 2 的代数重数为 2。"],"m28-5-3":["Diagonalize $A$, then use the diagonal form to compute $A^4$.","将矩阵对角化，再利用对角形式求四次幂。","用独立特征向量组成 P，按相同列序排列 D。然后用 $PD^4P^{-1}$。"],"m28-6-all":["Project $(2,3)$ onto the line spanned by $(1,0)$.","把向量投影到水平直线上。","用点积公式求得 $(2,0)$，误差 $(0,3)$ 与投影方向正交。"],"m28-7-all":["Which diagonalization can be used for a real symmetric matrix?","实对称矩阵可以用哪种对角化？","可选一组标准正交的特征向量，得到 $A=QDQ^T$。此时逆矩阵等于转置。"]};
     const REFERENCE_OVERVIEWS = {"m26":"<p class=\"text-slate-600 dark:text-slate-300\">按考点整理的速读笔记。教材小节、例题和课堂资料可在下方查阅。考试范围以当期课程通知为准。</p>\n          <div class=\"grid grid-cols-1 md:grid-cols-2 gap-3\">\n            <div class=\"p-4 rounded-2xl bg-slate-50 dark:bg-white/5 border border-slate-200/80 dark:border-white/10 space-y-1.5\">\n              <div class=\"font-extrabold text-blue-600 dark:text-amber-400\">1. 极限法则、夹逼定理与重要极限（§2.1–2.4、§2.7）</div>\n              <div>• 存在充要条件：$\\lim_{x\\to a} f(x)=L \\iff \\lim_{x\\to a^-} f(x)=\\lim_{x\\to a^+} f(x)=L$</div>\n              <div>• 重要极限：$\\lim_{x\\to 0}\\frac{\\sin x}{x}=1$，$\\lim_{x\\to 0}\\frac{1-\\cos x}{x}=0$，$\\lim_{x\\to\\infty}\\left(1+\\frac{1}{x}\\right)^x=e$</div>\n              <div>• 夹逼定理（Squeeze）：若 $g(x)\\le f(x)\\le h(x)$ 且 $\\lim g=\\lim h=L$，则 $\\lim f=L$</div>\n            </div>\n            <div class=\"p-4 rounded-2xl bg-slate-50 dark:bg-white/5 border border-slate-200/80 dark:border-white/10 space-y-1.5\">\n              <div class=\"font-extrabold text-blue-600 dark:text-amber-400\">2. 连续性、间断点与介值定理 IVT（§2.6）</div>\n              <div>• 连续三条件：$f(a)$ 有定义、$\\lim_{x\\to a}f(x)$ 存在、且 $\\lim_{x\\to a}f(x)=f(a)$</div>\n              <div>• 间断点：可去（极限有限，函数值未定义或与极限不同）、跳跃（左右极限不等）、无穷（至少一个单侧极限为 $\\pm\\infty$）</div>\n              <div>• <strong>IVT</strong>：$f$ 在 $[a,b]$ 连续，$f(a)\\cdot f(b)<0 \\implies \\exists c\\in(a,b)$ 使 $f(c)=0$</div>\n            </div>\n            <div class=\"p-4 rounded-2xl bg-slate-50 dark:bg-white/5 border border-slate-200/80 dark:border-white/10 space-y-1.5\">\n              <div class=\"font-extrabold text-blue-600 dark:text-amber-400\">3. 导数定义与常用求导公式（§3.2–3.4、§3.10–3.11）</div>\n              <div>• 定义：$f'(x)=\\lim_{h\\to 0}\\frac{f(x+h)-f(x)}{h}$；$(fg)'=f'g+fg'$，$\\left(\\frac{f}{g}\\right)'=\\frac{f'g-fg'}{g^2}$</div>\n              <div>• 指数对数：$(a^x)'=a^x\\ln a$，$(\\ln|x|)'=\\frac{1}{x}$，$(\\log_a x)'=\\frac{1}{x\\ln a}$</div>\n              <div>• 三角反三角：$(\\tan x)'=\\sec^2 x$，$(\\sec x)'=\\sec x\\tan x$，$(\\arcsin x)'=\\frac{1}{\\sqrt{1-x^2}}$，$(\\arctan x)'=\\frac{1}{1+x^2}$</div>\n            </div>\n            <div class=\"p-4 rounded-2xl bg-slate-50 dark:bg-white/5 border border-slate-200/80 dark:border-white/10 space-y-1.5\">\n              <div class=\"font-extrabold text-blue-600 dark:text-amber-400\">4. 链式、隐函数、对数与反函数求导（§3.5、§3.7、§3.10–3.11）</div>\n              <div>• 链式法则：$\\frac{dy}{dx}=\\frac{dy}{du}\\cdot\\frac{du}{dx}$；反函数：$(f^{-1})'(y_0)=\\frac{1}{f'(x_0)}$</div>\n              <div>• 隐函数求导：对含 $y$ 项求导后必乘 $\\frac{dy}{dx}$，移项合并解出 $\\frac{dy}{dx}$</div>\n              <div>• 对数求导：幂指函数 $y=u(x)^{v(x)}$ 先写 $\\ln y = v(x)\\ln u(x)$ 再两边求导</div>\n            </div>\n            <div class=\"p-4 rounded-2xl bg-slate-50 dark:bg-white/5 border border-slate-200/80 dark:border-white/10 space-y-1.5\">\n              <div class=\"font-extrabold text-blue-600 dark:text-amber-400\">5. 相关变化率、线性近似与微分（§3.8–3.9）</div>\n              <div>• 相关变化率：列几何方程（勾股/相似/体积）$\\to$ 对 $t$ 求导 $\\to$ 代入瞬时值（切忌先代数值再求导！）</div>\n              <div>• 线性近似：$f(x)\\approx L(x)=f(a)+f'(a)(x-a)$；微分 $dy=f'(x)\\,dx$</div>\n              <div>• 误差估计：相对误差 $\\approx \\frac{dy}{y}$，百分误差 $\\approx \\frac{dy}{y}\\times 100\\%$</div>\n            </div>\n            <div class=\"p-4 rounded-2xl bg-slate-50 dark:bg-white/5 border border-slate-200/80 dark:border-white/10 space-y-1.5\">\n              <div class=\"font-extrabold text-blue-600 dark:text-amber-400\">6. 极值、中值定理与凹凸性（§4.1–4.3、§4.6）</div>\n              <div>• <strong>MVT</strong>：$[a,b]$ 连续、$(a,b)$ 可导 $\\implies \\exists c\\in(a,b)$ 使 $f'(c)=\\frac{f(b)-f(a)}{b-a}$</div>\n              <div>• 单调与极值：$f'>0$ 递增；临界点 $f'(c)=0$ 或不存在；若 $f'(c)=0$，二阶导为正则是局部极小，为负则是局部极大</div>\n              <div>• 凹凸与拐点：$f''>0$ 上凹（Concave Up），$f''<0$ 下凹；拐点要求函数图像在该点两侧<strong>改变凹凸性</strong>，二阶导数在该点可以不存在</div>\n            </div>\n            <div class=\"p-4 rounded-2xl bg-slate-50 dark:bg-white/5 border border-slate-200/80 dark:border-white/10 space-y-1.5\">\n              <div class=\"font-extrabold text-blue-600 dark:text-amber-400\">7. 洛必达法则与函数绘图（§4.5、§4.7）</div>\n              <div>• 洛必达（L'Hôpital）：仅限 $\\frac{0}{0}$ 或 $\\frac{\\infty}{\\infty}$ 型，每次使用前必须先核验未定式！</div>\n              <div>• 化归技巧：$0\\cdot\\infty$ 改写为 $\\frac{f}{1/g}$；$0^0, 1^\\infty, \\infty^0$ 令 $y=f^g$ 取 $\\ln y = g\\ln f$</div>\n              <div>• 渐近线：水平看 $\\lim_{x\\to\\pm\\infty}f(x)$；竖直渐近线看单侧的无穷极限；有理函数约分后分子次数比分母高 1 时可用除法找斜渐近线 $y=mx+b$</div>\n            </div>\n            <div class=\"p-4 rounded-2xl bg-slate-50 dark:bg-white/5 border border-slate-200/80 dark:border-white/10 space-y-1.5\">\n              <div class=\"font-extrabold text-blue-600 dark:text-amber-400\">8. 原函数与微积分基本定理（§4.10、§5.1–5.5）</div>\n              <div>• 常用积分：$\\int \\frac{dx}{x}=\\ln|x|+C$，$\\int \\frac{dx}{a^2+x^2}=\\frac{1}{a}\\arctan\\frac{x}{a}+C$，$\\int \\frac{dx}{\\sqrt{a^2-x^2}}=\\arcsin\\frac{x}{a}+C$</div>\n              <div>• <strong>FTC I</strong>：$\\frac{d}{dx}\\int_{a}^{g(x)} f(t)\\,dt = f(g(x))\\cdot g'(x)$</div>\n              <div>• <strong>FTC II</strong>：$\\int_a^b f(x)\\,dx = F(b)-F(a)$；区间平均值 $f_{\\text{avg}}=\\frac{1}{b-a}\\int_a^b f(x)\\,dx$</div>\n            </div>\n            <div class=\"p-4 rounded-2xl bg-slate-50 dark:bg-white/5 border border-slate-200/80 dark:border-white/10 space-y-1.5\">\n              <div class=\"font-extrabold text-blue-600 dark:text-amber-400\">9. 换元、分部和教材拓展（§5.4、§7.1–7.6）</div>\n              <div>• 分部积分 $\\int u\\,dv = uv - \\int v\\,du$；<strong>LIATE</strong> 选 $u$：Log $\\to$ Inverse trig $\\to$ Algebraic $\\to$ Trig $\\to$ Exp</div>\n              <div>• 拓展 · 三角代换：$\\sqrt{a^2-x^2}$ 令 $x=a\\sin\\theta$；$\\sqrt{a^2+x^2}$ 令 $x=a\\tan\\theta$；$\\sqrt{x^2-a^2}$ 令 $x=a\\sec\\theta$</div>\n              <div>• 拓展 · 部分分式：分子次数 $\\ge$ 分母次数先做多项式长除法，再部分分式分解</div>\n            </div>\n            <div class=\"p-4 rounded-2xl bg-slate-50 dark:bg-white/5 border border-slate-200/80 dark:border-white/10 space-y-1.5\">\n              <div class=\"font-extrabold text-blue-600 dark:text-amber-400\">10. 教材拓展 · 几何应用与反常积分（Ch6、Ch8）</div>\n              <div>• 面积 $A=\\int_a^b |f(x)-g(x)|\\,dx$；旋转体：垫圈法 $V=\\pi\\int_a^b (R^2-r^2)\\,dx$，绕 y 轴、横坐标非负时的柱壳法 $V=2\\pi\\int_a^b x f(x)\\,dx$</div>\n              <div>• 弧长公式：$L=\\int_a^b \\sqrt{1+[f'(x)]^2}\\,dx$</div>\n              <div>• 反常 $p$-积分：$\\int_1^\\infty \\frac{1}{x^p}\\,dx$ 收敛 $\\iff p>1$；$\\int_0^1 \\frac{1}{x^p}\\,dx$ 收敛 $\\iff p<1$</div>\n            </div>\n          </div>","m28":"<p class=\"text-slate-600 dark:text-slate-300\">按考点整理的速读笔记。教材小节、例题和课堂资料可在下方查阅。考试范围以当期课程通知为准。</p>\n          <div class=\"grid grid-cols-1 md:grid-cols-2 gap-3\">\n            <div class=\"p-4 rounded-2xl bg-slate-50 dark:bg-white/5 border border-slate-200/80 dark:border-white/10 space-y-1.5\">\n              <div class=\"font-extrabold text-violet-600 dark:text-amber-400\">1. 线性方程组与行阶梯形（§1.1–1.2）</div>\n              <div>• 相容性：增广矩阵 $[A\\mid b]$ 化为 REF 后，<strong>常数列没有主元</strong> $\\iff$ 有解</div>\n              <div>• 唯一解 $\\iff$ 相容且无自由变量；无穷多解 $\\iff$ 相容且至少有一个自由变量</div>\n              <div>• RREF 具有唯一性；自由变量用参数向量形式（Parametric Vector Form）写出</div>\n            </div>\n            <div class=\"p-4 rounded-2xl bg-slate-50 dark:bg-white/5 border border-slate-200/80 dark:border-white/10 space-y-1.5\">\n              <div class=\"font-extrabold text-violet-600 dark:text-amber-400\">2. 向量方程、Span 与解集结构（§1.3–1.5）</div>\n              <div>• $Ax=b$ 有解 $\\iff b\\in\\operatorname{Span}\\{a_1,\\dots,a_n\\}$</div>\n              <div>• 对任意 $b\\in\\mathbb{R}^m$ 均有解 $\\iff A$ 的每行都有主元 $\\iff$ 列张成 $\\mathbb{R}^m$</div>\n              <div>• 非齐次通解结构：$x = x_p + x_h$（任一特解 + 齐次通解）</div>\n            </div>\n            <div class=\"p-4 rounded-2xl bg-slate-50 dark:bg-white/5 border border-slate-200/80 dark:border-white/10 space-y-1.5\">\n              <div class=\"font-extrabold text-violet-600 dark:text-amber-400\">3. 线性无关与线性变换（§1.7–1.9）</div>\n              <div>• 线性无关 $\\iff Ax=0$ 仅有平凡解 $\\iff$ 每列都有主元；若向量数 $p>n$（维数），必线性相关</div>\n              <div>• 标准矩阵：$T(x)=Ax$，其中 $A=[T(e_1)\\;T(e_2)\\;\\cdots\\;T(e_n)]$</div>\n              <div>• 单射（1-to-1）$\\iff$ 列线性无关；满射（Onto）$\\iff$ 列张成 $\\mathbb{R}^m$</div>\n            </div>\n            <div class=\"p-4 rounded-2xl bg-slate-50 dark:bg-white/5 border border-slate-200/80 dark:border-white/10 space-y-1.5\">\n              <div class=\"font-extrabold text-violet-600 dark:text-amber-400\">4. 矩阵运算、逆矩阵与初等矩阵（§2.1–2.2）</div>\n              <div>• 穿脱原则：$(AB)^T=B^TA^T$，$(AB)^{-1}=B^{-1}A^{-1}$，$(A^T)^{-1}=(A^{-1})^T$</div>\n              <div>• $2\\times 2$ 逆矩阵：$A=\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}\\implies A^{-1}=\\frac{1}{ad-bc}\\begin{pmatrix}d&-b\\\\-c&a\\end{pmatrix}$，要求 $ad-bc\\ne0$</div>\n              <div>• 求逆算法：$[A\\mid I]\\xrightarrow{\\text{ERO}}[I\\mid A^{-1}]$；初等矩阵 $E$ 恒可逆</div>\n            </div>\n            <div class=\"p-4 rounded-2xl bg-slate-50 dark:bg-white/5 border border-slate-200/80 dark:border-white/10 space-y-1.5\">\n              <div class=\"font-extrabold text-violet-600 dark:text-amber-400\">5. 可逆矩阵大等价定理 IMT（§2.3）</div>\n              <div>对 $n\\times n$ 方阵 $A$，以下命题<strong>全部等价</strong>：</div>\n              <div>$A$ 可逆 $\\iff \\det(A)\\neq 0 \\iff \\operatorname{RREF}(A)=I_n \\iff \\operatorname{rank}(A)=n \\iff Ax=0$ 仅零解 $\\iff A$ 各列线性无关 $\\iff A$ 各列张成 $\\mathbb{R}^n \\iff A^T$ 可逆 $\\iff 0$ 不是 $A$ 的特征值</div>\n            </div>\n            <div class=\"p-4 rounded-2xl bg-slate-50 dark:bg-white/5 border border-slate-200/80 dark:border-white/10 space-y-1.5\">\n              <div class=\"font-extrabold text-violet-600 dark:text-amber-400\">6. 子空间、基与秩-零化度定理（§2.8–2.9）</div>\n              <div>• <strong>Rank-Nullity</strong>：$\\operatorname{rank}(A)+\\operatorname{nullity}(A)=n$（矩阵列数）</div>\n              <div>• $\\operatorname{Col}(A)$ 的基 = <strong>原矩阵 $A$</strong> 中对应 RREF 主元列的那几列（切勿抄 RREF 的列！）</div>\n              <div>• $\\operatorname{Nul}(A)$ 的基 = 齐次方程 $Ax=0$ 参数向量解中的方向向量；$\\operatorname{Row}(A)$ 的基 = RREF 非零行</div>\n            </div>\n            <div class=\"p-4 rounded-2xl bg-slate-50 dark:bg-white/5 border border-slate-200/80 dark:border-white/10 space-y-1.5\">\n              <div class=\"font-extrabold text-violet-600 dark:text-amber-400\">7. 行列式性质与行变换规律（§3.1–3.2）</div>\n              <div>• 行变换影响：行倍加 $\\det$ 不变；两行互换 $\\det$ 变号（$\\times(-1)$）；某行乘 $k$ 则 $\\det$ 乘 $k$</div>\n              <div>• 乘积与数乘：$\\det(AB)=\\det(A)\\det(B)$，$\\det(A^T)=\\det(A)$，$\\det(cA)=c^n\\det(A)$</div>\n              <div>• 三角阵行列式 = 主对角线元素乘积（余因子展开时优先选零最多的行或列）</div>\n            </div>\n            <div class=\"p-4 rounded-2xl bg-slate-50 dark:bg-white/5 border border-slate-200/80 dark:border-white/10 space-y-1.5\">\n              <div class=\"font-extrabold text-violet-600 dark:text-amber-400\">8. 特征值、特征向量与特征多项式（§5.1–5.2）</div>\n              <div>• 特征方程：$\\det(A-\\lambda I)=0$；求特征向量即求 $(A-\\lambda I)v=0$ 的<strong>非零解</strong></div>\n              <div>• 检验神器：$\\operatorname{tr}(A)=\\sum_{i=1}^n \\lambda_i$，$\\det(A)=\\prod_{i=1}^n \\lambda_i$</div>\n              <div>• 若 $Av=\\lambda v$，则 $A^k v=\\lambda^k v$，$A^{-1}v=\\lambda^{-1}v$（$A$ 可逆时），$(A+cI)v=(\\lambda+c)v$</div>\n            </div>\n            <div class=\"p-4 rounded-2xl bg-slate-50 dark:bg-white/5 border border-slate-200/80 dark:border-white/10 space-y-1.5\">\n              <div class=\"font-extrabold text-violet-600 dark:text-amber-400\">9. 对角化与相似矩阵（§5.3）</div>\n              <div>• $A=PDP^{-1} \\iff A$ 有 $n$ 个线性无关特征向量 $\\iff$ 特征多项式在所用数域分裂且每个特征值几何重数等于代数重数</div>\n              <div>• 矩阵高次幂：$A^k = P D^k P^{-1}$；$n$ 个互异特征值 $\\implies$ 必可对角化</div>\n              <div>• 拓展 · 复特征值 $\\lambda = a\\pm bi$（§5.5）：对应二维实旋转缩放块 $C=\\begin{pmatrix}a&-b\\\\b&a\\end{pmatrix}$，缩放比 $|\\lambda|=\\sqrt{a^2+b^2}$</div>\n            </div>\n            <div class=\"p-4 rounded-2xl bg-slate-50 dark:bg-white/5 border border-slate-200/80 dark:border-white/10 space-y-1.5\">\n              <div class=\"font-extrabold text-violet-600 dark:text-amber-400\">10. 教材拓展 · 内积、正交投影和 Gram–Schmidt（Ch6–7）</div>\n              <div>• 投影：$\\operatorname{proj}_u(y)=\\frac{y\\cdot u}{u\\cdot u}u$；到正交基子空间 $W$ 投影 $\\hat{y}=\\sum \\frac{y\\cdot u_i}{u_i\\cdot u_i}u_i$</div>\n              <div>• Gram–Schmidt（输入向量组线性无关）：$v_k = x_k - \\sum_{j=1}^{k-1} \\frac{x_k\\cdot v_j}{v_j\\cdot v_j}v_j$，单位化 $u_k=\\frac{v_k}{\\|v_k\\|}$</div>\n              <div>• 正交矩阵 $Q^TQ=I\\iff Q^{-1}=Q^T$；实对称矩阵 $A=A^T$ 必可正交对角化 $A=QDQ^T$；最小二乘 $A^TA\\hat{x}=A^Tb$</div>\n            </div>\n          </div>","late":"<div class=\"space-y-3\">\n            <div class=\"p-4 rounded-2xl bg-slate-50 dark:bg-white/5 border border-slate-200/80 dark:border-white/10 space-y-2\">\n              <div class=\"flex flex-wrap items-center justify-between gap-2\">\n                <div class=\"font-extrabold text-emerald-600 dark:text-emerald-400\">EAP045 — Intermediate English for Academic Purposes B（12/29 10:00 CBG13W · 2h）</div>\n                <a href=\"https://modules.xjtlu.edu.cn/mod?mod_code=EAP045&amp;psl_code=ACYR\" target=\"_blank\" rel=\"noopener\" class=\"text-[11px] underline text-blue-600 dark:text-amber-300\">西浦官方课程大纲 ↗</a>\n              </div>\n              <div class=\"text-xs text-slate-600 dark:text-slate-300\">• <strong>期末结构（带 2B 铅笔，提前 20–30m 到）</strong>：阅读 ~40m（2 篇 20 题）+ 听力 ~20m（18 选择，2 段仅放一遍）+ 写作 ~60m（约 300 词议论文，整合 2–5 句原文并规范引用/改写）。</div>\n              <div class=\"text-xs text-slate-600 dark:text-slate-300\">• <strong>官方 Student Book Units 1–10 主题地图</strong>：U1 University · U2 Communication · U3 Health · U4 Jobs · U5 People · U6 Environment · U7 Technology · U8 Education · U9 Places · U10 Change。</div>\n              <div class=\"grid grid-cols-1 md:grid-cols-2 gap-2 pt-1\">\n                <div class=\"p-3 rounded-xl bg-white/70 dark:bg-black/25 border border-slate-200/70 dark:border-white/10 text-xs space-y-1\">\n                  <div class=\"font-bold text-emerald-700 dark:text-emerald-300\">Unit 1 (p.16) 学术写作风格自查</div>\n                  <div>① 禁口语词与非正式缩写 ② 禁模糊词（things/a lot）③ 保持客观 ④ 禁第一/二人称与祈使句 ⑤ 禁缩略形式（don't/it's）⑥ 句首不用 And/So/But ⑦ 按证据强度选择谨慎措辞（Hedging: may/tend to/potentially）⑧ 禁反问句 ⑨ 禁谚语陈词滥调 ⑩ 整数 1–9 拼写英文</div>\n                </div>\n                <div class=\"p-3 rounded-xl bg-white/70 dark:bg-black/25 border border-slate-200/70 dark:border-white/10 text-xs space-y-1\">\n                  <div class=\"font-bold text-emerald-700 dark:text-emerald-300\">Units 8–10 改写与引用</div>\n                  <div>• <strong>改写三法组合</strong>：Synonyms（同义替换）+ Sentence Structure（主动↔被动）+ Word Forms（词性转换）</div>\n                  <div>• <strong>引用双格式</strong>：Integral（Smith (2024) notes that...）vs Non-Integral（... (Smith, 2024).）</div>\n                  <div>• <strong>转述动词</strong>：<code>state</code> 陈述原作者观点 / <code>note</code> 简明指出 / <code>mention</code> 简略提及 / <code>claim</code> 提出有待核实的主张</div>\n                </div>\n              </div>\n              <div class=\"text-xs text-slate-600 dark:text-slate-300\">• <strong>约 300 词议论文的练习结构</strong>：Intro（Background → Bridge → Thesis Statement）+ Body（Topic Sentence → REE: Reason/Explanation/Example + 2–5 句改写引用 + Cohesion）+ Conclusion（Restatement → Summary → Stakeholder Recommendation）。</div>\n            </div>\n\n            <div class=\"grid grid-cols-1 md:grid-cols-2 gap-3\">\n              <div class=\"p-4 rounded-2xl bg-slate-50 dark:bg-white/5 border border-slate-200/80 dark:border-white/10 space-y-1.5\">\n                <div class=\"flex items-center justify-between gap-2\">\n                  <div class=\"font-extrabold text-blue-600 dark:text-blue-400\">CCT001（01/05 10:00 DBG19 南校区）</div>\n                  <a href=\"https://modules.xjtlu.edu.cn/mod?mod_code=CCT001&amp;psl_code=SEM1\" target=\"_blank\" rel=\"noopener\" class=\"text-[10px] underline text-blue-600 dark:text-amber-300\">官方大纲 ↗</a>\n                </div>\n                <div class=\"text-[11px] font-bold text-slate-500 dark:text-slate-400\">The Basic Principles of Marxism（马克思主义基本原理）</div>\n                <div>• <strong>三大板块框架</strong>：① 马克思主义哲学（唯物论：物质与意识、实践观；辩证法：三大规律+五对范畴；认识论：实践与认识辩证关系；唯物史观：生产力与生产关系、经济基础与上层建筑）；② 政治经济学（商品二因素、劳动二重性、剩余价值论）；③ 科学社会主义。</div>\n                <div>• <strong>论述题练习结构</strong>：写清核心原理 → 联系题目材料解释机制 → 说明方法与现实启示。</div>\n              </div>\n\n              <div class=\"p-4 rounded-2xl bg-slate-50 dark:bg-white/5 border border-slate-200/80 dark:border-white/10 space-y-1.5\">\n                <div class=\"flex items-center justify-between gap-2\">\n                  <div class=\"font-extrabold text-rose-600 dark:text-rose-400\">CCT011（01/06 10:00 EB138）</div>\n                  <a href=\"https://modules.xjtlu.edu.cn/mod?mod_code=CCT011&amp;psl_code=SEM1\" target=\"_blank\" rel=\"noopener\" class=\"text-[10px] underline text-blue-600 dark:text-amber-300\">官方大纲 ↗</a>\n                </div>\n                <div class=\"text-[11px] font-bold text-slate-500 dark:text-slate-400\">Mao Zedong Thought and the Theory of Socialism with Chinese Characteristics（毛中特概论）</div>\n                <div>• <strong>理论演进主线</strong>：① 毛泽东思想（活的灵魂：实事求是、群众路线、独立自主；新民主主义革命总路线、三大法宝、社会主义改造）；② 邓小平理论（社会主义本质、初级阶段、改革开放）；③ “三个代表”重要思想；④ 科学发展观（以人为本、全面协调可持续）；⑤ 中国特色社会主义理论体系的时代脉络。</div>\n                <div>• <strong>备考策略</strong>：12/30–01/04 可按历史背景、核心观点和现实意义整理概念卡，再选材料练习对比和论述。</div>\n              </div>\n            </div>\n          </div>"};
 
     const REFERENCE_MODULES = { m26: 'MTH026', m28: 'MTH028' };
@@ -11414,9 +11183,7 @@
         } else if (event.key === 'Tab') {
           const controls = Array.from(modal.querySelectorAll('a[href],button,input,select,summary'))
             .filter(el => !el.disabled && el.getClientRects().length);
-          if (!controls.length) { event.preventDefault(); return; }
           const first = controls[0], last = controls.at(-1);
-          if (!modal.contains(document.activeElement)) { event.preventDefault(); (event.shiftKey ? last : first).focus(); return; }
           if (event.shiftKey && document.activeElement === first) {
             event.preventDefault();
             last.focus();
